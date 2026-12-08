@@ -92,3 +92,6 @@ Stato effettivo di protezione e operazioni amministrative: [DESIGN_GATE_STATUS.m
 **MEC-002 — Personaggi persistenti: approved (revisione 10 rettificata, PR #2).** [Registro autorevole](registry.json) · [Snapshot approvato](MEC-002-characters.md).
 
 Le diciture «Stato: proposed», «registry.approval resta null», «Registry proposed, approval null» e «nessuna implementazione autorizzata oggi» nella scheda descrivono il momento della candidatura, non lo stato corrente. Le chiusure tecniche della revisione 10 sono state approvate con l'evidenza registrata in DECISIONS.md e nel registro. Restano validi scope, criteri, dipendenze e limiti della specifica; nessuna implementazione o validazione è attestata. Il digest integrale approvato rimane 1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982. La scheda non viene riscritta per non invalidare il digest; questa nota è esterna allo snapshot e non costituisce una nuova approvazione.
+
+## Stato MEC-003 — 2026-12-09
+MEC-003 revisione 6: approved nel registro, evidenza in DECISIONS.md, snapshot immutato. Le diciture proposed/candidate nella scheda descrivono il momento della candidatura. MEC-008 resta proposed (target v0.0.4); approvata solo la pianificazione, non le regole dettagliate della nuova meccanica. Nessuna implementazione o validazione attestata.

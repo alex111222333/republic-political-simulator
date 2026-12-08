@@ -1,6 +1,6 @@
 # MEC-003 — Organigramma avanzato
 
-Stato proposed, target v0.0.3, revisione di lavoro 2 — 2026-12-08. Nessuna autorizzazione a implementare. Registro autorevole registry.json.
+Stato proposed, target v0.0.3, revisione di lavoro 3 — 2026-12-08. Nessuna autorizzazione a implementare. Registro autorevole registry.json.
 Fonte: chat 05 — Political Simulation, messaggio del responsabile «Consolidiamo la direzione progettuale di MEC-003, senza approvazione definitiva, con queste preferenze:» seguito dalle 14 scelte riportate sotto.
 
 ## Decisioni di direzione condivise
@@ -19,13 +19,40 @@ Fonte: chat 05 — Political Simulation, messaggio del responsabile «Consolidia
 13. Incarichi inizialmente non retribuiti; economia personale dinamica futura.
 14. Cariche, titolari e mandati pubblici, dati sensibili soggetti a permessi.
 
+## Decisioni di direzione condivise — revisione 2
+Fonte: chat 05 — Political Simulation, 2026-12-08, messaggio «Consolidiamo la revisione 2 di MEC-003, senza approvazione formale, con queste preferenze:» seguito dalle 11 scelte.
+15. Quattro preset e matrice proposta come base.
+16. Modifiche statutarie in partita rinviate alle procedure congressuali future.
+17. Mandati elettivi 1–6 anni, default 4.
+18. Organi reali con membri individuali e regole statutarie.
+19. Accettazione obbligatoria di ogni nomina, anche NPC.
+20. Regole decisionali minime NPC, senza Utility AI completa.
+21. Al massimo un partito per personaggio nello stesso momento.
+22. Solo unità territoriali iniziali in v0.0.3; costituzione dinamica futura.
+23. Revoca elettivi solo tramite procedure statutarie future, nessuna revoca diretta.
+24. Scadenza senza successore lascia posto vacante, nessuna proroga automatica di default.
+25. Conteggi, copertura, distribuzione territoriale e storico effettivo.
+
 ## Scope
-v0.0.3: strutture e posti persistenti, titolari MEC-002, appartenenze, statuto consultabile e configurabile alla fondazione, modello territoriale sparso, organi previsti dallo statuto, vacanze reali, mandati, storico, assegnazioni di inizializzazione, dimissioni e scadenze, nomine/revoche dirette autorizzate, incompatibilità. Tre cariche operative nazionali (segretario, tesoriere, responsabile organizzativo). L'iscrizione ordinaria non è carica. Le operazioni dirette anticipano limitatamente la roadmap v0.0.5 secondo la preferenza 10; aggiornare roadmap solo dopo approvazione formale. Congressi, elezioni, votazioni collegiali, mozioni di sfiducia, correnti, deleghe dinamiche, retribuzioni, agenda e AI politica completa fuori scope. Nessuna simulazione fittizia di una procedura futura.
+v0.0.3: strutture e posti persistenti, titolari MEC-002, appartenenze, statuto consultabile e configurabile alla fondazione, modello territoriale sparso, organi previsti dallo statuto, vacanze reali, mandati, storico, assegnazioni di inizializzazione, dimissioni e scadenze, nomine/revoche dirette autorizzate, incompatibilità. Tre cariche operative nazionali (segretario, tesoriere, responsabile organizzativo). L'iscrizione ordinaria non è carica. Le operazioni dirette anticipano limitatamente la roadmap v0.0.5 secondo la preferenza 10; aggiornare roadmap solo dopo approvazione formale. Congressi, elezioni, votazioni collegiali, mozioni di sfiducia, correnti, deleghe dinamiche, retribuzioni, agenda e AI politica completa e costituzione dinamica di unità fuori scope; inclusa la risposta minima NPC alle proposte di nomina, da specificare. Nessuna simulazione fittizia di una procedura futura.
 
 ## Rules
 Proposte tecniche da consolidare: Character e Membership separati da OrganizationUnit, Position e Appointment. ID stabili; OrganizationUnit partyId, territoryId, level, parentUnitId; Position unitId, roleTypeId, status; Appointment characterId, positionId, startDate, plannedEndDate nullable, assignmentMethod, appointedBy, endedAt, endReason, statuteVersionId. Un solo titolare attivo per posto, mandato terminato conservato, nuova nomina nuovo ID. Stesse date ISO e intervalli semiaperti di MEC-002. Organigramma derivato dai registri, non dal nome del personaggio. Non rigenerare su tick/load. Unità non coincide con sede MEC-001; nessuna generazione automatica di tutte le suddivisioni geografiche. Nuovo partito proposto con sola unità nazionale, capitale e 100 iscritti invariati; dirigenti contati nel totale; nessun NPC creato per coprire un posto vacante. Preservare disponibilità iniziali dei quattro partiti e scelta iniziale del giocatore della v0.0.2; scelta iniziale distinta da nomina in gioco. Definire nel dettaglio fixture territoriali e titolari iniziali prima di implementare.
 Catalogo iniziale: secretary, treasurer, organizer; ruoli territoriali analoghi in unità effettive secondo statuto. Vicesegretario, presidente, comunicazione, programma, tesseramento, elettorale futuri. Organi candidati: congresso, assemblea nazionale, direzione nazionale, segreteria, collegio di garanzia, assemblea territoriale; esistenza/composizione secondo statuto, nessun organo fittizio operativo. Mandati elettivi default 4 anni; fiduciari a termine o senza scadenza secondo statuto; temporanei solo con scadenza esplicita, procedure di sostituzione da definire. Dimissioni del titolare, scadenza automatica al calendario, revoca solo da autorità prevista, nomina solo di candidato idoneo a posto vacante da autorità prevista, mai nominare al posto di un'elezione non implementata. Nessun trasferimento automatico di poteri per gerarchia. Incompatibilità simmetriche configurabili, ipotesi iniziali: segretario nazionale incompatibile con tesoriere e organizzatore nazionali, segretario nazionale e regionale incompatibili di default, tesoriere nazionale e territoriale incompatibili di default; altri casi da definire. Nessun vincolo skill/XP. Cariche istituzionali future distinte. Nessuna retribuzione dinamica.
-Statute versionato, modello iniziale e override validati: definizioni posti e organi, metodo assegnazione, autorità di nomina/revoca, durata, incompatibilità, autonomia territoriale. I quattro modelli devono differire per procedure e poteri, non bonus astratti; regole avanzate modificabili alla fondazione entro schema da definire. Nessuna riforma statutaria in gioco finché non prevista da specifica approvata. Da chiudere: matrice dei quattro preset, limiti editor, garanzie di coerenza, modalità nomina/accettazione, sostituzioni e stallo, membri degli organi, territorio, conflitti tra cariche e casi limite.
+Statute versionato, modello iniziale e override validati: definizioni posti e organi, metodo assegnazione, autorità di nomina/revoca, durata, incompatibilità, autonomia territoriale. I quattro modelli devono differire per procedure e poteri, non bonus astratti; regole avanzate modificabili alla fondazione entro schema da definire. Nessuna riforma statutaria in gioco finché non prevista da specifica approvata. Base dei preset condivisa sotto. Da chiudere: limiti editor, garanzie di coerenza, algoritmo minimo NPC, modalità e tempi di proposta/accettazione, stallo e sostituzioni, composizione esatta degli organi, fixture territoriali, conflitti e casi limite.
+
+### Matrice statutaria di base condivisa
+| Procedura | Leaderistico | Collegiale | Assembleare | Federale |
+|---|---|---|---|---|
+| Elezione segretario nazionale | Congresso | Direzione | Iscritti | Congresso federale |
+| Nomina tesoriere nazionale | Segretario | Direzione | Assemblea | Direzione federale |
+| Nomina organizzatore nazionale | Segretario | Segretario | Assemblea | Segretario |
+| Leadership territoriale | Nomina centrale | Elezione locale | Elezione locale | Elezione locale |
+| Revoca fiduciari | Autorità nominante | Autorità nominante | Autorità nominante | Autorità nominante |
+| Autonomia territoriale | Limitata | Media | Ampia | Ampia |
+| Modifica statuto | Congresso | Congresso | Assemblea | Congresso federale |
+
+Le descrizioni di autonomia non sono coefficienti: specificare regole territoriali e capacità concrete con MEC-004. Le procedure collegiali ed elettive non sono implementate nella v0.0.3: non sostituirle con poteri diretti o voti fittizi. Organi rappresentati come GoverningBody con bodyId, unitId, bodyType, membershipRules, decisionRules, termRules; membri individuali da record o incarichi effettivi, non duplicare le persone. Statuto immutabile dopo fondazione nella v0.0.3. Un solo Membership attivo per personaggio, anche se ricopre più incarichi. Mandato elettivo 1–6 anni, default 4. Revoca diretta di elettivi vietata; dimissioni e scadenza ammesse. Posti vacanti non conferiscono poteri. Nessuna proroga automatica di default.
 
 ## Permissions
 Cariche/titolari/mandati pubblici, informazioni sensibili secondo MEC-004. MEC-003 fornisce relazioni, regole statutarie, stato attivo, ambito, autorità procedurale; MEC-004 autorizza concretamente ogni comando e proiezione dati nel motore. Giocatore e NPC stessi controlli; inizializzazione scenario separata dalle azioni ordinarie. Nessun permesso ereditato solo dalla gerarchia. Revoca/dimissione/scadenza rimuove immediatamente i poteri legati al singolo incarico, preservando eventuali altri poteri validi. Nessun comando operativo prima delle specifiche pertinenti approvate.

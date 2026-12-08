@@ -27,3 +27,6 @@ insufficiente a rilevare automaticamente mancanze. Impatto: processo e documenta
 Questo consenso approva il processo, non le specifiche proposte di MEC-001–MEC-007.
 L'utente ha inoltre autorizzato la pubblicazione della repository per configurare protezione gratuita;
 stato amministrativo effettivo e limiti in DESIGN_GATE_STATUS.md.
+
+## MEC-002 — 2026-12-08 — Direzione condivisa, specifica proposed
+Nella chat 05 — Political Simulation il responsabile ha espresso «direi che per il momento approvo tutto» sulla revisione 4 e ha poi selezionato 12 preferenze relative a cataloghi e formule, esplicitamente prima dell'approvazione formale. Le 32 preferenze e i parametri candidati sono raccolti in docs/mechanics/MEC-002-characters.md. Alternative scartate: livelli/XP, distribuzione manuale punti skill, rigenerazione seed, personaggi usa e getta, biografie equivalenti artificialmente. Impatto: definizione del modello persistente e preparazione v0.0.3; nessun gameplay modificato. La scheda non è ancora completa: mantenere registry.status proposed e approval null; l'approvazione formale richiederà revisione precisa e hash secondo D11.

@@ -3,6 +3,12 @@
     "name": "REPUBLIC",
     "slug": "republic-political-simulator",
     "version": "0.0.1",
-    "platforms": ["android", "ios"]
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "android": {
+      "package": "com.republic.politicalsimulator"
+    }
   }
 }

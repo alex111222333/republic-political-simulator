@@ -33,3 +33,6 @@ Nella chat 05 — Political Simulation il responsabile ha espresso «direi che p
 
 ### MEC-002 — revisione 7, 2026-12-08
 Il responsabile: «consolido i parametri finali però vorrei capire cosa potrebbe accadere se il personaggio è in bancarotta o non riesce a pagare le spese?». Confermate le dieci preferenze del modulo precedente (42 complessive), riportate nella scheda MEC-002. Resta aperto il design di disavanzi e insolvenza; nessuna approvazione formale o ampliamento di scope. La contabilità dinamica e l'insolvenza operativa saranno oggetto di specifica futura. Nessun gameplay modificato.
+
+### MEC-002 — revisione 8, 2026-12-08
+Il responsabile: «consolido l'economia personale e volevo chiederti se effettivamente stiamo lavorando su un branch temporaneo adesso». Confermate le sei preferenze selezionate sul futuro sistema economico personale, riportate nella scheda (48 complessive). Nessuna approvazione formale o ampliamento di scope v0.0.3; regole operative future da specificare separatamente. Nessun gameplay modificato.

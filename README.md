@@ -2,6 +2,20 @@
 
 Simulatore politico sandbox single player per Android e iOS. Il giocatore controlla un personaggio politico e ne costruisce la carriera attraverso le decisioni e le autorizzazioni della carica che ricopre.
 
+## Documentazione ufficiale
+Prima di contribuire leggere [AGENTS.md](AGENTS.md) e [stato del progetto](docs/PROJECT_STATE.md).
+
+- [Principi non negoziabili](docs/DESIGN_PRINCIPLES.md)
+- [Game Design Document](docs/GDD.md)
+- [Sistemi di gameplay](docs/GAMEPLAY_SYSTEMS.md)
+- [UI/UX](docs/UI_UX_GUIDELINES.md)
+- [Architettura](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Registro decisioni](docs/DECISIONS.md)
+- [Changelog](CHANGELOG.md)
+
+Versione validata: 0.0.2 (Android). Le sezioni storiche sotto non descrivono necessariamente il comportamento attuale.
+
 ## Avvio
 
 Servono Node.js 20.19.4 o successivo e npm. Il progetto usa Expo SDK 54, React Native e JavaScript.

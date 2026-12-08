@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "mechanics": [
+    {
+      "id": "MEC-001",
+      "title": "Sedi territoriali",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-001-territorial-offices.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-002",
+      "title": "Personaggi persistenti",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-002-characters.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-003",
+      "title": "Organigramma avanzato",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-003-organization.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-004",
+      "title": "Autorizzazioni operative",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-004-permissions.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-005",
+      "title": "Contabilità e storico",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-005-ledger.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-006",
+      "title": "Salvataggio e caricamento",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-006-saves.md",
+      "approval": null
+    },
+    {
+      "id": "MEC-007",
+      "title": "Interfaccia a cinque sezioni",
+      "target": "0.0.3",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-007-navigation.md",
+      "approval": null
+    }
+  ]
+}

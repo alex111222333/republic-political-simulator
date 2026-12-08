@@ -1,4 +1,9 @@
 # Changelog
+## Design Approval Gate — 2026-12-08
+- Registro MEC e sette proposte v0.0.3, template, prove di approvazione esplicita per revisione e manifest PR.
+- Workflow design-check su PR/push main e test per specifiche mancanti, non approvate e tracciabilità incompleta.
+- Documentazione delle verifiche reali e dei limiti amministrativi; nessuna modifica al gameplay v0.0.2.
+
 ## Documentazione — 2026-12-08
 - Memoria permanente del progetto: AGENTS, principi, GDD, gameplay, UI, architettura, roadmap, stato, decisioni.
 - Nessuna modifica intenzionale al gameplay o alla versione.

@@ -12,3 +12,10 @@ Prima di modificare codice o design, leggere docs/DESIGN_PRINCIPLES.md, docs/PRO
 
 ## Definition of Done
 Verificare principi, causalità, permessi, risorse, storico, comportamento AI pertinente, test normali e limite, regressioni, documentazione e playtest. Eseguire npm test e riportare esito reale; distinguere build riuscita da test su dispositivo. Aggiornare PROJECT_STATE, CHANGELOG e ROADMAP quando pertinente. Non dichiarare completato ciò che non è verificato.
+
+## Design Approval Gate obbligatorio
+- Leggere anche docs/DECISIONS.md e docs/mechanics/README.md. Registrare ogni nuova meccanica in docs/mechanics/registry.json e nella relativa scheda MEC prima di implementarla, iniziando da proposed.
+- Non interpretare discussione, roadmap o proposta come approvazione. Solo il responsabile può approvare esplicitamente una revisione completa; registrare autore, data, fonte recuperabile, citazione reale e hash della specifica. Salvare su GitHub subito dopo l'approvazione senza attendere altra richiesta; verificare commit e salvataggio riuscito.
+- Prima di scrivere codice, verificare che la stessa revisione approvata sia già sul ramo base. Design e implementazione richiedono PR separate. Se manca approvazione o GitHub non è accessibile, sospendere implementazione e riportare il blocco.
+- Per modifiche a gioco/configurazione aggiornare .design/change.json con ID, file, test e documentazione; seguire docs/mechanics/README.md. Aggiornare stati soltanto sulla base di risultati reali. Nuove regole invalidano l'approvazione precedente.
+- Non aggirare il gate tramite percorsi esclusi o modifiche al checker. Non promuovere automaticamente proposte né attribuire approvazioni retroattive alla v0.0.2. Non dichiarare main protetto senza verifica amministrativa effettiva.

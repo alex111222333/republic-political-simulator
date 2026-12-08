@@ -18,9 +18,9 @@
       "approval": {
         "by": "Alessandro Attanasio",
         "date": "2026-12-08",
-        "source": "https://github.com/alex111222333/republic-political-simulator/blob/9df304d99fec40f680bd7f0b5d47fffacd1bdb8b/docs/DECISIONS.md (trascrizione chat 05 — Political Simulation, 2026-12-08 22:52 CET)",
-        "quote": "Approvo formalmente la specifica MEC-002 revisione 10, commit e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b, inclusi i parametri tecnici e i criteri di accettazione. Registra l'approvazione su GitHub secondo il Design Approval Gate.",
-        "specSha256": "04fc30b9a3eaf72528520114f14e56c4af59c1f23374d251afc63e1bb0280630"
+        "source": "https://github.com/alex111222333/republic-political-simulator/blob/c95e83cf531d8f0c8722b8297c06fefb395a640e/docs/DECISIONS.md (approvazione originaria e autorizzazione della rettifica formale)",
+        "quote": "Approvo formalmente la specifica MEC-002 revisione 10, commit e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b, inclusi i parametri tecnici e i criteri di accettazione. Registra l'approvazione su GitHub secondo il Design Approval Gate.\nAutorizzo la correzione esclusivamente formale delle intestazioni Acceptance criteria e Test plan di MEC-002, senza modificare le regole approvate. Verifica la nuova revisione e procedi secondo il Design Approval Gate.",
+        "specSha256": "1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982"
       }
     },
     {

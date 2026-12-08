@@ -86,3 +86,9 @@ non comprende il gameplay e non garantisce qualità o copertura dei test. Altera
 workflow, test o prove richiedono particolare revisione. Non usare pull_request_target per eseguire
 codice di una PR con privilegi; il workflow usa soltanto contents: read e nessun segreto.
 Stato effettivo di protezione e operazioni amministrative: [DESIGN_GATE_STATUS.md](../DESIGN_GATE_STATUS.md).
+
+## Stato corrente MEC-002 — chiarimento del 2026-12-08
+
+**MEC-002 — Personaggi persistenti: approved (revisione 10 rettificata, PR #2).** [Registro autorevole](registry.json) · [Snapshot approvato](MEC-002-characters.md).
+
+Le diciture «Stato: proposed», «registry.approval resta null», «Registry proposed, approval null» e «nessuna implementazione autorizzata oggi» nella scheda descrivono il momento della candidatura, non lo stato corrente. Le chiusure tecniche della revisione 10 sono state approvate con l'evidenza registrata in DECISIONS.md e nel registro. Restano validi scope, criteri, dipendenze e limiti della specifica; nessuna implementazione o validazione è attestata. Il digest integrale approvato rimane 1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982. La scheda non viene riscritta per non invalidare il digest; questa nota è esterna allo snapshot e non costituisce una nuova approvazione.

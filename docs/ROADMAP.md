@@ -1,0 +1,16 @@
+# Roadmap
+Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.
+
+| Versione | Obiettivo | Stato |
+|---|---|---|
+| 0.0.1 | Menu, nuova partita, incarico, calendario | Validata in Expo |
+| 0.0.2 | Motore puro, partiti, budget, organigrammi, finanze base | APK Android e playtest validati |
+| Docs | Memoria permanente, principi e regole AI | Sprint documentazione |
+| 0.0.3 | Party Management Update | Prossima |
+| 0.0.4 | Attività operative, agenda, delega, relazioni | Pianificata |
+| 0.0.5 | Carriera, nomine, congressi, elezioni interne | Pianificata |
+| 0.1.0 | Alpha della vita interna del partito | Target |
+| Successive | Territori, elezioni pubbliche, Parlamento, coalizioni, governo, economia avanzata, diplomazia | Future |
+
+## v0.0.3 criteri di accettazione
+Cinque tab funzionanti e calendario persistente; profili e organigramma con ID; azioni sede e costi effettivi, permessi validati nel motore; contabilità e storico reale, salvataggi locali con caricamento. Economia nazionale dichiarata dimostrativa. Preservare comportamenti validati, aggiungere test e documentare limiti. Se necessario dividere in incrementi senza introdurre pulsanti finti. Compilare su richiesta e playtest prima di dichiarare validata.

@@ -1,6 +1,9 @@
 # Registro decisioni
 ## Note tecniche di implementazione — 2026-12-09
 
+MEC-002 incremento 2: schema interno esplicito di periodi, validazione condivisa senza correzioni silenziose, cataloghi immutabili con ID testuali, prerequisiti valutati alla data di inizio, contributi causali alla pratica. Scelte di rappresentazione, associazioni materie/professioni e aritmetica civile dei mesi documentate in [MEC-002-biography](implementation/MEC-002-biography.md). Non si aggiungono professioni, titoli, parametri finanziari, poteri o sistemi futuri; snapshot/hash approvati invariati. Finanze e autorizzazioni sono contratti separati ancora da completare. Nessuna nuova approvazione o validazione umana attribuita.
+
+
 Nessuna nuova regola di gameplay o approvazione di design. Incremento MEC-002 nella PR #6: ID con namespace mondo e contatore append-only, chiavi seed JSON non ambigue e substream stabili, catalogVersion mec002-r10; dettagli in [copertura MEC-002](implementation/MEC-002-increments.md). Incremento MEC-003 dal main dopo #6: registri espliciti e query pure separati dal runtime v0.0.2, validazione strutturale distinta da idoneità/autorizzazione, kind ordinary/regency per distinguere posto temporaneo da vacanza elettiva; [limiti MEC-003](implementation/MEC-003-increments.md). Motivazione: incrementi verificabili senza anticipare MEC-004/006/007 proposed. Alternativa di collegare subito la UI ai registri parziali rinviata finché il contratto operativo non è completo. Specifiche e hash approvati invariati; stati implementing, nessuna validazione umana dichiarata.
 
 Stato: approvato = concordato nella conversazione; proposta = da definire; provvisorio = scelta di prototipo modificabile con motivazione.

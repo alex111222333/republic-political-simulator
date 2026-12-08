@@ -1,4 +1,6 @@
 # Roadmap
+MEC-002 incremento 2, 2026-12-09: cataloghi, scuola e validazione biografica cronologica/professionale implementati nel motore puro, con contributi alle competenze. 47 test locali passati; [copertura e limiti](implementation/MEC-002-biography.md). Prossimo incremento: economia biografica iniziale, poi generazione NPC. v0.0.3 ancora in sviluppo, nessun playtest nuovo o completamento dichiarato.
+
 Incremento MEC-003 2026-12-09: registri e query organizzative di base, 34 test locali passati; scenario completo, statuti e procedure ancora da implementare. Stato implementing. [Dettagli e dipendenze](implementation/MEC-003-increments.md). v0.0.3 non completata né validata.
 
 Avanzamento 2026-12-09: avviato il primo incremento MEC-002 (identità, date e primitive deterministiche); non ancora integrato nella versione giocabile. Restano cataloghi/biografie/economia iniziale e le funzionalità soggette alle dipendenze proposed MEC-004/006/007. Nessuna milestone dichiarata completata. [Copertura e limiti](implementation/MEC-002-increments.md).

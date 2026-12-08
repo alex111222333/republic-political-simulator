@@ -13,9 +13,15 @@
       "id": "MEC-002",
       "title": "Personaggi persistenti",
       "target": "0.0.3",
-      "status": "proposed",
+      "status": "approved",
       "spec": "docs/mechanics/MEC-002-characters.md",
-      "approval": null
+      "approval": {
+        "by": "Alessandro Attanasio",
+        "date": "2026-12-08",
+        "source": "https://github.com/alex111222333/republic-political-simulator/blob/9df304d99fec40f680bd7f0b5d47fffacd1bdb8b/docs/DECISIONS.md (trascrizione chat 05 — Political Simulation, 2026-12-08 22:52 CET)",
+        "quote": "Approvo formalmente la specifica MEC-002 revisione 10, commit e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b, inclusi i parametri tecnici e i criteri di accettazione. Registra l'approvazione su GitHub secondo il Design Approval Gate.",
+        "specSha256": "04fc30b9a3eaf72528520114f14e56c4af59c1f23374d251afc63e1bb0280630"
+      }
     },
     {
       "id": "MEC-003",

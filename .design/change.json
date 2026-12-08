@@ -1,9 +1,9 @@
 {
   "version": 1,
   "mechanics": [{
-    "id": "MEC-003",
-    "files": ["src/simulation/organization.mjs"],
-    "tests": ["tests/organization.test.mjs"],
-    "docs": ["docs/implementation/MEC-003-increments.md", "docs/PROJECT_STATE.md"]
+    "id": "MEC-002",
+    "files": ["src/simulation/character-catalogs.mjs", "src/simulation/character-biography.mjs"],
+    "tests": ["tests/biography.test.mjs"],
+    "docs": ["docs/implementation/MEC-002-biography.md", "docs/PROJECT_STATE.md"]
   }]
 }

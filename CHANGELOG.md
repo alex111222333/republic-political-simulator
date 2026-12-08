@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — fondazioni v0.0.3
+- MEC-002 incremento 2: cataloghi approvati di 16 percorsi e 30 professioni, scuola di base, validazione cronologica/professionale e competenze da periodi validi. 47 test locali superati; finanze biografiche, generatore NPC e UI ancora mancanti. Specifiche/hash e runtime v0.0.2 invariati.
 - MEC-003 incremento 1: validazione strutturale di territori, unità, posti, membership e mandati; query attività, vacanze e copertura con reggenza distinta. 34 test locali superati. Non collegato all'app; statuti, procedure e scenario completo ancora mancanti.
 - MEC-002 incremento 1: identità serializzabili con ID monotoni, seed e substream riproducibili, date UTC, primitive di skill, tratti, ideologia e reddito previsto. Moduli puri non collegati all'app; nessuna meccanica completa o playtest attestato.
 - 27 test automatici locali superati, inclusi i 20 precedenti; specifiche approvate e runtime v0.0.2 invariati. Dettagli in docs/implementation/MEC-002-increments.md.

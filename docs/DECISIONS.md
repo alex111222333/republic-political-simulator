@@ -69,3 +69,6 @@ Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 3 di MEC-00
 
 ### MEC-003 — revisione 5, 2026-12-09 — direzione condivisa, proposed
 Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 4 di MEC-003, senza approvazione formale:» e nove scelte esplicite (43 complessive). Reggenza 90 giorni (30–180), successione e consenso, poteri limitati, cumulabilità, disponibilità biografica, ordine preferenze NPC, distribuzione territoriale, posti configurabili, validazione strutturale. Chiusure tecniche rev.5 candidate e distinte dalle scelte condivise; fixture territoriali e organi ancora da completare. Nessuna approvazione formale, nessun gameplay modificato, MEC-002 invariata.
+
+### MEC-003 — revisione 6, 2026-12-09 — candidata alla revisione formale
+Fonte: chat 05 — Political Simulation, richiesta «Consolido e preparo la specifica finale dei punti che ci siamo detti prima» riferita alle dieci scelte della revisione 5 (53 complessive). Richiesta di conservare anche il design delle conseguenze del rifiuto. Proposta roadmap: v0.0.3 esiti procedurali ed eventi persistenti; v0.0.4 MEC-008 memoria e reazioni contestuali; v0.0.5 integrazione carriera. Nuove precisazioni tecniche candidate esplicite nella scheda, non approvate. Entrambe MEC-003 e MEC-008 proposed, approval null. Nessuna modifica gameplay o MEC-002.

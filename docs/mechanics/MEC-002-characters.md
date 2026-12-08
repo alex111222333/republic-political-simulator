@@ -1,6 +1,6 @@
 # MEC-002 — Personaggi persistenti
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 7, 2026-12-08.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 8, 2026-12-08.
 Non autorizza implementazione. Il responsabile ha espresso consenso alla direzione della revisione 4 («direi che per il momento approvo tutto») e successivamente selezionato le 12 preferenze sui cataloghi e formule nella chat 05 — Political Simulation, esplicitamente prima dell'approvazione formale. Non costituisce approvazione della specifica completa; registry.approval resta null.
 
 ## Scope
@@ -22,7 +22,17 @@ Fonte: chat 05 — Political Simulation, 2026-12-08, messaggio del responsabile 
 40. Ideologia NPC: normale troncata attorno al programma con sigma 25.
 41. Stime iniziali delle competenze basate sulla biografia pubblica; sconosciute se senza informazioni.
 42. Condizioni economiche iniziali generate proceduralmente e mostrate nel riepilogo.
-La domanda su insolvenza e spese non pagate rimane aperta; non estendere lo scope v0.0.3. Valori illustrativi delle spese essenziali mensili 450/850/1250 EUR secondo abitazione e 25% delle entrate come spese variabili: da calibrare e specificare. Per ogni disavanzo iniziale occorre una copertura esplicita, oppure un modello esplicito di arretrati/bisogni non soddisfatti ancora da definire. Non attribuire prestiti fittizi o liquidità negativa. Le procedure dinamiche di insolvenza, rinegoziazione, eventuali arretrati e recupero richiederanno una specifica successiva e approvazione separata; nessun automatismo di perdita carica, consenso o game over.
+La direzione futura dell'insolvenza e delle spese non pagate è consolidata sotto; non estendere lo scope v0.0.3. Valori illustrativi delle spese essenziali mensili 450/850/1250 EUR secondo abitazione e 25% delle entrate come spese variabili: da calibrare e specificare. Per ogni disavanzo iniziale occorre una copertura esplicita, oppure un modello esplicito di arretrati/bisogni non soddisfatti ancora da definire. Non attribuire prestiti fittizi o liquidità negativa. Le procedure dinamiche di insolvenza, rinegoziazione, eventuali arretrati e recupero richiederanno una specifica successiva e approvazione separata; nessun automatismo di perdita carica, consenso o game over.
+
+## Economia personale futura — sei preferenze condivise
+Fonte: chat 05 — Political Simulation, 2026-12-08, messaggio «consolido l'economia personale e volevo chiederti se effettivamente stiamo lavorando su un branch temporaneo adesso», con tutte le sei opzioni iniziali selezionate nel modulo precedente.
+43. Conseguenze economiche, professionali e politiche indirette, non simulazione della sopravvivenza.
+44. Obbligazioni scadute e non pagate registrate come arretrati con creditore e scadenza, distinti dai prestiti; evitare doppio conteggio.
+45. Credito limitato dalla capacità di rimborso; nessun prestito automatico per coprire disavanzi.
+46. Possibilità di ristrutturazione consensuale dei debiti secondo regole future.
+47. Condizione economica influenza la valutazione delle alternative AI, senza determinare automaticamente comportamenti illeciti.
+48. Debiti personali privati salvo obbligo di dichiarazione o divulgazione effettiva.
+Nessuna perdita automatica di competenza, consenso, incarico o partita per povertà. Costi e tempo limitano azioni effettive; fondi personali e del partito separati. Possibili strumenti futuri: lavoro, riduzione spese, cambio abitazione, sostegno, ristrutturazione. Queste preferenze definiscono la direzione, non le regole operative definitive. La futura economia personale dinamica necessita di una specifica MEC separata, non ancora autorizzata. La generazione iniziale v0.0.3 deve comunque risolvere esplicitamente eventuali disavanzi biografici prima dell'approvazione formale.
 
 ## Rules
 Identità separata da Membership, Appointment, CharacterBiography, CharacterSkills, CharacterPersonality, CharacterIdeology, CharacterEmployment e PersonalFinances. In futuro Relationship, CharacterKnowledge, CharacterGoal, CharacterEvent, Reputation. Il mondo conserva controlledCharacterId; nessuna rigenerazione al tick/caricamento. Età da birthDate e data di gioco. Omonimi ammessi. Incarichi referenziano characterId, non nomi; nessun potere automatico dalle skill. Successione futura non trasferisce patrimonio, incarichi o conoscenze del predecessore.

@@ -62,6 +62,14 @@
       "status": "proposed",
       "spec": "docs/mechanics/MEC-007-navigation.md",
       "approval": null
+    },
+    {
+      "id": "MEC-008",
+      "title": "Memoria e reazioni alle interazioni politiche",
+      "target": "0.0.4",
+      "status": "proposed",
+      "spec": "docs/mechanics/MEC-008-political-interactions.md",
+      "approval": null
     }
   ]
 }

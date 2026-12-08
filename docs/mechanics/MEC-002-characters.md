@@ -132,8 +132,11 @@ Età anni compiuti da birthDate/calendario; competenze 0..100 da biografia, matr
 ## Design principles
 DP-01–DP-10: personaggio non mondo, effetti misurabili, nessun controllo inerte, causalità/storico, parità, autorizzazioni, niente XP, continuità, profondità.
 
-## Acceptance criteria / Test plan
-Test automatici per unicità ID e omonimi; età iniziale 17/66 rifiutate, 18/65 valide se biografia coerente; date/prerequisiti/sovrapposizioni; stessa biografia/seed stessi output; variazione limitata; valori fuori scala/NaN rifiutati; esperienza non pertinente nulla; personalità 100 su tutti i tratti valida; ideologia non riscritta da partito; conteggi iscritti conservati; incarichi referenziano ID; cambio incarico conserva identità; nessuna rigenerazione al tick o load; dati riservati inaccessibili senza permessi; fondi separati e liquidità/debito non negativi; nessun falso storico; stessi validatori AI/player; regressioni v0.0.2. Test normali/limite e round-trip save; npm test e playtest Android per profili e creazione, non eseguiti. Dettagliare fixture numeriche dopo chiusura dei parametri.
+## Acceptance criteria
+Test automatici per unicità ID e omonimi; età iniziale 17/66 rifiutate, 18/65 valide se biografia coerente; date/prerequisiti/sovrapposizioni; stessa biografia/seed stessi output; variazione limitata; valori fuori scala/NaN rifiutati; esperienza non pertinente nulla; personalità 100 su tutti i tratti valida; ideologia non riscritta da partito; conteggi iscritti conservati; incarichi referenziano ID; cambio incarico conserva identità; nessuna rigenerazione al tick o load; dati riservati inaccessibili senza permessi; fondi separati e liquidità/debito non negativi; nessun falso storico; stessi validatori AI/player; regressioni v0.0.2.
+
+## Test plan
+Test normali/limite e round-trip save; npm test e playtest Android per profili e creazione, non eseguiti. Dettagliare fixture numeriche dopo chiusura dei parametri.
 
 ## Parametri tecnici candidati alla revisione formale (rev.10)
 Le seguenti chiusure sono proposte tecniche nuove, da approvare esplicitamente con l'intera revisione. Prevalgono sulle precedenti formulazioni illustrative in caso di conflitto.

@@ -1,6 +1,6 @@
 # MEC-003 — Organigramma avanzato
 
-Stato proposed, target v0.0.3, revisione di lavoro 3 — 2026-12-08. Nessuna autorizzazione a implementare. Registro autorevole registry.json.
+Stato proposed, target v0.0.3, revisione di lavoro 4 — 2026-12-08. Nessuna autorizzazione a implementare. Registro autorevole registry.json.
 Fonte: chat 05 — Political Simulation, messaggio del responsabile «Consolidiamo la direzione progettuale di MEC-003, senza approvazione definitiva, con queste preferenze:» seguito dalle 14 scelte riportate sotto.
 
 ## Decisioni di direzione condivise
@@ -33,6 +33,18 @@ Fonte: chat 05 — Political Simulation, 2026-12-08, messaggio «Consolidiamo la
 24. Scadenza senza successore lascia posto vacante, nessuna proroga automatica di default.
 25. Conteggi, copertura, distribuzione territoriale e storico effettivo.
 
+## Decisioni di direzione condivise — revisione 3
+Fonte: chat 05 — Political Simulation, messaggio «Consolidiamo la revisione 3 di MEC-003, senza approvazione formale:» seguito dalle nove scelte esplicite.
+26. Proposte valide 14 giorni simulati.
+27. Risposta NPC entro il tick giornaliero successivo.
+28. Una sola proposta attiva per posto.
+29. Valutazione NPC deterministica da personalità, competenze, ideologia e disponibilità.
+30. Pesi delle competenze proposti come base.
+31. Matrice incompatibilità proposta, personalizzabile e distinta per territorio.
+32. Reggenza temporanea a poteri limitati, se prevista dallo statuto.
+33. Abbinamenti dei quattro partiti esistenti ai quattro preset proposti.
+34. Risposta e motivazioni comunicate senza mostrare calcolo interno NPC.
+
 ## Scope
 v0.0.3: strutture e posti persistenti, titolari MEC-002, appartenenze, statuto consultabile e configurabile alla fondazione, modello territoriale sparso, organi previsti dallo statuto, vacanze reali, mandati, storico, assegnazioni di inizializzazione, dimissioni e scadenze, nomine/revoche dirette autorizzate, incompatibilità. Tre cariche operative nazionali (segretario, tesoriere, responsabile organizzativo). L'iscrizione ordinaria non è carica. Le operazioni dirette anticipano limitatamente la roadmap v0.0.5 secondo la preferenza 10; aggiornare roadmap solo dopo approvazione formale. Congressi, elezioni, votazioni collegiali, mozioni di sfiducia, correnti, deleghe dinamiche, retribuzioni, agenda e AI politica completa e costituzione dinamica di unità fuori scope; inclusa la risposta minima NPC alle proposte di nomina, da specificare. Nessuna simulazione fittizia di una procedura futura.
 
@@ -53,6 +65,25 @@ Statute versionato, modello iniziale e override validati: definizioni posti e or
 | Modifica statuto | Congresso | Congresso | Assemblea | Congresso federale |
 
 Le descrizioni di autonomia non sono coefficienti: specificare regole territoriali e capacità concrete con MEC-004. Le procedure collegiali ed elettive non sono implementate nella v0.0.3: non sostituirle con poteri diretti o voti fittizi. Organi rappresentati come GoverningBody con bodyId, unitId, bodyType, membershipRules, decisionRules, termRules; membri individuali da record o incarichi effettivi, non duplicare le persone. Statuto immutabile dopo fondazione nella v0.0.3. Un solo Membership attivo per personaggio, anche se ricopre più incarichi. Mandato elettivo 1–6 anni, default 4. Revoca diretta di elettivi vietata; dimissioni e scadenza ammesse. Posti vacanti non conferiscono poteri. Nessuna proroga automatica di default.
+
+### Nomine e compatibilità — base condivisa, dettagli candidati
+AppointmentOffer separata da Appointment; 14 giorni di gioco; NPC risponde entro tick successivo, giocatore manualmente; una proposta pendente per Position. Accettazione obbligatoria e nuova verifica di autorità, vacancy, Membership e compatibilità prima della creazione atomica dell'incarico. Ritiro da autorità proponente, nessun costo monetario o penalità automatica da rifiuto. Proposte senza poteri, invalidazione se autorità viene meno. Candidati tecnici: score=0.30*ambition+0.25*roleSkill+0.20*ideologicalCompatibility+0.10*riskPropensity+0.15*timeFit; soglia >=60, timeFit=100*min(1,availableHours/requiredHours). Ore indicative SN/ST 20, TN/TT 8, ON/OT 12; definire disponibilità senza introdurre agenda o vincoli retroattivi sulla biografia. Compatibilità ideologica MEC-002; caso N/D da definire. Score privato, risposta e motivazione comunicata visibili alle parti autorizzate; niente leak dei fattori privati. Non usare score come requisito statutario per il giocatore. Pesi base per roleSkill:
+| Skill | Secretary | Treasurer | Organizer |
+|---|---:|---:|---:|
+| leadership |25|5|20|
+| publicSpeaking |15|0|0|
+| negotiation |25|0|10|
+| organization |0|15|40|
+| economics |0|40|0|
+| legislation |0|10|0|
+| communication |15|0|10|
+| administration |0|30|20|
+| diplomacy |0|0|0|
+| strategicAnalysis |20|0|0|
+Matrice base condivisa (1 compatibile, 0 incompatibile; diagonale non applicabile al medesimo posto). Ordine SN,TN,ON,ST,TT,OT:
+SN [0,0,0,0,1,1]; TN [0,0,0,1,0,1]; ON [0,0,0,1,1,1]; ST [0,1,1,0,0,0]; TT [1,0,1,0,0,0]; OT [1,1,1,0,0,0]. SN/TN/ON nazionale, ST/TT/OT territoriale. Distinguere stessa unità e territori diversi; precisare diagonale per posti distinti dello stesso tipo e override simmetrici. Nessun doppio titolare dello stesso posto.
+Abbinamenti scenario: Unione Conservatrice leaderistico, Partito Socialdemocratico collegiale, Alleanza Liberale federale, Rinascita Civica assembleare. Nessuna modifica a budget, membri, sedi o disponibilità iniziali v0.0.2.
+Reggenza temporanea statutaria con poteri limitati, distinta dall'incarico elettivo vacante; nessuna promozione automatica o trasferimento integrale dei permessi. Durata, autorità di designazione, accettazione, cessazione e poteri da precisare; nessuna elezione simulata fittiziamente. Coordinare MEC-004. In assenza di reggente autorizzato, stallo delle sole operazioni dipendenti.
 
 ## Permissions
 Cariche/titolari/mandati pubblici, informazioni sensibili secondo MEC-004. MEC-003 fornisce relazioni, regole statutarie, stato attivo, ambito, autorità procedurale; MEC-004 autorizza concretamente ogni comando e proiezione dati nel motore. Giocatore e NPC stessi controlli; inizializzazione scenario separata dalle azioni ordinarie. Nessun permesso ereditato solo dalla gerarchia. Revoca/dimissione/scadenza rimuove immediatamente i poteri legati al singolo incarico, preservando eventuali altri poteri validi. Nessun comando operativo prima delle specifiche pertinenti approvate.

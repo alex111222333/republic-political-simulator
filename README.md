@@ -12,9 +12,11 @@ Prima di contribuire leggere [AGENTS.md](AGENTS.md) e [stato del progetto](docs/
 - [Architettura](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Registro decisioni](docs/DECISIONS.md)
+- [Registro autorevole delle meccaniche](docs/mechanics/registry.json)
+- [MEC-002 — Personaggi persistenti (design approvato)](docs/mechanics/MEC-002-characters.md)
 - [Changelog](CHANGELOG.md)
 
-Versione validata: 0.0.2 (Android). Le sezioni storiche sotto non descrivono necessariamente il comportamento attuale.
+Versione validata: 0.0.2 (Android). Design v0.0.3: MEC-002 approvata nella PR #2, non ancora implementata; altre sei MEC in proposta al momento dell'allineamento. Le sezioni storiche sotto non descrivono necessariamente il comportamento attuale.
 
 ## Avvio
 

@@ -34,3 +34,13 @@ Per una verifica manuale, prova entrambi i percorsi di avvio, controlla il blocc
 L'evoluzione procede per versioni documentate e verificabili. Il prossimo incremento può introdurre uno stato di simulazione esplicito, con avanzamento del calendario e regole verificabili da Node.js. La migrazione a TypeScript è prevista dopo aver definito le prime strutture del motore.
 
 La visione include carriere attraverso nomine, congressi ed elezioni interne, personaggi autonomi, correnti e relazioni, finanze e strutture territoriali, e attività con durata, personale e costi. Elezioni, Parlamento, coalizioni e governo si collegano a una simulazione economica e demografica. Il gioco è pensato senza sistemi di energia o XP e senza game over per una singola sconfitta.
+
+## v0.0.2 — sviluppo
+
+Il calendario aggiorna tutti i partiti ogni giorno: quote associative, costi, arretrati e variazioni mensili degli iscritti. Budget iniziale tra 5.000 e 25.000 euro, incarichi disponibili specifici per partito, organigrammi e visibilità finanziaria per segretario e tesoriere. Il modello finanziario è provvisorio; macroeconomia e competenze restano dimostrative, non esiste ancora un salvataggio persistente.
+
+Test: `npm test`.
+
+### APK Android
+
+In GitHub Actions selezionare **Android APK**, quindi **Run workflow** sul ramo main. Al termine scaricare l'artefatto REPUBLIC-Android, estrarre l'APK e installarlo. Build di test, non destinata al Play Store. Il workflow usa la quota GitHub Actions e conserva l'artefatto per 7 giorni. Controllare i limiti del proprio piano prima di avviarlo.

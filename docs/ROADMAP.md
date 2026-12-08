@@ -20,3 +20,9 @@ Cinque tab funzionanti e calendario persistente; profili e organigramma con ID; 
 
 ## Avanzamento design v0.0.3
 MEC-002 [Personaggi persistenti](mechanics/MEC-002-characters.md): approved, PR #2 integrata in main; non implementata. Comprende identità, biografia, competenze iniziali, personalità, ideologia, patrimonio iniziale, profili e persistenza. MEC-001 e MEC-003–007: proposed al momento di questo aggiornamento. Relazioni e AI operativa, apprendimento dinamico, economia personale operativa, pensionamento e successione restano future, da specificare e approvare separatamente. Nessuna modifica alle milestone o alle priorità già concordate.
+
+## Pianificazione candidata — nomine e conseguenze del rifiuto
+- v0.0.3: MEC-003, offerte, accettazione/rifiuto/scadenza, storico organizzativo; nomine e revoche dirette autorizzate anticipate rispetto alla v0.0.5 solo dopo approvazione formale.
+- v0.0.4: [MEC-008](mechanics/MEC-008-political-interactions.md), memoria, motivazioni e reazioni relazionali contestuali, dipendenti da agenda e conoscenza; proposed.
+- v0.0.5: integrazione delle interazioni conosciute nelle future nomine, rivalità e candidature; specifiche da approvare.
+Pianificazione proposta, non implementazione né approvazione automatica. Nessuna penalità fissa per rifiuto.

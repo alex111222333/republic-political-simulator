@@ -1,4 +1,8 @@
 # Stato del progetto — 9 dicembre 2026
+Aggiornamento estetico MEC-007: r2 proposed, mockup corrente
+docs/design/MEC-007-shell-r2.html; flusso conservato e veste gestionale rifinita
+dopo feedback. Nessuna approvazione formale o integrazione nell'app.
+
 Aggiornamento design 9 dicembre 2026: MEC-007 revisione grafica 1 proposed sul branch
 design/MEC-007-navigation. [Specifica](mechanics/MEC-007-navigation.md),
 [verbale e limiti](design/MEC-007-review.md), shell interattiva di sola presentazione

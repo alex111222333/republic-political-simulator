@@ -1,5 +1,22 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## Aggiornamento estetico r2 — 9 dicembre 2026
+Feedback: r1 troppo lontana dal concept precedente, flusso accettabile per ora.
+Richiesta di rifinitura, nessuna approvazione formale. [Shell r2 corrente](MEC-007-shell-r2.html),
+r1 conservata come documento storico. Marchio e gerarchia più marcati, calendario compatto,
+card con numeri tabulari, identità/monogrammi, pannello riservato e barra tab rifiniti.
+Palette ufficiale e flusso invariati, nessuna nuova meccanica o controllo gestionale attivo.
+Riferimenti testuali recuperati da 03 — UI / UX e 00_Project_Management; il sorgente
+grafico completo delle vecchie anteprime non è stato restituito dalla lettura delle chat.
+La r2 interpreta la direzione recuperata, non certifica identità pixel-perfect.
+
+Verifiche r2: npm test **34/34 pass**, checkDesign programmatico senza errori;
+cinque destinazioni, selezione unica, profilo/ritorno e assenza rete eseguiti con DOM ridotto: pass.
+Icone dinamiche inizializzate dopo cambio vista. Nessuna ispezione browser, validazione
+su smartphone, contrasto o playtest attestati. Stato MEC-007 proposed, approval null;
+la frase «il flusso mi può anche andare bene ora» non è approvazione della specifica.
+
+
 ## Stato e fonti
 Proposta, non implementazione o approvazione. Base remoto main
 5c433be674beebe5d8a0bee3030f47a93c2db30a; branch remoto creato

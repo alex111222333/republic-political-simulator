@@ -1,0 +1,105 @@
+<style>
+#republic-r1{--rp-bg:#0D1117;--rp-surface:#161D26;--rp-border:#34475C;--rp-accent:#7797BA;--rp-text:#E8EDF2;--rp-muted:#8793A1;--rp-radius:10px;color:var(--rp-text);background:var(--rp-bg);font:15px/1.5 system-ui,sans-serif;max-width:460px;margin:auto;color-scheme:dark;--rp-space:20px;border:1px solid #293544;border-radius:12px;overflow:clip}
+#republic-r1 *{box-sizing:border-box}
+#republic-r1 header,#republic-r1 .rp-calendar,#republic-r1 main{padding:var(--rp-space)}
+#republic-r1 header{padding:24px var(--rp-space) 20px;padding-right:96px;border-bottom:1px solid #293544}
+#republic-r1 .rp-brand{font-size:29px;line-height:1;font-weight:700;letter-spacing:.15em}
+#republic-r1 .rp-subbrand{margin-top:7px;letter-spacing:.18em;font-size:11px;color:var(--rp-accent);font-weight:500}
+#republic-r1 .rp-person{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:var(--rp-muted)}
+#republic-r1 .rp-person b{color:var(--rp-text);font-weight:500}
+#republic-r1 .rp-person .rp-dot{width:4px;height:4px;border-radius:50%;background:var(--rp-muted);flex:none}
+#republic-r1 .rp-caption{color:var(--rp-muted);font-size:14px}
+#republic-r1 .rp-demo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--rp-accent);font-size:11px;letter-spacing:.08em;background:var(--rp-surface);padding:8px var(--rp-space);border-top:1px solid #293544}
+#republic-r1 .rp-calendar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--rp-bg);border-bottom:1px solid #293544;padding-top:14px;padding-bottom:14px}
+#republic-r1 .rp-calendar strong{font-size:14px;font-weight:500}
+#republic-r1 .rp-calendar .rp-caption{font-size:11px}
+#republic-r1 .rp-actions{display:flex;gap:8px;flex-wrap:wrap}
+#republic-r1 button{font:inherit;background:var(--rp-surface);color:var(--rp-text);border:1px solid var(--rp-accent);border-radius:6px;min-height:48px;padding:8px 12px}
+#republic-r1 .rp-calendar button{font-size:12px;min-width:48px;padding:8px}
+#republic-r1 button:disabled{color:var(--rp-muted);border-color:var(--rp-border);cursor:not-allowed}
+#republic-r1 button:focus-visible,#republic-r1 summary:focus-visible{outline:2px solid var(--rp-accent);outline-offset:3px}
+#republic-r1 h2{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.04em;margin:4px 0 6px}
+#republic-r1 h3{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rp-muted);margin:24px 0 12px;display:flex;gap:12px;align-items:center}
+#republic-r1 h3:after{content:'';flex:1;height:1px;background:#293544}
+#republic-r1 .rp-kicker{font-size:11px;letter-spacing:.12em;color:var(--rp-accent);font-weight:500}
+#republic-r1 p{margin:8px 0 16px}
+#republic-r1 main{min-height:440px;padding-top:24px;padding-bottom:24px}
+#republic-r1 .rp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #293544;flex-wrap:wrap}
+#republic-r1 .rp-value{font-variant-numeric:tabular-nums;font-weight:500}
+#republic-r1 .rp-block{background:var(--rp-surface);border:1px solid #293544;border-radius:var(--rp-radius);padding:18px;margin:16px 0}
+#republic-r1 .rp-identity{display:flex;gap:14px;align-items:center;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #293544}
+#republic-r1 .rp-avatar{width:48px;height:48px;background:#223143;color:#B5C9DE;border:1px solid #34475C;border-radius:8px;display:grid;place-items:center;flex:none;font-weight:500;letter-spacing:.04em}
+#republic-r1 .rp-name{font-size:18px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
+#republic-r1 .rp-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1.4;border:1px solid #34475C;padding:4px 8px;border-radius:4px;color:#B5C9DE}
+#republic-r1 .rp-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+#republic-r1 .rp-metric{background:var(--rp-surface);border:1px solid #293544;border-radius:var(--rp-radius);padding:16px;min-width:0}
+#republic-r1 .rp-metric-label{font-size:11px;color:var(--rp-muted);display:flex;align-items:center;gap:6px}
+#republic-r1 .rp-number{font-variant-numeric:tabular-nums;font-size:30px;font-weight:500;line-height:1.2;letter-spacing:-.05em;margin:10px 0 4px;overflow-wrap:anywhere}
+#republic-r1 .rp-unit{font-size:11px;color:var(--rp-muted)}
+#republic-r1 .rp-empty{padding:16px 0 4px;display:flex;align-items:flex-start;gap:12px}
+#republic-r1 .rp-empty-icon{width:36px;height:36px;border:1px solid #34475C;border-radius:8px;display:grid;place-items:center;color:var(--rp-accent);flex:none}
+#republic-r1 .rp-empty p{margin:4px 0 0;font-size:12px;color:var(--rp-muted)}
+#republic-r1 .rp-person-row{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#republic-r1 .rp-person-row .rp-avatar{width:38px;height:38px;font-size:12px}
+#republic-r1 .rp-person-row .rp-caption{font-size:12px}
+#republic-r1 .rp-profile-button{font-size:12px;background:transparent;border-color:#34475C;display:flex;gap:8px;align-items:center}
+#republic-r1 .rp-lock{border-top:2px solid var(--rp-accent);margin-top:24px}
+#republic-r1 .rp-lock p{font-size:14px;margin-bottom:12px}
+#republic-r1 .rp-lock-icon{color:var(--rp-accent);margin-bottom:18px}
+#republic-r1 .rp-lock-title{font-size:22px;letter-spacing:-.03em;font-weight:500}
+#republic-r1 .rp-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--rp-muted)}
+#republic-r1 details{margin:16px 0}
+#republic-r1 summary{min-height:48px;display:list-item;padding:12px 0;color:var(--rp-accent);font-size:12px}
+#republic-r1 .rp-bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #34475C;background:var(--rp-surface);padding:4px 6px 6px;gap:2px}
+#republic-r1 .rp-bottom button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:12px 1px 8px;border:0;border-radius:0;font-size:12px;overflow-wrap:anywhere;min-width:0;background:transparent;color:var(--rp-muted);position:relative}
+#republic-r1 .rp-bottom button[aria-current=page]{color:#B5C9DE;background:#1B2735}
+#republic-r1 .rp-bottom button[aria-current=page]:before{content:'';height:2px;width:24px;background:var(--rp-accent);position:absolute;top:0;left:calc(50% - 12px)}
+#republic-r1 .rp-bottom svg{width:20px;height:20px}
+#republic-r1 .rp-note{padding:8px 16px;color:var(--rp-muted);font-size:11px;text-align:center}
+#republic-r1 .rp-icon{width:16px;height:16px}
+@media(max-width:360px){#republic-r1{--rp-space:16px}#republic-r1 .rp-brand{font-size:25px}#republic-r1 header{padding-right:90px}#republic-r1 .rp-number{font-size:27px}}
+@media(min-width:650px){#republic-r1.rp-wide .rp-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
+</style>
+<section id="republic-r1" aria-label="REPUBLIC — proposta estetica della navigazione">
+  <header><div class="rp-brand">REPUBLIC</div><div class="rp-subbrand">POLITICAL SIMULATOR</div><div class="rp-person"><b>Alessio Riva</b><span class="rp-dot"></span><span>Iscritto</span></div></header>
+  <div class="rp-calendar" aria-label="Calendario simulato dimostrativo">
+    <div><div class="rp-kicker">CALENDARIO DI GIOCO</div><strong>1 gennaio 2027</strong></div>
+    <div class="rp-actions"><button type="button" disabled aria-describedby="rp-time-note">+1G</button><button type="button" disabled aria-describedby="rp-time-note">+7G</button></div>
+    <div class="rp-caption" id="rp-time-note">Avanzamento non collegato · solo anteprima</div>
+  </div>
+  <div class="rp-demo"><span>ANTEPRIMA GRAFICA · R2</span><span>DATI DIMOSTRATIVI</span></div>
+  <main id="rp-content" aria-live="polite"></main>
+  <nav class="rp-bottom" aria-label="Sezioni principali">
+    <button class="cursor-interaction" type="button" data-page="Home" aria-current="page"><i data-lucide="house" aria-hidden="true"></i>Home</button>
+    <button class="cursor-interaction" type="button" data-page="Partito"><i data-lucide="landmark" aria-hidden="true"></i>Partito</button>
+    <button class="cursor-interaction" type="button" data-page="Carriera"><i data-lucide="user-round" aria-hidden="true"></i>Carriera</button>
+    <button class="cursor-interaction" type="button" data-page="Finanze"><i data-lucide="wallet" aria-hidden="true"></i>Finanze</button>
+    <button class="cursor-interaction" type="button" data-page="Stato"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>Stato</button>
+  </nav>
+  <div class="rp-note">Navigazione locale interattiva · nessuna partita modificata</div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('republic-r1');
+ const content=root.querySelector('#rp-content');
+ const pages={
+ Home:`<div class="rp-kicker">01 / HOME</div><h2>Quadro generale</h2><div class="rp-caption">La tua posizione nel mondo politico.</div><div class="rp-layout"><section><div class="rp-block"><div class="rp-identity"><div class="rp-avatar" aria-hidden="true">AR</div><div><div class="rp-name">Alessio Riva</div><div class="rp-caption">Partito dimostrativo</div></div></div><div class="rp-meta"><span>La tua posizione</span><span class="rp-tag">Iscritto · nessuna carica</span></div></div><div class="rp-metrics"><div class="rp-metric"><div class="rp-metric-label"><i class="rp-icon" data-lucide="users-round" aria-hidden="true"></i>Iscritti al partito</div><div class="rp-number">100</div><div class="rp-unit">persone · dato di esempio</div></div><div class="rp-metric"><div class="rp-metric-label"><i class="rp-icon" data-lucide="lock-keyhole" aria-hidden="true"></i>Tesoreria</div><div class="rp-name" style="margin:16px 0 8px">Riservata</div><div class="rp-unit">Accesso legato all'incarico</div></div></div></section><section><h3>Agenda e notizie</h3><div class="rp-empty"><div class="rp-empty-icon"><i class="rp-icon" data-lucide="calendar-days" aria-hidden="true"></i></div><div>Nessun evento collegato<p>I contenuti compariranno quando disponibili nel gioco.</p></div></div><details><summary class="cursor-interaction">Origine dei dati e disponibilità</summary><p>Fixture grafica: personaggi e partito dimostrativi, 100 fondatori. Data di riferimento: 1 gennaio 2027. Nessuna lettura di un salvataggio o serie storica. Agenda e notizie non operative.</p></details></section></div>`,
+ Partito:`<div class="rp-kicker">02 / PARTITO</div><h2>Organizzazione</h2><div class="rp-caption">Struttura politica · ambito nazionale</div><div class="rp-block"><div class="rp-identity" style="border:0;margin:0;padding:0"><div class="rp-avatar" aria-hidden="true">PD</div><div><div class="rp-name">Partito dimostrativo</div><div class="rp-caption">100 iscritti · esempio</div></div></div></div><h3>Direzione nazionale</h3><div class="rp-row"><div class="rp-person-row"><div class="rp-avatar" aria-hidden="true">ER</div><div>Elena Ricci<div class="rp-caption">Segretaria nazionale · demo</div></div></div><button class="cursor-interaction rp-profile-button" type="button" data-profile aria-label="Apri profilo pubblico di Elena Ricci">Profilo <i class="rp-icon" data-lucide="chevron-right" aria-hidden="true"></i></button></div><div class="rp-row"><div class="rp-person-row"><div class="rp-avatar" aria-hidden="true"><i class="rp-icon" data-lucide="user-round" aria-hidden="true"></i></div><div>Tesoriere<div class="rp-caption">Posizione dimostrativa</div></div></div><span class="rp-tag">Vacante</span></div><h3>Sedi e statuto</h3><div class="rp-empty"><div class="rp-empty-icon"><i class="rp-icon" data-lucide="building-2" aria-hidden="true"></i></div><div>Consultazione da approfondire<p>Nessuna gestione collegata. Sedi e unità organizzative restano distinte.</p></div></div>`,
+ Carriera:`<div class="rp-kicker">03 / CARRIERA</div><h2>Il tuo profilo</h2><div class="rp-caption">Identità, percorso e incarichi.</div><div class="rp-block"><div class="rp-identity"><div class="rp-avatar" aria-hidden="true">AR</div><div><div class="rp-name">Alessio Riva</div><div class="rp-caption">Personaggio dimostrativo</div></div></div><div class="rp-meta"><span>Partito dimostrativo</span><span class="rp-tag">Iscritto</span></div></div><h3>Incarichi attuali</h3><div class="rp-row"><span>Nessuna carica</span><span class="rp-caption">Esempio</span></div><h3>Percorso personale</h3><details><summary class="cursor-interaction">Biografia e creazione del personaggio</summary><p>Profilo: biografia, competenze, incarichi, condizioni iniziali.</p><p>Creazione prima della partita: identità → biografia → personalità → ideologia → riepilogo → ingresso in politica.</p><p>Editor non disponibile in questa shell. Nessun valore personale calcolato.</p></details>`,
+ Finanze:`<div class="rp-kicker">04 / FINANZE</div><h2>Tesoreria</h2><div class="rp-caption">Partito dimostrativo · ambito nazionale</div><div class="rp-block rp-lock"><div class="rp-lock-icon"><i data-lucide="lock-keyhole" aria-hidden="true"></i></div><div class="rp-kicker">INFORMAZIONI RISERVATE</div><div class="rp-lock-title">Accesso legato all'incarico</div><p>Nel contesto illustrato sei un iscritto senza carica.</p><div class="rp-row"><span class="rp-caption">Versione giocabile attuale</span><span>Segretario / Tesoriere</span></div><p class="rp-caption" style="margin-top:16px">Nessun saldo privato incluso. Permessi definitivi dipendenti da MEC-004.</p></div><div class="rp-meta"><span>Movimenti e storico non collegati</span><span>MEC-005 · proposta</span></div>`,
+ Stato:`<div class="rp-kicker">05 / STATO</div><h2>Quadro nazionale</h2><div class="rp-caption">Italia · economia dimostrativa</div><h3>Indicatori economici</h3><div class="rp-metric"><div class="rp-metric-label">Prodotto interno lordo</div><div class="rp-number">2.140 <span style="font-size:15px;letter-spacing:0">mld €</span></div><div class="rp-unit">Esempio statico · periodo statistico N/D</div></div><details><summary class="cursor-interaction">Fonte e disponibilità</summary><p>Valore illustrativo già presente nel prototipo v0.0.2. Non è un dato ISTAT né una serie simulata.</p></details><h3>Società e Parlamento</h3><div class="rp-empty"><div class="rp-empty-icon"><i class="rp-icon" data-lucide="landmark" aria-hidden="true"></i></div><div>Schermate da revisionare<p>Nessuna politica economica azionabile in questa anteprima.</p></div></div>`
+ };
+ let current='Home';
+ const saved=window.openai?.widgetState;
+ if(saved?.modelContent?.sezione && pages[saved.modelContent.sezione]) current=saved.modelContent.sezione;
+ function icons(){if(globalThis.lucide)lucide.createIcons({attrs:{width:18,height:18}})}
+ function render(page){current=page;content.innerHTML=pages[page];root.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});icons();}
+ function persist(){window.openai?.setWidgetState?.({modelContent:{sezione:current,revisione:'MEC-007-r2'},privateContent:null})?.catch(()=>{});}
+ root.addEventListener('click',e=>{const tab=e.target.closest('[data-page]');if(tab){render(tab.dataset.page);persist();return}if(e.target.closest('[data-profile]')){content.innerHTML=`<button class="cursor-interaction rp-profile-button" type="button" data-return>← Direzione nazionale</button><div class="rp-kicker" style="margin-top:24px">PARTITO / PROFILO PUBBLICO</div><h2>Elena Ricci</h2><div class="rp-caption">Personaggio dimostrativo</div><div class="rp-block"><div class="rp-identity" style="border:0;margin:0;padding:0"><div class="rp-avatar" aria-hidden="true">ER</div><div><div class="rp-name">Segretaria nazionale</div><div class="rp-caption">Partito dimostrativo · esempio</div></div></div></div><h3>Competenze</h3><div class="rp-row"><span>Informazioni disponibili</span><span class="rp-tag">Sconosciute</span></div><p class="rp-caption">Nessuna evidenza biografica pertinente nella fixture. Finanze, tratti e convinzioni private non inclusi.</p><button type="button" disabled aria-describedby="rp-appoint-note">Proponi incarico</button><p class="rp-caption" id="rp-appoint-note">Non disponibile: mockup senza comandi; nessuna autorità attribuita all'iscritto.</p>`;icons();}if(e.target.closest('[data-return]'))render('Partito');});
+ window.addEventListener('openai:set_globals',e=>{const p=e.detail?.globals?.widgetState?.modelContent?.sezione;if(pages[p])render(p)});
+ render(current);
+ const design={larghezza:'Smartphone',spazio:20,raggio:10};
+ function tune(){root.style.maxWidth=design.larghezza==='Smartphone'?'460px':'900px';root.classList.toggle('rp-wide',design.larghezza==='Ampia');root.style.setProperty('--rp-space',design.spazio+'px');root.style.setProperty('--rp-radius',design.raggio+'px')}
+ if(globalThis.Tweak){const t=new Tweak({container:root,onChange:tune});t.addSelect(design,'larghezza',{label:'Formato di revisione',options:['Smartphone','Ampia']});t.addSlider(design,'spazio',{label:'Densità / margine',min:16,max:24,step:4,unit:'px'});t.addSlider(design,'raggio',{label:'Angoli dei pannelli',min:4,max:12,step:2,unit:'px'});}
+})();
+</script>

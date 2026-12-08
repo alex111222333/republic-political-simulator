@@ -1,5 +1,11 @@
 # Changelog
 
+## Proposta estetica MEC-007 r2 — 2026-12-09
+- Shell rifinita dopo feedback: marchio, gerarchia, card statistiche e profilo,
+  calendario compatto, separatori e selezione tab; palette e flusso preservati.
+- Mockup r1 conservato. R2 proposta senza nuove meccaniche o approvazione formale.
+
+
 ## Proposta grafica MEC-007 — 2026-12-09
 - Revisione 1 proposed: design system, componenti, cinque tab, layout, statistiche,
   editor/profili MEC-002, riservatezza e smartphone. Shell interattiva di design separata dal runtime.

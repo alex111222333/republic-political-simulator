@@ -1,5 +1,16 @@
 # Registro decisioni
 
+## MEC-007 — revisione estetica 2 — 2026-12-09 — Proposta
+Feedback del responsabile nella continuazione UI/UX: «il flusso mi può anche andare
+bene ora ma miglioriamo un po l'estetica». Richiesta di rifinitura, nessuna approvazione
+formale. Recuperati i riferimenti testuali del concept in 00_Project_Management
+(chat 6b11895e-8d88-83ea-8f7e-20466a8e45d1, messaggi bbb21db5-b640-4e77-b6a6-ca5417a1394b
+ed e502ab17-ddb5-48f0-8d89-cfd27543da4a). Sorgente grafico integrale non recuperato.
+Proposta: identità visiva più marcata, card compatte, tipografia e sezioni gerarchiche,
+calendario e barra tab rifiniti, mantenendo palette e flusso. Alternativa r1 conservata
+per storia; nessun consenso definitivo dedotto. Scope esclusivamente estetico, stato proposed.
+
+
 ## MEC-007 — revisione grafica 1 — 2026-12-09 — Proposta
 Fonte recuperabile della richiesta di progettazione: chat 03 — UI / UX,
 chatgpt-conversation://6b18477d-c0d4-83eb-9e53-fb0794068784, continuazione dedicata a MEC-007.

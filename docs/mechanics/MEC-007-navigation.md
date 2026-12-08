@@ -1,6 +1,6 @@
 # MEC-007 — Interfaccia a cinque sezioni
 
-Revisione grafica 1 — 2026-12-09 — **proposed**, approval null.
+Revisione grafica 2 — 2026-12-09 — **proposed**, approval null.
 Base ufficiale main: `5c433be674beebe5d8a0bee3030f47a93c2db30a`.
 Proposta da discutere progressivamente, non autorizza implementazione nell'app.
 Palette, cinque tab e direzione dark restano vincolanti; dettagli aggiuntivi sono proposti.
@@ -30,6 +30,29 @@ Nessun gradiente, gamification o decorazione che occupi spazio informativo.
 | Touch/focus | Area minima 48×48 dp; focus 2 px con offset, mai sola opacità |
 | Icone | 20–24 px coerenti e label visibili per azioni importanti |
 | Movimento | Facoltativo 120–180 ms, rispettare riduzione movimento |
+
+### Rifinitura estetica r2 — proposta
+Riferimento recuperato: chat 00_Project_Management, concept cinque schermate
+messaggio bbb21db5-b640-4e77-b6a6-ca5417a1394b e ripresa del concept nel messaggio
+e502ab17-ddb5-48f0-8d89-cfd27543da4a. La lettura restituisce testi e descrizione,
+non il sorgente completo del mockup: non rivendicare equivalenza pixel-perfect.
+Feedback attuale: il flusso può andare per ora, estetica troppo lontana dall'esempio.
+Non costituisce approvazione formale della navigazione o della specifica.
+
+Proposta r2: marchio REPUBLIC 29 px con sottotitolo tracciato, calendario compatto,
+numerazione delle sezioni 01–05, titoli 26 px, valori numerici 30 px, label secondarie
+11–12 px e tab 12 px. Cifre tabulari, card statistiche a due colonne, identità con
+monogramma, separatori sottili e intestazioni di gruppo. Niente grafici inventati.
+Palette approvata preservata; toni derivati candidati #293544 separatore tenue,
+#223143 monogrammi, #B5C9DE contenuto accentato, #1B2735 selezione tab.
+Pannelli con raggio 10 px, margine 20 px (16 sui telefoni stretti); queste varianti
+prevalgono sui token r1 per la shell r2 e restano tutte proposte. Navigazione attiva
+con icona/label e indicatore superiore, non solo cambio colore. Icone dinamiche
+inizializzate dopo ogni cambio vista. Pannello riservato senza valori privati.
+Contenuti e flusso conservati; la Home riporta la tesoreria come riservata nel
+medesimo contesto demo iscritto. Nessun nuovo dato del motore o azione di gioco.
+Conservare il mockup r1 per confronto storico; r2 è il riferimento di discussione
+corrente in docs/design/MEC-007-shell-r2.html, non implementazione React Native.
 
 Target da verificare: testo normale contrasto ≥4.5:1, grande e indicatori UI ≥3:1.
 Border è separatore decorativo, non unico indicatore funzionale di input/focus:

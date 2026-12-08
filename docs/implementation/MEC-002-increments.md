@@ -23,7 +23,7 @@ Questi moduli sono stato interno: nessun export di DTO autorizza una vista priva
 ### Prove effettive
 
 `npm test`: 27/27 superati localmente (Node 26.13.1), incluse 20 regressioni precedenti. Test nuovi: date invalide/bisestili/limiti, 18/65 vs 17/66, omonimi e ID monotoni, input congelati, errori senza mutazione, vettori FNV UTF-8 e Mulberry32, substream indipendenti, fixture 15/53.35/74.40/92.29 e redditi 1995.60/997.80 EUR, valori non finiti, tratti tutti a 100, priorità zero, hash specifiche invariati. Round-trip JSON e conservazione dello stato aggiuntivo attraverso il tick v0.0.2; non sono un salvataggio su dispositivo.
-Design-check confrontato con la base Git della PR prima della pubblicazione; CI da verificare sulla PR. Nessuna build APK o playtest effettuati.
+Design-check confrontato con la base Git della PR prima della pubblicazione. [PR #6](https://github.com/alex111222333/republic-political-simulator/pull/6) integrata: head `86a9c99ee50a558a337e45228f0e6f75e95d614d`, merge `5c433be674beebe5d8a0bee3030f47a93c2db30a`. [CI #30](https://github.com/alex111222333/republic-political-simulator/actions/runs/48187851879) riuscita: test e design-check, Node 22. Albero pubblicato confrontato con quello locale testato: identico, `b7b2f6f98918c27d43a7d11841d1c2e9c35ce95f`. Nessuna build APK o playtest effettuati.
 
 ### Lavoro ancora necessario
 

@@ -27,9 +27,15 @@
       "id": "MEC-003",
       "title": "Organigramma avanzato",
       "target": "0.0.3",
-      "status": "proposed",
+      "status": "approved",
       "spec": "docs/mechanics/MEC-003-organization.md",
-      "approval": null
+      "approval": {
+        "by": "Alessandro Attanasio",
+        "date": "2026-12-09",
+        "source": "https://github.com/alex111222333/republic-political-simulator/blob/190498fe0c1e415ca3419c16f69b80aae0c37be0/docs/DECISIONS.md (chat 05 — Political Simulation)",
+        "quote": "Approvo formalmente MEC-003 revisione 6, commit c775a1b3755926b95e2f512e0443e68ec08a00e8, inclusi i parametri tecnici, i criteri di accettazione e la pianificazione proposta per MEC-008. Registra l'approvazione secondo il Design Approval Gate, mantenendo MEC-008 proposed.",
+        "specSha256": "61efd78ff1d228a154af766e58ecc0e296045904483277093d4baf0c699c9d3f"
+      }
     },
     {
       "id": "MEC-004",

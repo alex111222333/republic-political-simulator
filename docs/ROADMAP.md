@@ -6,7 +6,7 @@ Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.
 | 0.0.1 | Menu, nuova partita, incarico, calendario | Validata in Expo |
 | 0.0.2 | Motore puro, partiti, budget, organigrammi, finanze base | APK Android e playtest validati |
 | Docs | Memoria permanente, principi e regole AI | Completato |
-| Design Gate | Registro MEC, approvazione esplicita, CI e tracciabilità PR | Implementazione infrastruttura; enforcement server da verificare |
+| Design Gate | Registro MEC, approvazione esplicita, CI e tracciabilità PR | Implementato; protezione main e design-check obbligatorio verificati |
 | 0.0.3 | Party Management Update | Prossima |
 | 0.0.4 | Attività operative, agenda, delega, relazioni | Pianificata |
 | 0.0.5 | Carriera, nomine, congressi, elezioni interne | Pianificata |

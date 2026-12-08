@@ -1,37 +1,51 @@
 # Stato operativo del Design Approval Gate
 
-Verifica iniziale: 8 dicembre 2026. Non confondere il workflow proposto con un blocco server attivo.
+Verifica: 8 dicembre 2026. Repository pubblica; protezione main attiva e riletta dopo il salvataggio.
 
-| Verifica | Evidenza iniziale |
+## Protezione verificata
+
+| Impostazione | Stato ed evidenza |
 |---|---|
-| Repository | Privato, main predefinito; API consente PR (`has_pull_requests: true`) |
-| main | `/branches/main`: protected false, enforcement off, nessun required check |
-| Dettaglio branch protection | HTTP 403 Resource not accessible by integration: connessione senza accesso amministrativo a questo endpoint |
-| Ruleset | HTTP 403: Upgrade to GitHub Pro or make this repository public to enable this feature |
-| Modifiche amministrative | Il connettore disponibile non espone modifica visibilità o protezione |
+| Visibilità | API repository: private false, visibility public |
+| Regola | Classic branch protection main, ID 87576086, applicata a 1 ramo |
+| PR prima del merge | Attiva; riletta nel modulo salvato |
+| Review di secondo collaboratore | Non richiesta; Require approvals disabilitato per maintainer singolo |
+| Check obbligatorio | design-check, sorgente GitHub Actions (app_id 15368) |
+| Ramo aggiornato prima del merge | Attivo, configurato insieme al required check |
+| Amministratori | Do not allow bypassing selezionato e riletto dopo salvataggio |
+| Force push / cancellazione | Non consentiti; entrambe le opzioni disabilitate nel modulo salvato |
+| Conferma API ramo | protected true, protection.enabled true, enforcement_level everyone, contexts [design-check] |
+| API protezione dettagliata | HTTP 403 Resource not accessible by integration; verifica delle altre opzioni effettuata nell'interfaccia autenticata |
 
-L'utente ha autorizzato esplicitamente pubblicazione e protezione nella chat di implementazione.
-L'esito effettivo delle operazioni va verificato e registrato; finché manca evidenza di salvataggio,
-non dichiarare repository pubblica, PR obbligatorie o design-check required.
+[Regola salvata](https://github.com/alex111222333/republic-political-simulator/settings/branch_protection_rules/87576086).
+È una protezione classica: non serve un ruleset separato. Non è stato eseguito un push distruttivo
+o un tentativo di cancellazione per provarla; le evidenze sono configurazione persistita e risposta API.
+Il proprietario può comunque modificare le regole amministrative in futuro.
 
-## Configurazione da verificare dopo la prima esecuzione CI
+## Implementazione e verifiche
 
-In Settings rendere pubblica la repository come autorizzato; poi Branches/Rules impostare main,
-richiedere PR prima del merge, check **design-check**, ramo aggiornato, bloccare force push e
-cancellazione e includere amministratori senza bypass ordinario. La validazione del design resta
-esplicita e separata dalla review tecnica: l'approvazione di una PR non approva automaticamente
-una meccanica. Non imporre una review di un secondo collaboratore se il progetto ha un solo maintainer.
+- [PR #1](https://github.com/alex111222333/republic-political-simulator/pull/1): registro MEC, specifiche,
+  template, checker, workflow e documentazione. L'esito del merge è consultabile nella PR.
+- Commit implementazione: 85f51bffd56ddb48f9ae29cd38c4d262cc6d02c3.
+- Commit prime evidenze: e57c575c097c254c804f5ac93b65e61e8ee46bf6.
+- npm test: 20/20 superati localmente (Windows, Node 26) e in CI (Ubuntu, Node 22).
+- [CI iniziale](https://github.com/alex111222333/republic-political-simulator/actions/runs/48133961807)
+  e [CI secondo commit](https://github.com/alex111222333/republic-political-simulator/actions/runs/48134546111):
+  design-check success; test e confronto base/head superati.
+- Gameplay, versione e configurazione v0.0.2 invariati. Sette schede MEC ancora proposed con approval null.
+  Nessuna build APK avviata.
 
-Rileggere la configurazione salvata e gli endpoint accessibili. Annotare commit/PR, esecuzione CI,
-controlli richiesti e ogni limite ancora presente. Non pubblicare né modificare piano a pagamento
-senza autorizzazione. L'autorizzazione alla pubblicazione è già stata ricevuta per questo intervento.
+## Cronologia amministrativa
 
-## Esito verificato dello sprint
+Inizialmente main non era protetto; la repository privata impediva l'uso dei ruleset sul piano disponibile.
+L'utente ha autorizzato pubblicazione e protezione; dopo la pubblicazione, la configurazione è stata
+completata nell'interfaccia GitHub autenticata. La conferma mostrata è stata Branch protection rule created.
+Le indicazioni precedenti di protezione ancora assente sono superate dalle verifiche riportate sopra.
 
-- Implementazione: commit `85f51bffd56ddb48f9ae29cd38c4d262cc6d02c3`, [PR #1](https://github.com/alex111222333/republic-political-simulator/pull/1), ancora da integrare.
-- `npm test`: 20/20 superati localmente (Windows, Node 26) e in CI (Ubuntu, Node 22).
-- [Run CI 48133961807](https://github.com/alex111222333/republic-political-simulator/actions/runs/48133961807): job `design-check` success; test e confronto reale base/head superati, 21 file cambiati.
-- Dopo l'intervento dell'utente, API repository: `private: false`, `visibility: public`. Pubblicazione verificata.
-- Dopo pubblicazione: `/rulesets` restituisce `[]`; `/branches/main` continua a mostrare `protected: false`, enforcement off e nessun required check. Non è attivo un blocco obbligatorio dei merge.
-- Operazione browser interrotta da Escape; nessuna regola di protezione salvata o dichiarata attiva. Riprendere dalle impostazioni Branches per configurare e verificare main, PR obbligatorie e design-check required.
-- Gameplay, versione e configurazione v0.0.2 invariati; sette schede MEC ancora proposed con approval null. Nessuna build APK avviata.
+## Limiti del gate
+
+Il required check blocca merge privi di esito positivo. Il checker verifica struttura, hash e tracciabilità;
+non autentica da solo l'approvazione umana e non valuta la qualità del design o dei test.
+L'approvazione di una PR non approva automaticamente una meccanica: valgono le prove esplicite
+e la revisione già sul base descritte in [docs/mechanics/README.md](mechanics/README.md).
+La revisione umana deve anche controllare modifiche al workflow e al checker stesso.

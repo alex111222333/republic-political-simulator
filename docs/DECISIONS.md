@@ -72,3 +72,9 @@ Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 4 di MEC-00
 
 ### MEC-003 — revisione 6, 2026-12-09 — candidata alla revisione formale
 Fonte: chat 05 — Political Simulation, richiesta «Consolido e preparo la specifica finale dei punti che ci siamo detti prima» riferita alle dieci scelte della revisione 5 (53 complessive). Richiesta di conservare anche il design delle conseguenze del rifiuto. Proposta roadmap: v0.0.3 esiti procedurali ed eventi persistenti; v0.0.4 MEC-008 memoria e reazioni contestuali; v0.0.5 integrazione carriera. Nuove precisazioni tecniche candidate esplicite nella scheda, non approvate. Entrambe MEC-003 e MEC-008 proposed, approval null. Nessuna modifica gameplay o MEC-002.
+
+### MEC-003 — approvazione formale revisione 6 — 2026-12-09
+Responsabile: Alessandro Attanasio. Fonte: chat 05 — Political Simulation, approvazione esplicita della revisione 6.
+> Approvo formalmente MEC-003 revisione 6, commit c775a1b3755926b95e2f512e0443e68ec08a00e8, inclusi i parametri tecnici, i criteri di accettazione e la pianificazione proposta per MEC-008. Registra l'approvazione secondo il Design Approval Gate, mantenendo MEC-008 proposed.
+
+Commit della specifica: c775a1b3755926b95e2f512e0443e68ec08a00e8; SHA-256 UTF-8 normalizzato LF: 61efd78ff1d228a154af766e58ecc0e296045904483277093d4baf0c699c9d3f. Approvati design, parametri, criteri e pianificazione MEC-008; MEC-008 resta proposed con approval null. Le diciture storiche nella scheda MEC-003 restano immutate per preservare il digest; registry.json è autorevole. Nessuna implementazione, test della meccanica o playtest attestati. Merge subordinato ai controlli obbligatori; dipendenze operative da approvare separatamente.

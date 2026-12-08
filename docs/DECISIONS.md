@@ -66,3 +66,6 @@ Fonte: chat 05 — Political Simulation, messaggio «Consolidiamo la revisione 2
 
 ### MEC-003 — revisione 4 — direzione condivisa, proposed
 Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 3 di MEC-003, senza approvazione formale:» e nove scelte esplicite (34 complessive). Proposte 14 giorni, risposta NPC al tick successivo, una proposta per posto, valutazione deterministica, pesi skill e matrice base, reggenza limitata statutaria, abbinamenti dei quattro partiti, risposte senza leak privati. Parametri procedurali dettagliati ancora candidati; nessuna approvazione formale o implementazione. MEC-002 invariata.
+
+### MEC-003 — revisione 5, 2026-12-09 — direzione condivisa, proposed
+Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 4 di MEC-003, senza approvazione formale:» e nove scelte esplicite (43 complessive). Reggenza 90 giorni (30–180), successione e consenso, poteri limitati, cumulabilità, disponibilità biografica, ordine preferenze NPC, distribuzione territoriale, posti configurabili, validazione strutturale. Chiusure tecniche rev.5 candidate e distinte dalle scelte condivise; fixture territoriali e organi ancora da completare. Nessuna approvazione formale, nessun gameplay modificato, MEC-002 invariata.

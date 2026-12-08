@@ -1,4 +1,8 @@
 # Changelog
+## Design MEC-002 — 2026-12-08
+- Approvata revisione 10 Personaggi persistenti, rettifica formale autorizzata, hash registrato e PR #2 integrata dopo design-check.
+- 57 decisioni consolidate; allineamento della documentazione generale. Nessuna modifica a gameplay, versione o APK; test e playtest della meccanica non eseguiti.
+
 ## Design Approval Gate — 2026-12-08
 - Registro MEC e sette proposte v0.0.3, template, prove di approvazione esplicita per revisione e manifest PR.
 - Workflow design-check su PR/push main e test per specifiche mancanti, non approvate e tracciabilità incompleta.

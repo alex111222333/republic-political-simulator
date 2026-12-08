@@ -58,3 +58,10 @@ Test: `npm test`.
 ### APK Android
 
 In GitHub Actions selezionare **Android APK**, quindi **Run workflow** sul ramo main. Al termine scaricare l'artefatto REPUBLIC-Android, estrarre l'APK e installarlo. Build di test, non destinata al Play Store. Il workflow usa la quota GitHub Actions e conserva l'artefatto per 7 giorni. Controllare i limiti del proprio piano prima di avviarlo.
+# Processo di sviluppo
+
+Prima di implementare meccaniche seguire [AGENTS.md](AGENTS.md) e il
+[Design Approval Gate](docs/mechanics/README.md). Specifiche approvate già sul base,
+ID MEC e tracciabilità sono obbligatori per modifiche al gioco. `npm test` include test del gate.
+La protezione effettiva del ramo è documentata in [stato operativo](docs/DESIGN_GATE_STATUS.md).
+

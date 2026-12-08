@@ -15,3 +15,15 @@ Stato: approvato = concordato nella conversazione; proposta = da definire; provv
 | D10 | Approvato | Documentazione persistente, Definition of Done e tracciabilità delle decisioni. |
 
 Aggiungere nuove decisioni con data, motivazione, alternative, stato e impatto. Non modificare retroattivamente decisioni approvate senza registrare la sostituzione.
+
+## D11 — Design Approval Gate — 2026-12-08 — Approvato (processo)
+Fonte: richiesta esplicita di implementazione nella chat di sviluppo, a seguito di
+00_Project_Management (6b11895e-8d88-83ea-8f7e-20466a8e45d1, messaggio utente:
+«ok ho aggiunto le istruzioni, direi anche di aggiungere il workflow github action e tutto quello che hai proposto per le meccaniche»).
+Motivazione: registrazione persistente e controllo prima dell'implementazione, indipendenti dalla memoria delle chat.
+Scelta: registro MEC, specifiche con evidenza di approvazione esplicita e hash, approvazione già sul base,
+PR separate di design/codice, manifest di tracciabilità e CI con test. Alternativa solo istruzioni comportamentali
+insufficiente a rilevare automaticamente mancanze. Impatto: processo e documentazione; gameplay v0.0.2 invariato.
+Questo consenso approva il processo, non le specifiche proposte di MEC-001–MEC-007.
+L'utente ha inoltre autorizzato la pubblicazione della repository per configurare protezione gratuita;
+stato amministrativo effettivo e limiti in DESIGN_GATE_STATUS.md.

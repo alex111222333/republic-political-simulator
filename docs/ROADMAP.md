@@ -6,6 +6,7 @@ Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.
 | 0.0.1 | Menu, nuova partita, incarico, calendario | Validata in Expo |
 | 0.0.2 | Motore puro, partiti, budget, organigrammi, finanze base | APK Android e playtest validati |
 | Docs | Memoria permanente, principi e regole AI | Completato |
+| Design Gate | Registro MEC, approvazione esplicita, CI e tracciabilità PR | Implementato; protezione main e design-check obbligatorio verificati |
 | 0.0.3 | Party Management Update | Prossima |
 | 0.0.4 | Attività operative, agenda, delega, relazioni | Pianificata |
 | 0.0.5 | Carriera, nomine, congressi, elezioni interne | Pianificata |
@@ -13,4 +14,7 @@ Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.
 | Successive | Territori, elezioni pubbliche, Parlamento, coalizioni, governo, economia avanzata, diplomazia | Future |
 
 ## v0.0.3 criteri di accettazione
+Prima dello sviluppo: completare e approvare le specifiche MEC-001–MEC-007 pertinenti, separando
+approvazione del design e PR di implementazione secondo docs/mechanics/README.md. Le schede iniziali
+sono proposte; nessuna promozione automatica derivata dalla pianificazione.
 Cinque tab funzionanti e calendario persistente; profili e organigramma con ID; azioni sede e costi effettivi, permessi validati nel motore; contabilità e storico reale, salvataggi locali con caricamento. Economia nazionale dichiarata dimostrativa. Preservare comportamenti validati, aggiungere test e documentare limiti. Se necessario dividere in incrementi senza introdurre pulsanti finti. Compilare su richiesta e playtest prima di dichiarare validata.

@@ -1,0 +1,89 @@
+# Registro delle meccaniche e Design Approval Gate
+
+GitHub è la memoria condivisa. `registry.json` è il registro autorevole di ID e stati;
+ogni ID ha una scheda `MEC-NNN-slug.md` basata su [MECHANIC_TEMPLATE.md](MECHANIC_TEMPLATE.md).
+Gli ID sono univoci, progressivi e non si riutilizzano. Le sette schede iniziali sono
+**proposte incomplete**, derivate dalla roadmap: non approvano dettagli, formule o sviluppo.
+Le decisioni generali già approvate in DECISIONS rimangono valide.
+
+## Stati
+
+| Stato | Significato e prova richiesta |
+|---|---|
+| proposed | Discussione; nessun permesso di implementare |
+| approved | Responsabile approva esplicitamente questa revisione completa |
+| implementing | Sviluppo avviato dopo registrazione dell'approvazione |
+| implemented | Codice presente; non implica test o validazione |
+| tested | Esiti e riferimenti reali in testEvidence |
+| validated | Anche validationEvidence con conferma umana/playtest pertinente |
+| rejected | Proposta respinta; approval null |
+| superseded | Scheda sostituita; indicare successore nella scheda, approval null |
+
+Il percorso ordinario è proposed → approved → implementing → implemented → tested → validated.
+Non avanzare uno stato per intenzione. Una revisione delle regole ritorna proposed con
+approval null e richiede nuova approvazione; conservare motivazione e storia in DECISIONS/Git.
+Rifiuti e sostituzioni non cancellano la storia.
+
+## Registrazione e approvazione esplicita
+
+1. Quando si apre una meccanica in una chat specializzata, creare subito ID e proposta su GitHub.
+   Non aspettare l'implementazione. Una chat non viene osservata automaticamente da Actions:
+   è l'assistente della conversazione a salvare; verificare commit e URL prima di dire registrata.
+2. Completare regole, autorizzazioni, effetti sistemici, dipendenze, statistiche, principi,
+   criteri di accettazione e piano test; chiedere al responsabile approvazione della revisione precisa.
+   Apprezzamento, esempi, roadmap e silenzio non sono approvazioni dettagliate.
+3. Solo dopo un sì esplicito, registrare `approval` con `by`, `date` ISO, `source` (URL messaggio,
+   commento o riferimento chat/messaggio recuperabile), `quote` con il testo reale e `specSha256`.
+   Calcolare hash UTF-8 normalizzando CRLF a LF:
+   `node --input-type=module -e "import {readFileSync} from 'node:fs'; import {digest} from './scripts/design-check.mjs'; console.log(digest(readFileSync(process.argv[1],'utf8')))" docs/mechanics/MEC-NNN-slug.md`
+4. Salvare subito approvazione e decisione su GitHub, senza attendere una richiesta separata,
+   e integrarle nel ramo base tramite una PR di solo design. Verificare che siano davvero sul base.
+   Se il salvataggio fallisce, segnalarlo e fermare l'implementazione.
+5. Aprire una PR separata di implementazione. Il gate rifiuta approvazione e codice nella stessa PR
+   e rifiuta specifiche cambiate rispetto all'hash già approvato sul base.
+
+Esempio struttura `approval` (valori da sostituire con evidenza vera, mai copiare come approvazione):
+
+```json
+{"by":"responsabile","date":"2026-12-08","source":"riferimento recuperabile","quote":"testo esplicito effettivo","specSha256":"hash SHA-256 della scheda approvata"}
+```
+
+## Tracciabilità di una PR di implementazione
+
+Creare/aggiornare `.design/change.json` in ogni PR che cambia gioco o configurazione:
+
+```json
+{
+  "version": 1,
+  "mechanics": [{
+    "id": "MEC-001",
+    "files": ["src/simulation/offices.mjs"],
+    "tests": ["tests/offices.test.mjs"],
+    "docs": ["docs/PROJECT_STATE.md"]
+  }]
+}
+```
+
+Tutti i file di gioco modificati, eliminati o rinominati devono essere coperti; aggiungere più ID
+quando necessario. `tests` e `docs` devono esistere ed essere cambiati nella PR. Il workflow esegue
+`npm test` senza installazioni o build APK. Non considera un file test come prova del suo contenuto:
+revisione umana e criteri di accettazione restano necessari. Anche fix/refactor di gameplay richiedono
+un ID approvato; per il codice storico v0.0.2 creare prima una specifica del comportamento da preservare,
+senza inventare un'approvazione retroattiva. Documentazione, test, script e infrastruttura CI sono esclusi
+dal requisito di meccanica, ma restano soggetti a revisione e test. Percorsi nuovi e configurazioni
+sono coperti per default. Non spostare logica di gioco nei percorsi esclusi per aggirare il gate.
+
+## Esecuzione e limiti
+
+`npm test` include regressioni positive e negative del gate e i test della simulazione.
+Per il confronto locale: impostare `DESIGN_BASE` e `DESIGN_HEAD` a SHA completi disponibili in Git,
+poi eseguire `node scripts/design-check.mjs` dal checkout del head.
+Il workflow gira su tutte le PR e sui push main, senza filtri path che lascino check in attesa.
+Il job stabile da rendere obbligatorio è **design-check**. I push rilevano violazioni dopo il push;
+solo la protezione del ramo e le PR possono bloccare l'integrazione prima che avvenga.
+
+Il controllo verifica struttura, presenza di prove e hash, non autentica l'approvazione umana,
+non comprende il gameplay e non garantisce qualità o copertura dei test. Alterazioni del checker,
+workflow, test o prove richiedono particolare revisione. Non usare pull_request_target per eseguire
+codice di una PR con privilegi; il workflow usa soltanto contents: read e nessun segreto.
+Stato effettivo di protezione e operazioni amministrative: [DESIGN_GATE_STATUS.md](../DESIGN_GATE_STATUS.md).

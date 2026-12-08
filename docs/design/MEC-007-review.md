@@ -4,7 +4,7 @@
 Proposta, non implementazione o approvazione. Base remoto main
 5c433be674beebe5d8a0bee3030f47a93c2db30a; branch remoto creato
 design/MEC-007-navigation dopo verifica branch e PR (nessuna PR aperta alla lettura).
-MEC-002 implementing con approvazione rev.10 rettificata; MEC-003 approved;
+MEC-002 implementing con approvazione rev.10 rettificata; MEC-003 inizialmente approved, ora implementing;
 MEC-007 proposed e approval null nel registro, invariato. Le etichette storiche nelle
 schede approvate non prevalgono sul registro e non sono state modificate.
 
@@ -33,15 +33,21 @@ editor e grafici per discutere R1-C/D. Non chiedere ancora approvazione formale 
 Il frammento non valida barre persistenti native, safe area, tastiera o accessibilità Android.
 
 ## Verifiche effettive
-- npm test eseguito sulla copia isolata del base con documentazione r1: **27/27 pass**, zero fallimenti.
+- npm test prima dell'allineamento: **27/27 pass**; rieseguito sul base 0967de4
+  con documentazione r1 allineata: **34/34 pass**, zero fallimenti.
 - Nessuna build APK o playtest dispositivo eseguiti; nessun test UI runtime dichiarato.
 - checkDesign eseguito sui sette file documentali cambiati: nessun errore. È il
   controllo strutturale programmatico; non è una nuova attestazione CI remota.
 - Interazioni del frammento eseguite con DOM ridotto: cinque destinazioni, selezione
   unica, apertura profilo/ritorno, nessuna chiamata di rete: pass. Nessuna ispezione
   visiva browser eseguita; responsive, focus reale, contrasto e dispositivo da validare.
-- Hash SHA-256 LF specifica r1: db19f40274f1f7fbd4f117d6ae1550ee9e6556e795dd0b6e0c14d3c41c8a8067.
+- Hash SHA-256 LF specifica r1 allineata: ee141543b14ad20b97266b4383d4287d7f2f3697713ca23088433c97f8f0c00c.
   Hash identifica una proposta, non costituisce approvazione.
+
+## Allineamento concorrente
+Durante la preparazione main è avanzato a 0967de40380a27c52a3b2a68320de0ee396f6079
+con PR #7/#8 (MEC-003 e prove CI). Il branch di design incorpora quel base, preservando
+le modifiche altrui. La proposta non modifica runtime o registro rispetto al nuovo base.
 
 ## Gate e blocchi
 La proposta può essere salvata; implementazione MEC-007 bloccata finché revisione

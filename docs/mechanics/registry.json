@@ -27,7 +27,7 @@
       "id": "MEC-003",
       "title": "Organigramma avanzato",
       "target": "0.0.3",
-      "status": "approved",
+      "status": "implementing",
       "spec": "docs/mechanics/MEC-003-organization.md",
       "approval": {
         "by": "Alessandro Attanasio",

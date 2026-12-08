@@ -132,7 +132,7 @@ integrazione runtime futura deve specificare migrazione MEC-006 quando pertinent
 ## Dependencies
 MEC-002 rev.10 rettificata sul base: implementing, hash approvato
 `1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982`.
-MEC-003 rev.6 approved: incarichi/statuto, hash immutato. MEC-001/004/005/006 proposed:
+MEC-003 rev.6 approvata, ora implementing dopo PR #7: incarichi/statuto, hash immutato. MEC-001/004/005/006 proposed:
 sedi/permessi/ledger/save bloccano le operazioni pertinenti. MEC-008 proposta futura.
 Fonti lette: AGENTS, DESIGN_PRINCIPLES, PROJECT_STATE, ROADMAP, UI_UX_GUIDELINES,
 DECISIONS, DEVELOPMENT_WORKFLOW e mechanics/README al base indicato.

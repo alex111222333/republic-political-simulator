@@ -1,5 +1,10 @@
 # Registro delle meccaniche e Design Approval Gate
 
+## Stato implementazione — 2026-12-09
+
+MEC-002 e MEC-003 sono implementing dopo i primi incrementi nelle PR #6 e #7, integrate con test e design-check riusciti. Specifiche e approvazioni immutate. [Copertura MEC-002](../implementation/MEC-002-increments.md) e [copertura MEC-003](../implementation/MEC-003-increments.md) distinguono codice presente, prove e parti mancanti. Non completate né validate nel complesso; versione giocabile 0.0.2 invariata. Le note approved/non implementata sottostanti descrivono gli allineamenti storici precedenti agli incrementi; registry.json resta autorevole.
+
+
 GitHub è la memoria condivisa. `registry.json` è il registro autorevole di ID e stati;
 ogni ID ha una scheda `MEC-NNN-slug.md` basata su [MECHANIC_TEMPLATE.md](MECHANIC_TEMPLATE.md).
 Gli ID sono univoci, progressivi e non si riutilizzano. Le sette schede iniziali erano proposte incomplete derivate dalla roadmap: lo stato corrente è esclusivamente nel registro. MEC-002 è stata approvata nella PR #2 (revisione 10 rettificata); le altre schede restano proposed al momento dell'allineamento. Le diciture storiche interne a una scheda non prevalgono sul registro e sull'hash approvato. Non modificare la scheda approvata per aggiornare un'etichetta: anche una modifica formale richiede tracciabilità e un hash autorizzato.

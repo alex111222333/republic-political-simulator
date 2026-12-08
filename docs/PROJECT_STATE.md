@@ -11,8 +11,11 @@ Economia nazionale e competenze statiche; nessuna AI decisionale completa, attiv
 v0.0.3 secondo ROADMAP e UI_UX_GUIDELINES. Prima leggere AGENTS e principi. Nessuna modifica di gameplay prevista nello sprint documentazione. Build manuale soltanto quando utile; artefatti scadono dopo 7 giorni. Non promettere aggiornamenti automatici senza configurazione.
 
 ## Design Approval Gate
-Registro docs/mechanics con sette proposte iniziali non approvate, template e processo di approvazione
+Registro docs/mechanics con sette meccaniche (una approvata, sei proposte al momento dell'allineamento MEC-002), template e processo di approvazione
 esplicita per revisione. Prima della v0.0.3 completare e approvare le specifiche pertinenti sul base;
 la roadmap non autorizza da sola implementazione. Workflow design-check e test del controllo aggiunti
 allo sprint infrastruttura. Nessuna modifica a gameplay, versione o APK v0.0.2.
 Repository pubblica e protezione main attiva: PR obbligatorie e design-check required per tutti, incluso amministratori; ramo aggiornato, force push e cancellazione non consentiti. Verifica UI salvata e API in DESIGN_GATE_STATUS.md. Test locali e CI 20/20 superati; implementazione nella PR #1.
+
+## Design v0.0.3 — MEC-002
+MEC-002 Personaggi persistenti: design approvato (revisione 10 con rettifica formale), PR #2 integrata in main, design-check superato. [Specifica](mechanics/MEC-002-characters.md) e [registro autorevole](mechanics/registry.json). Nessuna implementazione, test della meccanica o playtest ancora eseguiti. Le altre sei MEC restano proposed; rispettare le dipendenze MEC-003/004/006/007 prima delle relative funzionalità. Versione giocabile invariata 0.0.2.

@@ -19,3 +19,8 @@ Verificare principi, causalità, permessi, risorse, storico, comportamento AI pe
 - Prima di scrivere codice, verificare che la stessa revisione approvata sia già sul ramo base. Design e implementazione richiedono PR separate. Se manca approvazione o GitHub non è accessibile, sospendere implementazione e riportare il blocco.
 - Per modifiche a gioco/configurazione aggiornare .design/change.json con ID, file, test e documentazione; seguire docs/mechanics/README.md. Aggiornare stati soltanto sulla base di risultati reali. Nuove regole invalidano l'approvazione precedente.
 - Non aggirare il gate tramite percorsi esclusi o modifiche al checker. Non promuovere automaticamente proposte né attribuire approvazioni retroattive alla v0.0.2. Non dichiarare main protetto senza verifica amministrativa effettiva.
+
+## Workflow dei branch obbligatorio
+- Seguire docs/DEVELOPMENT_WORKFLOW.md (D12): main stabile e protetto, nessun develop permanente; verificare branch e PR esistenti prima di creare un branch temporaneo dedicato.
+- PR separate per design e implementazione, test e design-check obbligatori; integrare solo dopo esito positivo e cancellare il branch dopo merge verificato. Tag per le versioni.
+- Per lo stato corrente delle meccaniche consultare registry.json e docs/mechanics/README.md; le diciture storiche delle schede approvate non prevalgono sul registro. Non alterare hash o checker per correggerle.

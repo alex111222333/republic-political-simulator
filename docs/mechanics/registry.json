@@ -13,7 +13,7 @@
       "id": "MEC-002",
       "title": "Personaggi persistenti",
       "target": "0.0.3",
-      "status": "approved",
+      "status": "implementing",
       "spec": "docs/mechanics/MEC-002-characters.md",
       "approval": {
         "by": "Alessandro Attanasio",

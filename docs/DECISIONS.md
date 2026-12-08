@@ -27,3 +27,27 @@ insufficiente a rilevare automaticamente mancanze. Impatto: processo e documenta
 Questo consenso approva il processo, non le specifiche proposte di MEC-001–MEC-007.
 L'utente ha inoltre autorizzato la pubblicazione della repository per configurare protezione gratuita;
 stato amministrativo effettivo e limiti in DESIGN_GATE_STATUS.md.
+
+## MEC-002 — 2026-12-08 — Direzione condivisa, specifica proposed
+Nella chat 05 — Political Simulation il responsabile ha espresso «direi che per il momento approvo tutto» sulla revisione 4 e ha poi selezionato 12 preferenze relative a cataloghi e formule, esplicitamente prima dell'approvazione formale. Le 32 preferenze e i parametri candidati sono raccolti in docs/mechanics/MEC-002-characters.md. Alternative scartate: livelli/XP, distribuzione manuale punti skill, rigenerazione seed, personaggi usa e getta, biografie equivalenti artificialmente. Impatto: definizione del modello persistente e preparazione v0.0.3; nessun gameplay modificato. La scheda non è ancora completa: mantenere registry.status proposed e approval null; l'approvazione formale richiederà revisione precisa e hash secondo D11.
+
+### MEC-002 — revisione 7, 2026-12-08
+Il responsabile: «consolido i parametri finali però vorrei capire cosa potrebbe accadere se il personaggio è in bancarotta o non riesce a pagare le spese?». Confermate le dieci preferenze del modulo precedente (42 complessive), riportate nella scheda MEC-002. Resta aperto il design di disavanzi e insolvenza; nessuna approvazione formale o ampliamento di scope. La contabilità dinamica e l'insolvenza operativa saranno oggetto di specifica futura. Nessun gameplay modificato.
+
+### MEC-002 — revisione 8, 2026-12-08
+Il responsabile: «consolido l'economia personale e volevo chiederti se effettivamente stiamo lavorando su un branch temporaneo adesso». Confermate le sei preferenze selezionate sul futuro sistema economico personale, riportate nella scheda (48 complessive). Nessuna approvazione formale o ampliamento di scope v0.0.3; regole operative future da specificare separatamente. Nessun gameplay modificato.
+
+### MEC-002 — revisioni 9–10, 2026-12-08
+Il responsabile ha consolidato le nove decisioni tecniche della revisione 9 (formazione incompleta, Infermieristica, specializzazioni, distribuzioni, redditi base, patrimonio zero a 18 anni, correzione biografie incompatibili, stime da biografia nota, intensità da ore e qualità) e richiesto «Prepariamo la specifica completa per la revisione formale.» Totale 57 preferenze condivise. La revisione 10 raccoglie tali decisioni e propone le chiusure tecniche residue; non è ancora approvata formalmente. Stato proposed, approval null. Nessuna modifica al gameplay.
+
+### MEC-002 — approvazione formale, 2026-12-08
+Autore: Alessandro Attanasio, responsabile del progetto. Fonte: chat 05 — Political Simulation, 2026-12-08 ore 22:52 CET, trascrizione del messaggio del responsabile:
+> Approvo formalmente la specifica MEC-002 revisione 10, commit e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b, inclusi i parametri tecnici e i criteri di accettazione. Registra l'approvazione su GitHub secondo il Design Approval Gate.
+
+Revisione esatta: e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b; SHA-256 normalizzato: 04fc30b9a3eaf72528520114f14e56c4af59c1f23374d251afc63e1bb0280630. Approvazione umana della revisione 10 e dei relativi parametri e criteri, non implementazione o validazione. Nessuna modifica alle regole. Blocco strutturale rilevato nel checker: mancano le intestazioni separate Acceptance criteria, Test plan (presenti in forma combinata). Conservare esattamente il testo approvato; correzione formale richiede approvazione del nuovo hash. Non integrare in main finché design-check non passa.
+
+### MEC-002 — revisione 10, rettifica formale — 2026-12-08
+Responsabile: Alessandro Attanasio. Fonte: chat 05 — Political Simulation, messaggio successivo all'approvazione formale della revisione 10.
+> Autorizzo la correzione esclusivamente formale delle intestazioni Acceptance criteria e Test plan di MEC-002, senza modificare le regole approvate. Verifica la nuova revisione e procedi secondo il Design Approval Gate.
+
+Specifica rettificata nel commit 228c131fa8dfaef1a7e83595067f6b9f3e90e2a9; SHA-256 1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982. Hash precedente 04fc30b9a3eaf72528520114f14e56c4af59c1f23374d251afc63e1bb0280630. Verificato confronto reversibile: unicamente separazione delle intestazioni Acceptance criteria e Test plan e relativo ritorno a capo; nessun testo sostanziale modificato. L'approvazione originaria e questa autorizzazione esplicita costituiscono l'evidenza per la revisione rettificata. Nessun gameplay modificato. Il registro è autorevole per lo stato; le diciture storiche nella scheda rimangono inalterate per rispettare il vincolo di sola rettifica formale.

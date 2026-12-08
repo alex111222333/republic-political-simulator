@@ -9,3 +9,6 @@ Separare presentazione, modelli e sistemi puri. Stato serializzabile, ID stabili
 
 ## Verifica e distribuzione
 npm ci; npm test; build Android manuale via GitHub Actions su main; scaricare artefatto e installare APK. Non confondere test unitari, compilazione e playtest. Testare permessi nel motore, bilanci, casi limite, avanzamento cumulativo, persistenza e regressioni. Nessun nuovo servizio a pagamento senza consenso. Cache Gradle e cancellazione build duplicate sono miglioramenti proposti, non configurati.
+
+## Target MEC-002 — design approvato
+[MEC-002](mechanics/MEC-002-characters.md), revisione 10 rettificata: characterId immutabile, controlledCharacterId separato dal mondo; identità, biografia, skill, personalità, ideologia, impiego e finanze personali distinti da Membership e Appointment. Generatore e validatore puri condivisi, seed e catalogVersion persistenti, date e aritmetica monetaria secondo specifica. Proiezioni di profilo autorizzate separate dallo stato reale, senza leak di seed/skill NPC. Nessuna rigenerazione al tick o load. Dipendenze MEC-003/004/006/007; non introdurre codice prima delle approvazioni pertinenti. Queste sono strutture target, non descrizione del codice presente. Non cambia lo stack.

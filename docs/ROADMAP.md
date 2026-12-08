@@ -15,6 +15,8 @@ Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.
 
 ## v0.0.3 criteri di accettazione
 Prima dello sviluppo: completare e approvare le specifiche MEC-001–MEC-007 pertinenti, separando
-approvazione del design e PR di implementazione secondo docs/mechanics/README.md. Le schede iniziali
-sono proposte; nessuna promozione automatica derivata dalla pianificazione.
+approvazione del design e PR di implementazione secondo docs/mechanics/README.md. Lo stato di ciascuna scheda è nel [registro autorevole](mechanics/registry.json); nessuna promozione automatica derivata dalla pianificazione.
 Cinque tab funzionanti e calendario persistente; profili e organigramma con ID; azioni sede e costi effettivi, permessi validati nel motore; contabilità e storico reale, salvataggi locali con caricamento. Economia nazionale dichiarata dimostrativa. Preservare comportamenti validati, aggiungere test e documentare limiti. Se necessario dividere in incrementi senza introdurre pulsanti finti. Compilare su richiesta e playtest prima di dichiarare validata.
+
+## Avanzamento design v0.0.3
+MEC-002 [Personaggi persistenti](mechanics/MEC-002-characters.md): approved, PR #2 integrata in main; non implementata. Comprende identità, biografia, competenze iniziali, personalità, ideologia, patrimonio iniziale, profili e persistenza. MEC-001 e MEC-003–007: proposed al momento di questo aggiornamento. Relazioni e AI operativa, apprendimento dinamico, economia personale operativa, pensionamento e successione restano future, da specificare e approvare separatamente. Nessuna modifica alle milestone o alle priorità già concordate.

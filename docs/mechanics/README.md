@@ -2,8 +2,7 @@
 
 GitHub è la memoria condivisa. `registry.json` è il registro autorevole di ID e stati;
 ogni ID ha una scheda `MEC-NNN-slug.md` basata su [MECHANIC_TEMPLATE.md](MECHANIC_TEMPLATE.md).
-Gli ID sono univoci, progressivi e non si riutilizzano. Le sette schede iniziali sono
-**proposte incomplete**, derivate dalla roadmap: non approvano dettagli, formule o sviluppo.
+Gli ID sono univoci, progressivi e non si riutilizzano. Le sette schede iniziali erano proposte incomplete derivate dalla roadmap: lo stato corrente è esclusivamente nel registro. MEC-002 è stata approvata nella PR #2 (revisione 10 rettificata); le altre schede restano proposed al momento dell'allineamento. Le diciture storiche interne a una scheda non prevalgono sul registro e sull'hash approvato. Non modificare la scheda approvata per aggiornare un'etichetta: anche una modifica formale richiede tracciabilità e un hash autorizzato.
 Le decisioni generali già approvate in DECISIONS rimangono valide.
 
 ## Stati

@@ -12,3 +12,6 @@ Card compatte, tabelle, filtri, grafici con periodi reali, confronto territorial
 
 ## Scope
 Mockup delle cinque schermate approvato nella chat; implementazione prevista per v0.0.3. Valori, personaggi, notizie e grafici del mockup erano esempi, non dati reali. Analisi avanzata e CSV sono idee future.
+
+## Profili e creazione — MEC-002 approvata
+Riferimento vincolante: [MEC-002](mechanics/MEC-002-characters.md). Creazione in sei passaggi, identità, biografia guidata/avanzata, personalità, ideologia, riepilogo, ingresso in politica; validazione nel motore e messaggi per incompatibilità. Profili propri con valori effettivi, profili NPC con informazioni autorizzate e intervalli derivati dalla biografia divulgata o sconosciuti; distinguere stime e dati effettivi, non esporre campi privati. Origine delle competenze consultabile quando autorizzata. Condizioni economiche iniziali etichettate, nessun controllo operativo fittizio. Non aggiungere tab principali; integrazione navigazione dipende da MEC-007 e permessi da MEC-004. Design approvato, non ancora implementato; mockup non vincolanti per layout pixel-perfect.

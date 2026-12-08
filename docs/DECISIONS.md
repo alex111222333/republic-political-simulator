@@ -63,3 +63,6 @@ Fonte: chat 05 — Political Simulation, «Consolidiamo la direzione progettuale
 
 ### MEC-003 — revisione 3, 2026-12-08 — direzione condivisa, proposed
 Fonte: chat 05 — Political Simulation, messaggio «Consolidiamo la revisione 2 di MEC-003, senza approvazione formale, con queste preferenze:» e 11 scelte esplicite (25 complessive). Preset e matrice di base, statuto non modificabile in partita, mandati 1–6 anni, organi individuali, accettazione obbligatoria, risposta minima NPC, iscrizione unica, unità iniziali, revoche elettive rinviate, vacanza senza proroga di default, storico e statistiche. Parametri procedurali e casi limite ancora aperti. Nessuna approvazione formale, nessuna modifica a gameplay o MEC-002.
+
+### MEC-003 — revisione 4 — direzione condivisa, proposed
+Fonte: chat 05 — Political Simulation, «Consolidiamo la revisione 3 di MEC-003, senza approvazione formale:» e nove scelte esplicite (34 complessive). Proposte 14 giorni, risposta NPC al tick successivo, una proposta per posto, valutazione deterministica, pesi skill e matrice base, reggenza limitata statutaria, abbinamenti dei quattro partiti, risposte senza leak privati. Parametri procedurali dettagliati ancora candidati; nessuna approvazione formale o implementazione. MEC-002 invariata.

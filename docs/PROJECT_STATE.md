@@ -1,4 +1,10 @@
 # Stato del progetto — 8 dicembre 2026
+Aggiornamento design 9 dicembre 2026: MEC-007 revisione grafica 1 proposed sul branch
+design/MEC-007-navigation. [Specifica](mechanics/MEC-007-navigation.md),
+[verbale e limiti](design/MEC-007-review.md), shell interattiva di sola presentazione
+in docs/design/MEC-007-shell-r1.html. Nessuna integrazione nell'app, nuova meccanica,
+approvazione o validazione UI. Revisione progressiva iniziata dalla navigazione.
+
 Aggiornamento implementazione 9 dicembre 2026: primo incremento MEC-002 nel motore puro, ancora non collegato all'app. Identità e seed persistenti nello stato serializzabile, date UTC, primitive matematiche, tratti e ideologia; 27/27 test locali superati. Stato MEC-002 implementing, non completata né validata. Dettagli, prove e parti mancanti in [MEC-002-increments](implementation/MEC-002-increments.md). Le descrizioni precedenti seguono come fotografia della versione giocabile 0.0.2.
 
 Versione 0.0.2, ramo main. Build Android #3 riuscita, test automatici superati, utente conferma funzionamento sul telefono. Build: https://github.com/alex111222333/republic-political-simulator/actions/runs/48113962552

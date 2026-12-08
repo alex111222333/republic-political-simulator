@@ -1,0 +1,70 @@
+<style>
+#republic-r1{--rp-bg:#0D1117;--rp-surface:#161D26;--rp-border:#34475C;--rp-accent:#7797BA;--rp-text:#E8EDF2;--rp-muted:#8793A1;color:var(--rp-text);background:var(--rp-bg);font:16px/1.5 system-ui,sans-serif;max-width:430px;margin:auto;color-scheme:dark;--rp-space:16px}
+#republic-r1 *{box-sizing:border-box}
+#republic-r1 header,#republic-r1 .rp-calendar,#republic-r1 main{padding:var(--rp-space)}
+#republic-r1 header{padding-right:100px;border-bottom:1px solid var(--rp-border)}
+#republic-r1 .rp-brand{font-weight:600;letter-spacing:.18em}
+#republic-r1 .rp-caption{color:var(--rp-muted);font-size:14px}
+#republic-r1 .rp-demo{color:var(--rp-accent);font-size:12px;letter-spacing:.04em}
+#republic-r1 .rp-calendar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;background:var(--rp-surface)}
+#republic-r1 .rp-actions{display:flex;gap:8px;flex-wrap:wrap}
+#republic-r1 button{font:inherit;background:var(--rp-surface);color:var(--rp-text);border:1px solid var(--rp-accent);border-radius:8px;min-height:48px;padding:8px 12px}
+#republic-r1 button:disabled{color:var(--rp-muted);border-color:var(--rp-border);cursor:not-allowed}
+#republic-r1 button:focus-visible,#republic-r1 summary:focus-visible{outline:2px solid var(--rp-accent);outline-offset:3px}
+#republic-r1 h2{font-size:24px;line-height:1.25;font-weight:600;margin:0 0 8px}
+#republic-r1 h3{font-size:18px;font-weight:500;margin:24px 0 12px}
+#republic-r1 p{margin:8px 0 16px}
+#republic-r1 main{min-height:360px}
+#republic-r1 .rp-row{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:12px 0;border-bottom:1px solid var(--rp-border);flex-wrap:wrap}
+#republic-r1 .rp-value{font-variant-numeric:tabular-nums;font-weight:500}
+#republic-r1 .rp-block{background:var(--rp-surface);border:1px solid var(--rp-border);border-radius:8px;padding:16px;margin:16px 0}
+#republic-r1 details{margin:16px 0}
+#republic-r1 summary{min-height:48px;display:list-item;padding:12px 0;color:var(--rp-accent)}
+#republic-r1 .rp-bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rp-border);background:var(--rp-surface);padding:8px 4px;gap:2px}
+#republic-r1 .rp-bottom button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 1px;border:0;border-radius:4px;font-size:12px;overflow-wrap:anywhere;min-width:0}
+#republic-r1 .rp-bottom button[aria-current=page]{background:#26374B;color:var(--rp-text);box-shadow:inset 0 2px var(--rp-accent)}
+#republic-r1 .rp-bottom svg{width:20px;height:20px}
+#republic-r1 .rp-note{padding:8px 16px;color:var(--rp-muted);font-size:12px}
+@media(min-width:650px){#republic-r1.rp-wide .rp-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
+</style>
+<section id="republic-r1" aria-label="REPUBLIC — proposta shell di navigazione">
+  <header><div class="rp-brand">REPUBLIC</div><div class="rp-caption">Alessio Riva · Iscritto</div><div class="rp-demo">PROPOSTA R1 · DATI DIMOSTRATIVI</div></header>
+  <div class="rp-calendar" aria-label="Calendario simulato dimostrativo">
+    <div><div class="rp-caption">Data di gioco · esempio</div><strong>1 gennaio 2027</strong></div>
+    <div class="rp-actions"><button type="button" disabled aria-describedby="rp-time-note">+1 giorno</button><button type="button" disabled aria-describedby="rp-time-note">+7 giorni</button></div>
+    <div class="rp-caption" id="rp-time-note">Avanzamento disabilitato: mockup senza motore.</div>
+  </div>
+  <main id="rp-content" aria-live="polite"></main>
+  <nav class="rp-bottom" aria-label="Sezioni principali">
+    <button class="cursor-interaction" type="button" data-page="Home" aria-current="page"><i data-lucide="house" aria-hidden="true"></i>Home</button>
+    <button class="cursor-interaction" type="button" data-page="Partito"><i data-lucide="landmark" aria-hidden="true"></i>Partito</button>
+    <button class="cursor-interaction" type="button" data-page="Carriera"><i data-lucide="user-round" aria-hidden="true"></i>Carriera</button>
+    <button class="cursor-interaction" type="button" data-page="Finanze"><i data-lucide="wallet" aria-hidden="true"></i>Finanze</button>
+    <button class="cursor-interaction" type="button" data-page="Stato"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i>Stato</button>
+  </nav>
+  <div class="rp-note">Navigazione locale interattiva · nessuna partita modificata</div>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('republic-r1');
+ const content=root.querySelector('#rp-content');
+ const pages={
+ Home:`<h2>Home</h2><div class="rp-caption">Il tuo punto di partenza</div><div class="rp-layout"><section><h3>La tua posizione</h3><div class="rp-row"><span>Partito dimostrativo</span><span class="rp-value">Iscritto</span></div><div class="rp-row"><span>Iscritti · esempio</span><span class="rp-value">100 persone</span></div><details><summary class="cursor-interaction">Origine del dato</summary><p>Fixture grafica: 100 fondatori, non lettura di un salvataggio. Data di riferimento: 1 gennaio 2027. Nessuno storico simulato.</p></details></section><section><h3>Eventi e agenda</h3><p class="rp-caption">Nessun evento collegato al mockup.</p><div class="rp-block">Agenda e notizie operative non disponibili in questa revisione.</div></section></div>`,
+ Partito:`<h2>Partito</h2><div class="rp-caption">Partito dimostrativo · ambito nazionale</div><h3>Dirigenti</h3><div class="rp-row"><span>Segretaria nazionale<br><span class="rp-caption">Elena Ricci · personaggio demo</span></span><button class="cursor-interaction" type="button" data-profile>Profilo</button></div><div class="rp-row"><span>Tesoriere</span><span class="rp-value">Vacante · esempio</span></div><h3>Sedi e statuto</h3><p class="rp-caption">Layout da revisionare. Nessuna gestione collegata; sedi e unità organizzative restano distinte.</p>`,
+ Carriera:`<h2>Carriera</h2><div class="rp-caption">Il tuo personaggio · esempio</div><h3>Alessio Riva</h3><div class="rp-row"><span>Appartenenza</span><span>Partito dimostrativo</span></div><div class="rp-row"><span>Posizione</span><span>Iscritto · nessuna carica</span></div><details><summary class="cursor-interaction">Profilo e creazione · struttura proposta</summary><p>Profilo: biografia, competenze, incarichi, condizioni iniziali.</p><p>Creazione prima della partita: identità → biografia → personalità → ideologia → riepilogo → ingresso in politica.</p><p>Editor non disponibile in questa shell. Nessun valore personale calcolato.</p></details>`,
+ Finanze:`<h2>Finanze</h2><div class="rp-caption">Partito dimostrativo · ambito nazionale</div><div class="rp-block"><strong>Accesso riservato</strong><p>Contesto illustrato: iscritto senza incarico. La versione giocabile attuale mostra le finanze a segretario e tesoriere.</p><p class="rp-caption">Nessun saldo privato inserito in questo mockup. Permessi definitivi dipendenti da MEC-004.</p></div><p>Movimenti e storico contabile non collegati: MEC-005 ancora proposta.</p>`,
+ Stato:`<h2>Stato</h2><div class="rp-caption">Italia · quadro dimostrativo</div><h3>Economia</h3><div class="rp-row"><span>PIL · esempio statico</span><span class="rp-value">2.140 mld €</span></div><details><summary class="cursor-interaction">Fonte e disponibilità</summary><p>Valore illustrativo già presente nel prototipo v0.0.2. Periodo statistico non disponibile. Non è un dato ISTAT né una serie simulata.</p></details><p class="rp-caption">Società e Parlamento: layout da revisionare. Nessuna politica economica azionabile.</p>`
+ };
+ let current='Home';
+ const saved=window.openai?.widgetState;
+ if(saved?.modelContent?.sezione && pages[saved.modelContent.sezione]) current=saved.modelContent.sezione;
+ function render(page){current=page;content.innerHTML=pages[page];root.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
+ function persist(){window.openai?.setWidgetState?.({modelContent:{sezione:current,revisione:'MEC-007-r1'},privateContent:null})?.catch(()=>{});}
+ root.addEventListener('click',e=>{const tab=e.target.closest('[data-page]');if(tab){render(tab.dataset.page);persist();return}if(e.target.closest('[data-profile]')){content.innerHTML=`<button class="cursor-interaction" type="button" data-return>← Dirigenti</button><h2 style="margin-top:16px">Elena Ricci</h2><div class="rp-caption">Profilo pubblico · personaggio dimostrativo</div><div class="rp-row"><span>Incarico · esempio</span><span>Segretaria nazionale</span></div><h3>Competenze</h3><p>Sconosciute: nessuna evidenza biografica pertinente nella fixture.</p><p class="rp-caption">Finanze, tratti e convinzioni private non inclusi.</p><button type="button" disabled aria-describedby="rp-appoint-note">Proponi incarico</button><p class="rp-caption" id="rp-appoint-note">Non disponibile: mockup senza comandi; nessuna autorità attribuita all'iscritto.</p>`;}if(e.target.closest('[data-return]'))render('Partito');});
+ window.addEventListener('openai:set_globals',e=>{const p=e.detail?.globals?.widgetState?.modelContent?.sezione;if(pages[p])render(p)});
+ render(current);
+ const design={larghezza:'Smartphone',spazio:16};
+ function tune(){root.style.maxWidth=design.larghezza==='Smartphone'?'430px':'900px';root.classList.toggle('rp-wide',design.larghezza==='Ampia');root.style.setProperty('--rp-space',design.spazio+'px')}
+ if(globalThis.Tweak){const t=new Tweak({container:root,onChange:tune});t.addSelect(design,'larghezza',{label:'Formato di revisione',options:['Smartphone','Ampia']});t.addSlider(design,'spazio',{label:'Spazio interno',min:12,max:24,step:4,unit:'px'});}
+})();
+</script>

@@ -1,4 +1,18 @@
 # Registro decisioni
+
+## MEC-007 — revisione grafica 1 — 2026-12-09 — Proposta
+Fonte recuperabile della richiesta di progettazione: chat 03 — UI / UX,
+chatgpt-conversation://6b18477d-c0d4-83eb-9e53-fb0794068784, continuazione dedicata a MEC-007.
+Richiesta: sviluppare proposta grafica e mockup progressivi iniziando dalla shell;
+non è approvazione formale. Base main 5c433be674beebe5d8a0bee3030f47a93c2db30a,
+branch design/MEC-007-navigation. Direzione D05 e palette preservate.
+Proposte: calendario superiore, cinque tab inferiori, stack dettagli contestuali,
+token/densità/accessibilità, ordine contenuti e contratti di presentazione in MEC-007 r1.
+Alternative di composizione: una colonna smartphone / due blocchi indipendenti su largo;
+non aggiungere tab o controlli gestionali fittizi. Nessuna modifica alle regole MEC-002/003.
+Impatto solo documentazione e mockup locale, registry MEC-007 proposed / approval null.
+Decisioni R1-A/B/C/D da revisionare; nessun consenso dedotto dalla richiesta di lavoro.
+
 Stato: approvato = concordato nella conversazione; proposta = da definire; provvisorio = scelta di prototipo modificabile con motivazione.
 
 | ID | Stato | Decisione e motivazione |

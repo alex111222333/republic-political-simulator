@@ -1,0 +1,53 @@
+# MEC-007 — verbale design r1 — 9 dicembre 2026
+
+## Stato e fonti
+Proposta, non implementazione o approvazione. Base remoto main
+5c433be674beebe5d8a0bee3030f47a93c2db30a; branch remoto creato
+design/MEC-007-navigation dopo verifica branch e PR (nessuna PR aperta alla lettura).
+MEC-002 implementing con approvazione rev.10 rettificata; MEC-003 approved;
+MEC-007 proposed e approval null nel registro, invariato. Le etichette storiche nelle
+schede approvate non prevalgono sul registro e non sono state modificate.
+
+Letti AGENTS, DESIGN_PRINCIPLES, PROJECT_STATE, ROADMAP, UI_UX_GUIDELINES,
+DECISIONS, DEVELOPMENT_WORKFLOW, mechanics/README e specifiche MEC-002/007;
+consultati anche MEC-003, checker, App.js e src/simulation/world.mjs al base.
+La cartella principale locale è snapshot senza Git; checkout annidato republic su
+feature/MEC-003-organization-foundations con modifiche esistenti, lasciate intatte.
+Review locale isolata estratta tramite git archive dal commit ufficiale disponibile.
+Rete Git diretta non disponibile (DNS); salvataggio remoto attraverso connessione GitHub.
+Il flag protected della lista branch non costituisce qui nuova verifica amministrativa.
+
+## Materiale e revisione progressiva
+[Specifica](../mechanics/MEC-007-navigation.md) include sistema visivo e criteri
+per tutte le aree richieste. [Shell r1](MEC-007-shell-r1.html) è un frammento di
+presentazione per la chat, non una schermata React Native o un sito pubblicato.
+Interazioni locali: cinque destinazioni, origine dati, profilo da Partito e ritorno;
+opzioni di revisione larghezza/densità dove il visualizzatore le supporta.
+Calendario e nomina disabilitati con spiegazione; niente tick, salvataggi o permessi simulati.
+Contesto demo iscritto; vista Finanze riservata senza saldo privato inserito.
+Nome, partito, data e iscritti sono fixture. PIL è esempio statico v0.0.2 con periodo N/D.
+I profili non contengono valori NPC segreti. Nessun grafico storico inventato.
+
+Prima si revisiona R1-A shell e R1-B densità; poi mockup dettagliati delle schermate,
+editor e grafici per discutere R1-C/D. Non chiedere ancora approvazione formale complessiva.
+Il frammento non valida barre persistenti native, safe area, tastiera o accessibilità Android.
+
+## Verifiche effettive
+- npm test eseguito sulla copia isolata del base con documentazione r1: **27/27 pass**, zero fallimenti.
+- Nessuna build APK o playtest dispositivo eseguiti; nessun test UI runtime dichiarato.
+- checkDesign eseguito sui sette file documentali cambiati: nessun errore. È il
+  controllo strutturale programmatico; non è una nuova attestazione CI remota.
+- Interazioni del frammento eseguite con DOM ridotto: cinque destinazioni, selezione
+  unica, apertura profilo/ritorno, nessuna chiamata di rete: pass. Nessuna ispezione
+  visiva browser eseguita; responsive, focus reale, contrasto e dispositivo da validare.
+- Hash SHA-256 LF specifica r1: db19f40274f1f7fbd4f117d6ae1550ee9e6556e795dd0b6e0c14d3c41c8a8067.
+  Hash identifica una proposta, non costituisce approvazione.
+
+## Gate e blocchi
+La proposta può essere salvata; implementazione MEC-007 bloccata finché revisione
+completa approvata con autore/data/fonte/citazione/hash non è integrata sul base.
+MEC-001/004/005/006 ancora proposte bloccano rispettivamente sedi, autorizzazioni,
+ledger e salvataggi. MEC-008 futura; nessuna operatività relazionale introdotta.
+Diff soltanto documentale; .design/change.json non richiesto, nessuna modifica a
+checker o runtime per eludere il gate. Futuro codice richiede PR separata e manifest.
+Compatibilità v0.0.2 preservata dall'assenza di modifiche runtime, non validazione di nuova UI.

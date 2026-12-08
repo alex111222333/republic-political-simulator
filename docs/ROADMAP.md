@@ -1,4 +1,8 @@
 # Roadmap
+Design 2026-12-09: MEC-007 r1 proposta grafica completa come base di discussione;
+primo mockup shell di navigazione, poi revisione progressiva delle singole schermate.
+Nessuna milestone completata né implementazione autorizzata. [Verbale](design/MEC-007-review.md).
+
 Avanzamento 2026-12-09: avviato il primo incremento MEC-002 (identità, date e primitive deterministiche); non ancora integrato nella versione giocabile. Restano cataloghi/biografie/economia iniziale e le funzionalità soggette alle dipendenze proposed MEC-004/006/007. Nessuna milestone dichiarata completata. [Copertura e limiti](implementation/MEC-002-increments.md).
 
 Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.

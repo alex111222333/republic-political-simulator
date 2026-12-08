@@ -1,5 +1,12 @@
 # Changelog
 
+## Proposta grafica MEC-007 — 2026-12-09
+- Revisione 1 proposed: design system, componenti, cinque tab, layout, statistiche,
+  editor/profili MEC-002, riservatezza e smartphone. Shell interattiva di design separata dal runtime.
+- Fixture dichiarate e comandi di gioco disabilitati con motivo. Nessuna nuova regola,
+  dipendenza, modifica app/motore o approvazione; revisione progressiva da svolgere.
+
+
 ## Unreleased — fondazioni v0.0.3
 - MEC-002 incremento 1: identità serializzabili con ID monotoni, seed e substream riproducibili, date UTC, primitive di skill, tratti, ideologia e reddito previsto. Moduli puri non collegati all'app; nessuna meccanica completa o playtest attestato.
 - 27 test automatici locali superati, inclusi i 20 precedenti; specifiche approvate e runtime v0.0.2 invariati. Dettagli in docs/implementation/MEC-002-increments.md.

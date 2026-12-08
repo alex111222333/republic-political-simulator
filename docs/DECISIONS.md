@@ -39,3 +39,9 @@ Il responsabile: «consolido l'economia personale e volevo chiederti se effettiv
 
 ### MEC-002 — revisioni 9–10, 2026-12-08
 Il responsabile ha consolidato le nove decisioni tecniche della revisione 9 (formazione incompleta, Infermieristica, specializzazioni, distribuzioni, redditi base, patrimonio zero a 18 anni, correzione biografie incompatibili, stime da biografia nota, intensità da ore e qualità) e richiesto «Prepariamo la specifica completa per la revisione formale.» Totale 57 preferenze condivise. La revisione 10 raccoglie tali decisioni e propone le chiusure tecniche residue; non è ancora approvata formalmente. Stato proposed, approval null. Nessuna modifica al gameplay.
+
+### MEC-002 — approvazione formale, 2026-12-08
+Autore: Alessandro Attanasio, responsabile del progetto. Fonte: chat 05 — Political Simulation, 2026-12-08 ore 22:52 CET, trascrizione del messaggio del responsabile:
+> Approvo formalmente la specifica MEC-002 revisione 10, commit e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b, inclusi i parametri tecnici e i criteri di accettazione. Registra l'approvazione su GitHub secondo il Design Approval Gate.
+
+Revisione esatta: e13e65e9cf3cd5c954bc08946d10f5e5197f3b4b; SHA-256 normalizzato: 04fc30b9a3eaf72528520114f14e56c4af59c1f23374d251afc63e1bb0280630. Approvazione umana della revisione 10 e dei relativi parametri e criteri, non implementazione o validazione. Nessuna modifica alle regole. Blocco strutturale rilevato nel checker: mancano le intestazioni separate Acceptance criteria, Test plan (presenti in forma combinata). Conservare esattamente il testo approvato; correzione formale richiede approvazione del nuovo hash. Non integrare in main finché design-check non passa.

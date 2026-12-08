@@ -1,4 +1,6 @@
 # Stato del progetto — 8 dicembre 2026
+Aggiornamento MEC-003 9 dicembre 2026: fondamenta dei registri organizzativi e query pure, dopo PR #6 MEC-002 integrata in main (commit 5c433be). 34/34 test locali passati. MEC-002 e MEC-003 restano implementing, non complete o validate; nessuna integrazione nell'app. [Copertura e limiti MEC-003](implementation/MEC-003-increments.md). La PR #5 di design risulta integrata nel main di partenza; la precedente nota che la indicava subordinata all'integrazione è storica.
+
 Aggiornamento implementazione 9 dicembre 2026: primo incremento MEC-002 nel motore puro, ancora non collegato all'app. Identità e seed persistenti nello stato serializzabile, date UTC, primitive matematiche, tratti e ideologia; 27/27 test locali superati. Stato MEC-002 implementing, non completata né validata. Dettagli, prove e parti mancanti in [MEC-002-increments](implementation/MEC-002-increments.md). Le descrizioni precedenti seguono come fotografia della versione giocabile 0.0.2.
 
 Versione 0.0.2, ramo main. Build Android #3 riuscita, test automatici superati, utente conferma funzionamento sul telefono. Build: https://github.com/alex111222333/republic-political-simulator/actions/runs/48113962552

@@ -1,4 +1,6 @@
 # Roadmap
+Incremento MEC-003 2026-12-09: registri e query organizzative di base, 34 test locali passati; scenario completo, statuti e procedure ancora da implementare. Stato implementing. [Dettagli e dipendenze](implementation/MEC-003-increments.md). v0.0.3 non completata né validata.
+
 Avanzamento 2026-12-09: avviato il primo incremento MEC-002 (identità, date e primitive deterministiche); non ancora integrato nella versione giocabile. Restano cataloghi/biografie/economia iniziale e le funzionalità soggette alle dipendenze proposed MEC-004/006/007. Nessuna milestone dichiarata completata. [Copertura e limiti](implementation/MEC-002-increments.md).
 
 Versioni incrementali, non scadenze. Lo stato reale è in PROJECT_STATE.md.

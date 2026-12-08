@@ -1,4 +1,8 @@
 # Registro decisioni
+## Note tecniche di implementazione — 2026-12-09
+
+Nessuna nuova regola di gameplay o approvazione di design. Incremento MEC-002 nella PR #6: ID con namespace mondo e contatore append-only, chiavi seed JSON non ambigue e substream stabili, catalogVersion mec002-r10; dettagli in [copertura MEC-002](implementation/MEC-002-increments.md). Incremento MEC-003 dal main dopo #6: registri espliciti e query pure separati dal runtime v0.0.2, validazione strutturale distinta da idoneità/autorizzazione, kind ordinary/regency per distinguere posto temporaneo da vacanza elettiva; [limiti MEC-003](implementation/MEC-003-increments.md). Motivazione: incrementi verificabili senza anticipare MEC-004/006/007 proposed. Alternativa di collegare subito la UI ai registri parziali rinviata finché il contratto operativo non è completo. Specifiche e hash approvati invariati; stati implementing, nessuna validazione umana dichiarata.
+
 Stato: approvato = concordato nella conversazione; proposta = da definire; provvisorio = scelta di prototipo modificabile con motivazione.
 
 | ID | Stato | Decisione e motivazione |

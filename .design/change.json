@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "mechanics": [{
+    "id": "MEC-002",
+    "files": ["src/simulation/dates.mjs", "src/simulation/character-random.mjs", "src/simulation/characters.mjs"],
+    "tests": ["tests/characters.test.mjs"],
+    "docs": ["docs/implementation/MEC-002-increments.md", "docs/PROJECT_STATE.md"]
+  }]
+}

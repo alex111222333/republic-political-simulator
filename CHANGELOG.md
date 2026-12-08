@@ -1,4 +1,9 @@
 # Changelog
+
+## Unreleased — fondazioni v0.0.3
+- MEC-002 incremento 1: identità serializzabili con ID monotoni, seed e substream riproducibili, date UTC, primitive di skill, tratti, ideologia e reddito previsto. Moduli puri non collegati all'app; nessuna meccanica completa o playtest attestato.
+- 27 test automatici locali superati, inclusi i 20 precedenti; specifiche approvate e runtime v0.0.2 invariati. Dettagli in docs/implementation/MEC-002-increments.md.
+
 ## Design MEC-002 — 2026-12-08
 - Approvata revisione 10 Personaggi persistenti, rettifica formale autorizzata, hash registrato e PR #2 integrata dopo design-check.
 - 57 decisioni consolidate; allineamento della documentazione generale. Nessuna modifica a gameplay, versione o APK; test e playtest della meccanica non eseguiti.

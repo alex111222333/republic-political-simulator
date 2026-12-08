@@ -36,3 +36,6 @@ Il responsabile: «consolido i parametri finali però vorrei capire cosa potrebb
 
 ### MEC-002 — revisione 8, 2026-12-08
 Il responsabile: «consolido l'economia personale e volevo chiederti se effettivamente stiamo lavorando su un branch temporaneo adesso». Confermate le sei preferenze selezionate sul futuro sistema economico personale, riportate nella scheda (48 complessive). Nessuna approvazione formale o ampliamento di scope v0.0.3; regole operative future da specificare separatamente. Nessun gameplay modificato.
+
+### MEC-002 — revisioni 9–10, 2026-12-08
+Il responsabile ha consolidato le nove decisioni tecniche della revisione 9 (formazione incompleta, Infermieristica, specializzazioni, distribuzioni, redditi base, patrimonio zero a 18 anni, correzione biografie incompatibili, stime da biografia nota, intensità da ore e qualità) e richiesto «Prepariamo la specifica completa per la revisione formale.» Totale 57 preferenze condivise. La revisione 10 raccoglie tali decisioni e propone le chiusure tecniche residue; non è ancora approvata formalmente. Stato proposed, approval null. Nessuna modifica al gameplay.

@@ -25,3 +25,13 @@ una meccanica. Non imporre una review di un secondo collaboratore se il progetto
 Rileggere la configurazione salvata e gli endpoint accessibili. Annotare commit/PR, esecuzione CI,
 controlli richiesti e ogni limite ancora presente. Non pubblicare né modificare piano a pagamento
 senza autorizzazione. L'autorizzazione alla pubblicazione è già stata ricevuta per questo intervento.
+
+## Esito verificato dello sprint
+
+- Implementazione: commit `85f51bffd56ddb48f9ae29cd38c4d262cc6d02c3`, [PR #1](https://github.com/alex111222333/republic-political-simulator/pull/1), ancora da integrare.
+- `npm test`: 20/20 superati localmente (Windows, Node 26) e in CI (Ubuntu, Node 22).
+- [Run CI 48133961807](https://github.com/alex111222333/republic-political-simulator/actions/runs/48133961807): job `design-check` success; test e confronto reale base/head superati, 21 file cambiati.
+- Dopo l'intervento dell'utente, API repository: `private: false`, `visibility: public`. Pubblicazione verificata.
+- Dopo pubblicazione: `/rulesets` restituisce `[]`; `/branches/main` continua a mostrare `protected: false`, enforcement off e nessun required check. Non è attivo un blocco obbligatorio dei merge.
+- Operazione browser interrotta da Escape; nessuna regola di protezione salvata o dichiarata attiva. Riprendere dalle impostazioni Branches per configurare e verificare main, PR obbligatorie e design-check required.
+- Gameplay, versione e configurazione v0.0.2 invariati; sette schede MEC ancora proposed con approval null. Nessuna build APK avviata.

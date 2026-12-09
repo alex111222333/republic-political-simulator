@@ -164,3 +164,20 @@ C3: nominabili per primi, opzione per consultare gli esclusi con motivo consenti
 senza dati privati. Alternative conservate nella scheda.
 Gruppo C ancora aperto su risorse; gruppo D aperto. MEC-004 proposed/approval null.
 Nessuna nuova approvazione completa, implementazione o modifica agli snapshot approvati.
+
+## MEC-004 — revisione 6, finanze e sedi — 2026-12-09
+Fonte: continuazione di 01 Game_Design. Dopo «non mi compaiono riquadri»,
+le tre alternative sono state ripresentate in chat come C4/C5/C6 A/B.
+Risposta del responsabile:
+> confermo consigliate
+
+Confermate C4 A tesoriere autorizza spese ordinarie entro finalità/limiti espliciti;
+C5 A organizzatore propone sede, autorità politica competente approva,
+tesoreria autorizza impegni finanziari; C6 A nuove operazioni bloccate in assenza
+di titolare necessario salvo altra autorità già esplicitamente valida,
+senza sostituto automatico; obblighi già assunti seguono regole contabili.
+Alternative non selezionate conservate nella scheda.
+Non è approvazione di costi, soglie, budget territoriali, nuove supplenze o
+specifiche MEC-001/005 complete. Operazioni successive alla preview consultabile.
+Matrice concreta e gruppo D ancora aperti. Registro proposed/approval null.
+Nessuna modifica agli snapshot approvati, runtime o checker.

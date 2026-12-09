@@ -58,3 +58,8 @@ revisione separata MEC-003), C2 preview consultabile con comandi manuali di carr
 nel successivo incremento v0.0.3, C3 nominabili per primi ed esclusi consultabili
 con motivo consentito. C su risorse e D ancora aperti; proposed/approval null.
 Nessuna implementazione, modifica snapshot approvati o nuova validazione.
+
+MEC-004 r6: confermate C4/C5/C6 su spese ordinarie, sedi e vacanza dell'autorità.
+Matrice concreta, specifiche pertinenti MEC-001/005 e gruppo D ancora aperti.
+Operazioni successive alla prima preview; nessun costo/soglia/budget approvato qui.
+Registry proposed/approval null invariato, nessuna implementazione o nuovo playtest.

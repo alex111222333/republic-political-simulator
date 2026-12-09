@@ -46,3 +46,7 @@
 - MEC-004 r5: confermate C1/C2/C3 su passaggio unico fra incarichi incompatibili,
   preview consultabile e lista candidati. C1 richiede revisione separata MEC-003;
   nessuno snapshot approvato modificato, nessun codice o nuova approvazione completa.
+
+- MEC-004 r6: registrate C4/C5/C6 confermate su autorizzazioni finanziarie, sedi
+  e assenza di supplenza automatica. Parametri economici e matrice concreta aperti;
+  nessuna approvazione completa o modifica runtime.

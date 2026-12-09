@@ -1,9 +1,9 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 5 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 6 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A/B e prime tre scelte C confermati come direzione progettuale.
-Gruppo C ancora da completare su risorse e gruppo D aperto.
+Gruppi A/B e sei scelte C confermati come direzione progettuale.
+Matrice concreta ancora da completare e gruppo D aperto.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
@@ -220,7 +220,7 @@ Non modificare qui snapshot, hash o stato di approvazione MEC-003.
 La precedente scelta di chiudere prima B4/B5/B6 resta nella storia;
 la conferma successiva di C1 seleziona ora la direzione, senza approvazione retroattiva.
 
-### Gruppo C — procedure e risorse (prime tre preferenze confermate)
+### Gruppo C — procedure e risorse (sei preferenze confermate)
 Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione
 statutaria effettiva. Accettare/rifiutare spetta al candidato; dimissioni al titolare;
 ritiro e invalidazione seguono l'autorità specifica dell'offerta.
@@ -273,10 +273,60 @@ C3 — Elenco candidati nella futura UI di nomina:
   Nessun ordinamento tramite punteggio NPC privato; motivazione ed elenco rispettano
   proiezioni autorizzate. Nessuna selezione UI garantisce l'esito al commit.
 
-Queste tre scelte sono preferenze, non approvazione completa. Restano da chiudere
-matrice operazioni/ruoli/preset/risorse, autorizzazioni finanziarie e sedi,
+C1/C2/C3 sono preferenze, non approvazione completa. C4/C5/C6 sottostanti
+consolidano la direzione su risorse; restano matrice concreta,
 revisione MEC-003 pertinente e gruppo D.
 
+
+
+#### C4/C5/C6 — finanze e sedi: preferenze confermate il 2026-12-09
+Fonte: continuazione di 01 Game_Design, dopo riproposizione in chat delle
+alternative A/B (i riquadri selezionabili non risultavano visibili), il responsabile:
+> confermo consigliate
+
+Selezionate C4 A, C5 A, C6 A. La conferma riguarda questi tre punti,
+non costi, soglie monetarie, budget territoriali, supplenze o altre regole non presentate.
+Operazioni successive alla prima preview consultabile, come C2.
+
+C4 — Spese ordinarie:
+- Il tesoriere autorizza entro finalità e limiti esplicitamente autorizzati.
+  Non è un permesso generale di spendere: risorsa, ambito e limiti devono essere
+  definiti e validati nella matrice statutaria/procedurale e da MEC-005.
+- Alternativa non selezionata: approvazione politica e del tesoriere per ogni
+  nuova spesa ordinaria. Non si introduce doppia approvazione universale.
+- Lettura delle finanze e autorizzazione di spesa restano permessi distinti.
+  Fondi sufficienti sono condizione di fattibilità, non fonte di autorità.
+  Nessun nuovo diritto sul patrimonio personale altrui o su fondi di altri ambiti.
+
+C5 — Apertura e chiusura sedi:
+- Organizzatore propone; autorità politica competente prevista dallo statuto
+  approva; tesoreria autorizza gli impegni finanziari.
+- Alternativa non selezionata: organizzatore decide entro autorizzazione
+  preventiva esplicita, con solo controllo finanziario della tesoreria.
+- Non attribuire automaticamente l'approvazione politica al segretario in ogni
+  preset: se spetta a un organo collegiale con procedura futura, non simularne
+  l'approvazione tramite un singolo personaggio.
+- Non conferire impegni di spesa al solo organizzatore. Costi di apertura,
+  mantenimento/chiusura ed effetti operativi richiedono MEC-001/005 complete.
+  Questa direzione non decide costi, tempi, soglie o budget territoriali.
+
+C6 — Vacanza di una carica autorizzante:
+- Nuove operazioni bloccate salvo altra fonte di autorità già esplicitamente
+  valida. Nessun sostituto automatico per gerarchia, appartenenza o vacanza.
+- Alternativa non selezionata: progettare una supplenza statutaria esplicita.
+  Nessun potere aggiuntivo al reggente oltre B6 e limiti MEC-003.
+- Gli obblighi già assunti continuano secondo le regole contabili pertinenti.
+  Non cancellare costi o fermare il tick contabile per la sola vacanza.
+  Non introdurre qui nuove regole di pagamento, insolvenza o annullamento contratti.
+
+Restano da precisare nelle specifiche pertinenti: catalogo delle spese ordinarie,
+limiti e origine delle autorizzazioni, risorse finanziarie reali, ambiti territoriali,
+matrice dei quattro preset, effetti e lifecycle delle approvazioni per sedi.
+La distinzione tra funzioni non impone qui tre persone distinte: applicazione dei
+cumuli compatibili, fonti di autorità e possibili vincoli procedurali da esplicitare
+nella matrice finale, senza inventare approvazioni o un nuovo vincolo di separazione.
+Nessuna nuova regola dettagliata MEC-001/005 o modifica MEC-003 viene approvata
+implicitamente. MEC-004 rimane proposed/approval null.
 
 ### Gruppo D — tempo, deleghe e tracciabilità (da discutere)
 Proposta: nessuna memorizzazione di permessi come verità persistente; derivarli

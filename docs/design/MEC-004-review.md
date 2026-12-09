@@ -125,3 +125,21 @@ Verifica locale r5: npm test 47/47 superati; controllo strutturale checkDesign
 programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
 nuova UI, APK o playtest. Hash LF proposta r5:
 45ecffc5a1dcdff1593fe7c3a1fba1ce31acc7a686e4286dc48afd02d4687521.
+
+## Avanzamento r6 — 9 dicembre 2026
+Confermate C4 A/C5 A/C6 A con «confermo consigliate».
+Riquadri non visibili al responsabile: valide le alternative A/B riproposte
+direttamente in chat, non una selezione automatica delle opzioni.
+Registrate autorizzazioni finanziarie ordinarie, catena proposta/approvazione
+politica/autorizzazione finanziaria per sedi e assenza di supplenza automatica.
+MEC-001/005 lette sul main: entrambe ancora proposte iniziali incomplete.
+Costi, soglie, budget territoriali, lifecycle approvazioni e matrice concreta aperti.
+Nessun vincolo di tre persone distinte inventato; cumuli e vincoli procedurali
+saranno resi espliciti nella matrice. Gruppo D aperto.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r6: npm test 47/47 superati; controllo strutturale checkDesign
+programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
+nuova UI, APK o playtest. Hash LF proposta r6:
+bd87b6099f1bdfa1edd8aa57e4e16e0c63598b91d9ec19383051eaa8da988d0b.

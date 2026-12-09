@@ -15,7 +15,8 @@ function copyTimeline(state, date) {
 
 function publish(state, type, context, actorRef, visibility, causeCode = type) {
   const sequence = state.organizationEvents.length + 1;
-  state.organizationEvents.push({eventId: 'organization-event:' + sequence, sequence, gameDate: state.asOf,
+  const entityId = context.appointmentId ?? context.offerId;
+  state.organizationEvents.push({eventId: type + ':' + entityId, sequence, gameDate: state.asOf,
     type, ...context, actorRef, causeCode, visibility});
 }
 
@@ -62,7 +63,7 @@ function resolveOffer(state, offer, decision) {
   const index = state.regencyEpisodes.findIndex(e => e.episodeId === offer.episodeId);
   concludeOffer(state, offer, 'accepted', 'accepted', actor);
   state.regencyEpisodes[index] = {...state.regencyEpisodes[index], status: 'accepted'};
-  const appointment = {appointmentId: offer.offerId + ':mandate', characterId: offer.candidateId, positionId: offer.positionId,
+  const appointment = {appointmentId: offer.positionId + ':mandate:' + state.asOf, characterId: offer.candidateId, positionId: offer.positionId,
     startDate: state.asOf, plannedEndDate: addDays(state.asOf, statute.regency.days), statuteVersionId: statute.versionId,
     endedAt: null, endReason: null, appointedBy: null, assignmentMethod: 'statutorySuccession',
     originAppointmentId: offer.originAppointmentId};
@@ -72,10 +73,19 @@ function resolveOffer(state, offer, decision) {
 }
 
 // Manual replies are limited to the currently controlled character and its own valid offer.
-export function respondToOwnRegencyOffer(state, offerId, decision) {
+function ownPendingOffer(state, offerId) {
   const controlled = state.characterStore.controlledCharacterId;
   const offer = (state.offers ?? []).find(o => o.offerId === offerId && o.candidateId === controlled);
-  if (!offer || !['accept', 'decline'].includes(decision) || !validOffer(state, offer)) {
+  return offer && validOffer(state, offer) ? offer : null;
+}
+
+export function canRespondToOwnRegencyOffer(state, offerId) {
+  return Boolean(ownPendingOffer(state, offerId));
+}
+
+export function respondToOwnRegencyOffer(state, offerId, decision) {
+  const offer = ownPendingOffer(state, offerId);
+  if (!offer || !['accept', 'decline'].includes(decision)) {
     return {ok: false, code: 'PRECONDITION_FAILED', state};
   }
   const next = copyTimeline(state, state.asOf);

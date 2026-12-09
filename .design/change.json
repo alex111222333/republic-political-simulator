@@ -1,9 +1,9 @@
 {
   "version": 1,
   "mechanics": [{
-    "id": "MEC-003",
-    "files": ["src/simulation/organization-scenario.mjs", "src/simulation/organization-timeline.mjs"],
-    "tests": ["tests/organization-timeline.test.mjs"],
-    "docs": ["docs/implementation/MEC-003-regency-calendar.md", "docs/PROJECT_STATE.md"]
+    "id": "MEC-004",
+    "files": ["src/simulation/preview-setup.mjs", "src/simulation/preview-permissions.mjs", "src/simulation/preview-projections.mjs", "src/simulation/organization-timeline.mjs"],
+    "tests": ["tests/preview-permissions.test.mjs"],
+    "docs": ["docs/implementation/MEC-004-preview-permissions.md", "docs/PROJECT_STATE.md"]
   }]
 }

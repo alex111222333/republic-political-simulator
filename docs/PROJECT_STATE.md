@@ -63,3 +63,8 @@ MEC-004 r6: confermate C4/C5/C6 su spese ordinarie, sedi e vacanza dell'autorit√
 Matrice concreta, specifiche pertinenti MEC-001/005 e gruppo D ancora aperti.
 Operazioni successive alla prima preview; nessun costo/soglia/budget approvato qui.
 Registry proposed/approval null invariato, nessuna implementazione o nuovo playtest.
+
+MEC-004 r7: confermate D1/D2/D3 su autorizzazioni pendenti e deleghe future.
+Preferenze A/B/C/D raccolte; matrice concreta, errori/audit, eventi, test e dipendenze
+ancora da completare. Specifica non ancora approvabile; proposed/approval null.
+D2/D3 non introducono deleghe operative v0.0.3. Nessun codice o nuova validazione.

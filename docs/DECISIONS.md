@@ -181,3 +181,18 @@ Non è approvazione di costi, soglie, budget territoriali, nuove supplenze o
 specifiche MEC-001/005 complete. Operazioni successive alla preview consultabile.
 Matrice concreta e gruppo D ancora aperti. Registro proposed/approval null.
 Nessuna modifica agli snapshot approvati, runtime o checker.
+
+## MEC-004 — revisione 7, prime tre scelte D — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle
+alternative D1/D2/D3 A/B:
+> tutte scelte consigliati
+
+Confermate D1 A riconferma della nuova autorità competente per autorizzazioni
+pendenti legate al mandato specifico cessato, senza annullare obblighi assunti
+né derogare alle offerte MEC-003; D2 A nessuna subdelega nella prima versione
+futura delle deleghe; D3 A scadenza esplicita, revocabilità, cessazione alla perdita
+della fonte e nessun rinnovo automatico. D2/D3 direzioni v0.0.4, non operativo v0.0.3.
+Alternative conservate nella scheda. Nessuna approvazione completa, costo o durata
+massima delle deleghe attribuiti. Registro MEC-004 proposed/approval null invariato.
+Aggiunto elenco dei completamenti necessari per matrice, errori/audit, eventi,
+casi limite, dipendenze e revisione separata MEC-003. Nessun codice o nuovo playtest.

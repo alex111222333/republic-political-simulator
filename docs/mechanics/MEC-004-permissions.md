@@ -1,9 +1,9 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 6 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 7 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A/B e sei scelte C confermati come direzione progettuale.
-Matrice concreta ancora da completare e gruppo D aperto.
+Gruppi A/B/C e tre scelte D confermati come direzione progettuale.
+Matrice, casi limite e contratti concreti ancora da completare.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
@@ -328,7 +328,7 @@ nella matrice finale, senza inventare approvazioni o un nuovo vincolo di separaz
 Nessuna nuova regola dettagliata MEC-001/005 o modifica MEC-003 viene approvata
 implicitamente. MEC-004 rimane proposed/approval null.
 
-### Gruppo D — tempo, deleghe e tracciabilità (da discutere)
+### Gruppo D — tempo, deleghe e tracciabilità (tre preferenze confermate)
 Proposta: nessuna memorizzazione di permessi come verità persistente; derivarli
 dallo stato corrente. Rivalidare ogni comando al commit, anche dopo anteprima UI.
 Revoca/scadenza/dimissioni rimuovono subito la fonte, senza cancellare storico.
@@ -338,6 +338,68 @@ Per v0.0.4 studiare delega esplicita con delegante/delegato, fonte, azione, riso
 ambito, inizio/fine e revoca: mai più ampia della fonte e mai oltre la sua validità.
 Subdelega, concorso di deleghe e vincoli non delegabili ancora aperti. Questi sono
 punti di studio, non regole approvate né deleghe operative v0.0.3.
+
+
+#### D1/D2/D3 — preferenze confermate il 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative
+D1/D2/D3 A/B presentate direttamente in chat:
+> tutte scelte consigliati
+
+Confermate tutte A. La cessazione immediata dei poteri era già un vincolo;
+queste scelte completano direzioni su autorizzazioni pendenti e deleghe future.
+
+D1 — Autorizzazioni ancora da eseguire:
+- Se l'autorizzazione dipendeva dal mandato specifico cessato, serve conferma
+  della nuova autorità competente prima di eseguire l'operazione.
+- Alternativa non selezionata: sopravvivenza come decisione dell'organizzazione
+  salvo revoca e verifica delle condizioni.
+- Ambito: autorizzazioni pendenti e non ancora tradotte in obblighi assunti.
+  Esempio: apertura sede approvata, contratto non ancora stipulato.
+  Obblighi già assunti continuano secondo MEC-001/005 pertinenti; non annullati qui.
+- Non deroga alle offerte MEC-003: perdita della fonte specifica invalida l'offerta,
+  non trasferisce la proposta al successore. Neppure una riconferma riattiva
+  silenziosamente quell'offerta: valgono le procedure approvate.
+- Stati, eventi di riconferma, esatta frontiera dell'impegno e gestione delle
+  approvazioni politiche/finanziarie multiple da specificare con MEC-001/005.
+  La nuova autorità deve essere effettivamente competente, non un successore automatico.
+
+D2 — Subdelega:
+- Nessuna subdelega nella prima versione del futuro sistema; solo titolare
+  originario può attribuire le deleghe nei limiti del suo potere delegabile.
+- Alternativa non selezionata: catene di subdelega esplicitamente autorizzate.
+- Preferenza per v0.0.4, non funzionalità della preview o della v0.0.3.
+  Non crea diritti delegabili oggi; catalogo e vincoli da approvare separatamente.
+
+D3 — Durata delle deleghe:
+- Ogni delega ha scadenza esplicita, è revocabile e termina comunque se viene
+  meno l'autorità da cui deriva. Nessun rinnovo automatico.
+- Alternativa non selezionata: deleghe senza scadenza propria fino a revoca
+  o cessazione della fonte.
+- Preferenza futura v0.0.4 come D2; durata massima, rinnovo esplicito, schema,
+  azioni delegabili e comandi restano da definire prima di implementare.
+  Non attribuisce ulteriori poteri al reggente statutario MEC-003.
+
+Confermate le direzioni A/B/C/D presentate, non una specifica completa approvabile.
+Nessuna nuova regola dettagliata per risorse o deleghe viene dedotta dalle conferme.
+
+#### Punti da completare prima della revisione formale
+1. Matrice azioni/risorse/ruoli/preset/territori: pubblica lettura, profilo proprio,
+   offerta privata/storico personale, archivio della carica, whitelist reggenza.
+2. Catalogo reasonCode pubblici, dati negli errori e condizioni del risultato;
+   comando negato senza mutazione e tracciabilità delle operazioni riuscite.
+   Eventuale audit dei tentativi negati non ancora deciso.
+3. Eventi con fonte autorizzante e visibilità; rivalidazione al commit, tick/load,
+   invalidazione cache e contratto MEC-007; fixture e test normali/limite.
+4. Revisione separata MEC-003 per C1, con offerte condizionate, cambio atomico
+   e policy NPC equivalente. Snapshot attuale resta approvato e invariato.
+5. Contratti MEC-001/005: costi/risorse, finalità/limiti di spesa, ambiti finanziari,
+   catena approvazioni, riconferma D1 e obblighi già assunti. Nessun parametro scelto.
+6. Separare esplicitamente criteri preview, completamento v0.0.3 e direzioni future
+   v0.0.4; nessuna delega operativa nella v0.0.3.
+
+Queste sono attività di completamento, non decisioni già prese. Se richiedono
+nuove regole, presentarle come proposte e ottenerne il consenso prima di congelare
+la revisione completa da sottoporre ad approvazione formale con hash.
 
 ## Permissions
 Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,

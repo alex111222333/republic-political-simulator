@@ -143,3 +143,20 @@ Verifica locale r6: npm test 47/47 superati; controllo strutturale checkDesign
 programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
 nuova UI, APK o playtest. Hash LF proposta r6:
 bd87b6099f1bdfa1edd8aa57e4e16e0c63598b91d9ec19383051eaa8da988d0b.
+
+## Avanzamento r7 — 9 dicembre 2026
+Confermate D1 A/D2 A/D3 A con «tutte scelte consigliati».
+Riconferma autorizzazioni pendenti dipendenti dal mandato cessato; nessuna
+deroga alle offerte MEC-003 o cancellazione di obblighi già assunti.
+Deleghe senza subdelega, a scadenza e revocabili: solo direzioni future v0.0.4.
+Nessuna durata massima o funzionalità delega v0.0.3 approvata implicitamente.
+Preparato elenco dei punti aperti: matrice concreta, reasonCode, eventuale audit
+dei tentativi negati, eventi/cache/load, test/fixture, revisione MEC-003 e MEC-001/005.
+I gruppi di preferenze non costituiscono ancora specifica completa approvabile.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r7: npm test 47/47 superati; controllo strutturale checkDesign
+programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
+nuova UI, APK o playtest. Hash LF proposta r7:
+ba3c91f9e774cc0c37c4f5630130ceb7a31961a33b926e0a8e766c6e404e4e12.

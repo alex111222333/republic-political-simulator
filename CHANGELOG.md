@@ -50,3 +50,6 @@
 - MEC-004 r6: registrate C4/C5/C6 confermate su autorizzazioni finanziarie, sedi
   e assenza di supplenza automatica. Parametri economici e matrice concreta aperti;
   nessuna approvazione completa o modifica runtime.
+
+- MEC-004 r7: registrate D1/D2/D3 confermate; elenco dei punti aperti prima della
+  revisione formale. Deleghe soltanto direzione futura v0.0.4; nessun codice.

@@ -68,3 +68,8 @@ MEC-004 r7: confermate D1/D2/D3 su autorizzazioni pendenti e deleghe future.
 Preferenze A/B/C/D raccolte; matrice concreta, errori/audit, eventi, test e dipendenze
 ancora da completare. Specifica non ancora approvabile; proposed/approval null.
 D2/D3 non introducono deleghe operative v0.0.3. Nessun codice o nuova validazione.
+
+MEC-004 r8: [matrice dei permessi proposta](design/MEC-004-permission-matrix.md)
+con preview/incrementi/futuro distinti e dieci lacune esplicite; nessuna nuova
+approvazione attribuita dalla richiesta di preparazione. Matrice da revisionare,
+meccanica proposed/approval null invariata. Nessun codice, APK o playtest nuovo.

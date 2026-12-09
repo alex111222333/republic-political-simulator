@@ -160,3 +160,29 @@ Verifica locale r7: npm test 47/47 superati; controllo strutturale checkDesign
 programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
 nuova UI, APK o playtest. Hash LF proposta r7:
 ba3c91f9e774cc0c37c4f5630130ceb7a31961a33b926e0a8e766c6e404e4e12.
+
+## Avanzamento r8 — matrice dei permessi, 9 dicembre 2026
+Richiesta: «ok allora procediamo preparando la matrice dei permessi».
+Aggiunto docs/design/MEC-004-permission-matrix.md: 39 righe operative
+(P 17, O 11, R 8, F 3), quattro ambiti temporali di lettura del documento
+(preview, incrementi carriera e risorse v0.0.3, futuro v0.0.4),
+matrice nazionale dei quattro preset, proiezioni, fixture di progetto e 10 lacune.
+Le fixture non sono test del risolutore: non implementato.
+V vincoli, C preferenze, P precisazioni candidate e Aperto distinti.
+Rilette MEC-002/003 e codice world/organization su main invariato 6d707a1.
+MEC-007 sul suo branch consultata allo stato attuale; nessun permesso derivato
+da quella proposta e nessuna modifica al suo branch.
+Punti preview da chiudere: setup, classificazione statuto, risorse reggenza,
+processi automatici di carriera, schema/proiezioni, errori, gate dell'allegato.
+Nessun elenco privato di iscritti, fondo territoriale o evento inventato.
+Q5 non consente conservazione di poteri scaduti: valutare sempre la data corrente.
+Branch/PR #11 riutilizzati, aggiornati rispetto al main. Solo documentazione,
+nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r8: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo di sette file documentali senza errori. Controllo matrice: 39 ID unici,
+sequenze P01–P17/O01–O11/R01–R08/F01–F03 complete, MEC-004 proposed/approval null.
+Hash LF scheda r8: be64be10e1832a5e38176d233b96c852f0e74b8bcfd26c394ea8e4b25d18178b.
+Hash LF matrice r1: 9d3ad51431bd91ce8434d5c85fd7aa058f40ad0978d1c201874b3f3125bb26d5.
+Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
+nuova UI, APK o playtest effettuati.

@@ -196,3 +196,17 @@ Alternative conservate nella scheda. Nessuna approvazione completa, costo o dura
 massima delle deleghe attribuiti. Registro MEC-004 proposed/approval null invariato.
 Aggiunto elenco dei completamenti necessari per matrice, errori/audit, eventi,
 casi limite, dipendenze e revisione separata MEC-003. Nessun codice o nuovo playtest.
+
+## MEC-004 — revisione 8, matrice proposta — 2026-12-09
+Fonte: richiesta del responsabile:
+> ok allora procediamo preparando la matrice dei permessi
+
+Preparata matrice P01–P17 preview, O01–O11 carriera successiva, R01–R08 risorse,
+F01–F03 futuro deleghe, fixture e Q1–Q10 punti aperti.
+Distinti vincoli MEC-002/003, preferenze già confermate e precisazioni candidate.
+La richiesta autorizza la preparazione, non approva matrice, schema setup,
+visibilità statuto, whitelist reggenza o processi automatici della preview.
+Specifiche/hash approvati MEC-002/003 e registro invariati, MEC-004 proposed.
+Nessuna nuova scelta attribuita al responsabile né implementazione o APK.
+Prima della revisione formale congelare anche le regole della matrice nello
+snapshot approvato, senza affidarsi a un allegato modificabile fuori hash.

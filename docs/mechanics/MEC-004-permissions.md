@@ -1,12 +1,13 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 7 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 8 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
 Gruppi A/B/C e tre scelte D confermati come direzione progettuale.
 Matrice, casi limite e contratti concreti ancora da completare.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
+[Matrice proposta dei permessi](../design/MEC-004-permission-matrix.md).
 
 ## Scope
 Sistema centralizzato nel motore puro per autorizzare comandi e proiezioni informative,
@@ -400,6 +401,31 @@ Nessuna nuova regola dettagliata per risorse o deleghe viene dedotta dalle confe
 Queste sono attività di completamento, non decisioni già prese. Se richiedono
 nuove regole, presentarle come proposte e ottenerne il consenso prima di congelare
 la revisione completa da sottoporre ad approvazione formale con hash.
+
+
+## Matrice dei permessi — proposta allegata r1
+[Matrice leggibile](../design/MEC-004-permission-matrix.md), allegato integrante
+di questa revisione di lavoro 8, non approvato formalmente.
+Distingue V vincoli già approvati, C preferenze confermate, P precisazioni candidate
+e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API.
+
+- Preview: P01–P17, creazione/inizializzazione, proiezioni proprie e pubbliche,
+  finanze nazionali esistenti, organigramma, calendario e confini UI.
+- Successivi incrementi v0.0.3: O01–O11 procedure e storico, R01–R08 spese e sedi;
+  nessuna procedura futura o risorsa inesistente viene autorizzata.
+- Direzioni v0.0.4: F01–F03 deleghe senza implementazione nella v0.0.3.
+- Fixture di progetto e lacune Q1–Q10 esplicitano contratti e scelte ancora aperti.
+
+Nuove precisazioni P non dedotte come consenso dal responsabile: contesto setup
+prima dell'esistenza dell'attore, statuto pubblico candidato, schema proiezioni,
+whitelist reggenza e processi automatici della preview da completare.
+Mandati sempre valutati alla data corrente; nessun potere scaduto conservato
+perché i comandi manuali di carriera sono rinviati.
+L'allegato cambia con la proposta e deve essere congelato insieme alla revisione
+completa per l'approvazione formale. Non usare approvazione/hash della sola scheda
+per autorizzare modifiche successive a regole normative nell'allegato.
+La scelta di come includere integralmente la matrice nello snapshot/hash
+della futura revisione formale resta da chiudere senza cambiare il checker.
 
 ## Permissions
 Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,

@@ -53,3 +53,6 @@
 
 - MEC-004 r7: registrate D1/D2/D3 confermate; elenco dei punti aperti prima della
   revisione formale. Deleghe soltanto direzione futura v0.0.4; nessun codice.
+
+- MEC-004 r8: matrice documentale dei permessi, profili/ambiti/condizioni,
+  quattro preset, fixture e punti aperti. Proposta, nessuna implementazione.

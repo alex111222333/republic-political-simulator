@@ -210,3 +210,20 @@ Specifiche/hash approvati MEC-002/003 e registro invariati, MEC-004 proposed.
 Nessuna nuova scelta attribuita al responsabile né implementazione o APK.
 Prima della revisione formale congelare anche le regole della matrice nello
 snapshot approvato, senza affidarsi a un allegato modificabile fuori hash.
+
+## MEC-004 — revisione 9, E1/E2/E3 preview confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta alle alternative E1/E2/E3:
+> tutte A
+
+E1: statuto e regole organi pubblici anche agli altri partiti, senza archivi interni
+o dati personali degli iscritti. E2: nella prima preview reggente con viste
+organizzative pubbliche previste, senza documenti interni aggiuntivi inventati;
+accessi futuri B6 insieme alle risorse definite. E3: scadenze mandati e
+successione/reggenza automatiche MEC-003 già nella preview, comandi manuali
+di nomina/revoca/dimissione nell'incremento successivo.
+Consenso obbligatorio MEC-003 conservato: P18/P19 per consultare e rispondere
+alla propria offerta statutaria, giocatore libero/NPC policy approvata.
+Non è una nomina manuale libera né nuova regola di assegnazione senza consenso.
+Matrice r2: Q2/Q3/Q5 direzioni chiuse, altre lacune ancora esplicite.
+Nessuna approvazione formale completa; registro proposed/approval null invariato.
+Nessun runtime, snapshot approvato, manifest o checker modificato.

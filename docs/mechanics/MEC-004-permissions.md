@@ -1,8 +1,8 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 8 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 9 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A/B/C e tre scelte D confermati come direzione progettuale.
+Gruppi A/B/C, tre scelte D e precisazioni preview E1/E2/E3 confermati come direzione progettuale.
 Matrice, casi limite e contratti concreti ancora da completare.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
@@ -403,22 +403,23 @@ nuove regole, presentarle come proposte e ottenerne il consenso prima di congela
 la revisione completa da sottoporre ad approvazione formale con hash.
 
 
-## Matrice dei permessi — proposta allegata r1
+## Matrice dei permessi — proposta allegata r2
 [Matrice leggibile](../design/MEC-004-permission-matrix.md), allegato integrante
-di questa revisione di lavoro 8, non approvato formalmente.
+di questa revisione di lavoro 9, non approvato formalmente.
 Distingue V vincoli già approvati, C preferenze confermate, P precisazioni candidate
 e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API.
 
-- Preview: P01–P17, creazione/inizializzazione, proiezioni proprie e pubbliche,
+- Preview: P01–P19, creazione/inizializzazione, proiezioni proprie e pubbliche,
   finanze nazionali esistenti, organigramma, calendario e confini UI.
-- Successivi incrementi v0.0.3: O01–O11 procedure e storico, R01–R08 spese e sedi;
+- Carriera: O01–O11 procedure e storico (O06 automatico già nella preview); R01–R08 spese e sedi nei successivi incrementi v0.0.3;
   nessuna procedura futura o risorsa inesistente viene autorizzata.
 - Direzioni v0.0.4: F01–F03 deleghe senza implementazione nella v0.0.3.
 - Fixture di progetto e lacune Q1–Q10 esplicitano contratti e scelte ancora aperti.
 
 Nuove precisazioni P non dedotte come consenso dal responsabile: contesto setup
 prima dell'esistenza dell'attore, statuto pubblico candidato, schema proiezioni,
-whitelist reggenza e processi automatici della preview da completare.
+whitelist reggenza e processi automatici della preview ora precisati da E1/E2/E3;
+contesto setup e schema proiezioni restano da completare.
 Mandati sempre valutati alla data corrente; nessun potere scaduto conservato
 perché i comandi manuali di carriera sono rinviati.
 L'allegato cambia con la proposta e deve essere congelato insieme alla revisione
@@ -426,6 +427,34 @@ completa per l'approvazione formale. Non usare approvazione/hash della sola sche
 per autorizzare modifiche successive a regole normative nell'allegato.
 La scelta di come includere integralmente la matrice nello snapshot/hash
 della futura revisione formale resta da chiudere senza cambiare il checker.
+
+
+## E1/E2/E3 — precisazioni preview confermate il 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative E1/E2/E3:
+> tutte A
+
+- E1 A: statuto e regole degli organi pubblici, anche per osservatori di altri partiti;
+  nessuna pubblicazione implicita di archivi interni o dati degli iscritti.
+- E2 A: il reggente nella prima preview usa viste organizzative pubbliche già previste;
+  nessun documento interno aggiuntivo inventato. Accessi futuri B6 solo insieme a
+  risorse esplicitamente definite; nessun riepilogo riservato delle offerte altrui.
+- E3 A: includere scadenze dei mandati e successione/reggenza automatiche MEC-003,
+  oltre al calendario/tick contabile esistenti. Nomine, revoche e dimissioni
+  manuali restano nell'incremento successivo.
+
+Conseguenza del consenso obbligatorio MEC-003: le offerte statutarie di reggenza
+devono poter essere consultate e accettate/rifiutate dal candidato controllato;
+gli NPC rispondono con la policy approvata, senza score privato esposto.
+Questo è il raccordo necessario con E3, non un comando per nominare liberamente
+un reggente o una riapertura di tutte le azioni manuali rinviate da C2.
+La procedura non impone un incarico al giocatore. Nessun potere dalla sola offerta.
+Nella matrice P18/P19 coprono il caso; O06 è un processo previsto già nella preview.
+
+Applicare durata, priorità di successione, unicità del ciclo per episodio,
+scadenza offerte, controllo mandato originario, consenso e limiti della reggenza
+dalla revisione MEC-003 approvata; nessun automatismo di nomina ordinaria.
+Scadenze e cessazioni aggiornano subito fonti di autorità, accessi e proiezioni.
+Le nuove precisazioni E non approvano la specifica MEC-004 completa.
 
 ## Permissions
 Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,

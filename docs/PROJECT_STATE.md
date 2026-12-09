@@ -73,3 +73,8 @@ MEC-004 r8: [matrice dei permessi proposta](design/MEC-004-permission-matrix.md)
 con preview/incrementi/futuro distinti e dieci lacune esplicite; nessuna nuova
 approvazione attribuita dalla richiesta di preparazione. Matrice da revisionare,
 meccanica proposed/approval null invariata. Nessun codice, APK o playtest nuovo.
+
+MEC-004 r9/matrice r2: E1/E2/E3 confermate; statuto pubblico, reggente senza
+nuovi documenti interni nella preview, scadenze e successione/reggenza automatiche
+MEC-003 incluse con consenso obbligatorio e policy NPC. Comandi manuali ordinari
+rinviati come C2; Q2/Q3/Q5 chiusi come direzione, non implementati. Proposed/approval null.

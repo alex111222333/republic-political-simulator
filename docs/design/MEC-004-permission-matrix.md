@@ -1,6 +1,6 @@
-# MEC-004 — Matrice dei permessi r1
+# MEC-004 — Matrice dei permessi r2
 
-Data: 2026-12-09. Allegato alla specifica MEC-004 revisione di lavoro 8.
+Data: 2026-12-09. Allegato alla specifica MEC-004 revisione di lavoro 9.
 Stato: proposta documentale, non autorizza implementazione.
 Base ufficiale: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Branch di lavoro: design/MEC-004-permissions; PR #11.
@@ -57,13 +57,15 @@ Tutte le righe indicano comportamento target, non funzionalità già integrate n
 | P08 | Consultare profilo proprio | Proprietario del profilo | Solo se stesso | Biografia completa, skill effettive e origine, tratti/ideologia propri, condizioni economiche iniziali; non perde accesso con la carica. Dati tecnici non necessari esclusi dalla vista candidata | V + P |
 | P09 | Consultare le finanze nazionali del proprio partito | Segretario nazionale ordinario o tesoriere nazionale con mandato attivo | Stesso partito, contabilità nazionale già presente | Lettura saldo, arretrati e cumulativi entrate/uscite del modello v0.0.2; valori illustrativi dichiarati. Non ledger, spesa o autorizzazione territoriale | V + C |
 | P10 | Consultare Finanze senza il mandato P09 | Nessun accesso ai valori | Sezione pubblicamente nota | Mostrare Riservato e motivo consentito, senza saldo/conteggi/anteprime. Organizzatore/iscritto/reggente da solo non ottiene P09 | C |
-| P11 | Consultare statuto e regole di composizione degli organi | Proposta: Pubblico | Partito/unità consultati | Statuto consultabile MEC-003; classificazione pubblica candidata Q2. Solo regole ed eventuali componenti già pubblici per incarico, non elenco privato di tutti gli iscritti | V + P |
-| P12 | Consultare riepilogo organizzativo come reggente | Pubblico per i dati P04/P05; nessun ampliamento privato implicito | Partito del reggente per eventuali accessi interni | I dati pubblici sono già consultabili. Documenti interni aggiuntivi solo se una risorsa concreta è enumerata nella whitelist; Q3 aperto | V + C |
+| P11 | Consultare statuto e regole di composizione degli organi | Pubblico | Tutti i partiti/unità consultati | E1 A: classificazione pubblica confermata; nessun archivio interno o elenco privato di iscritti incluso | V + C |
+| P12 | Consultare riepilogo organizzativo come reggente | Pubblico per P04/P05/P11 | Viste organizzative pubbliche previste | E2 A: nella preview nessun documento interno aggiuntivo né offerta privata altrui dalla sola reggenza. Accessi B6 futuri solo con risorse definite; propri dati e diritti indipendenti conservati | V + C |
 | P13 | Aprire viste, profili, filtri e cinque tab | Contesto di navigazione | Dati già filtrati per il personaggio controllato | Nessun tick, potere o effetto politico. Le viste non aggirano P04–P12. Cambiare profilo consultato non cambia il personaggio controllato | V + C |
 | P14 | Avanzare calendario 1/7 giorni | Controllo della simulazione previsto dal gioco | Tempo del mondo | Comando di sessione, non potere di una carica; preservare comportamento v0.0.2. Non attribuisce autorità sulle azioni di altri personaggi | V |
 | P15 | Vedere dettagli personali di un altro NPC | Non autorizzato dalla sola carica | Tratti, convinzioni private, patrimonio, seed, score NPC | Nessun nuovo accesso nella preview. L'NPC può usare i propri dati interni per la sua policy senza renderli noti agli altri | V + C |
 | P16 | Modificare personaggio/statuto dopo inizializzazione | Nessuna autorizzazione introdotta dalla preview | Mondo attivo | Editor iniziale non è un comando permanente. Statuto immutabile in partita v0.0.3; sviluppo personale dinamico fuori scope MEC-002 | V |
 | P17 | Leggere gli indicatori Stato già presenti | Conservare consultazione del runtime esistente | Dati macro dimostrativi attuali | Etichetta dimostrativa, unità e periodo quando disponibili; nessuna nuova simulazione o serie storica. Non si introduce privilegio politico | V |
+| P18 | Consultare propria offerta statutaria di reggenza e gli esiti comunicati | Candidato alla reggenza | Solo offerta rivolta a sé e relativo storico personale consentito | Consenso MEC-003 e B4, nessuna visibilità delle offerte di altri candidati o score privato. Leggere non attribuisce poteri | V + C |
+| P19 | Accettare/rifiutare propria offerta statutaria di reggenza | Candidato, NPC o controllato | Offerta pending nei 14 giorni, procedura statutaria valida, mandato originario ancora attivo e controlli MEC-003 | E3 e consenso obbligatorio: giocatore decide, NPC risponde con policy approvata. Non è nomina ordinaria né designazione libera del reggente; nessuna assegnazione forzata | V + C |
 
 La lettura pubblica cross-party non è un potere operativo sugli altri partiti.
 Cariche territoriali non conferiscono P09 e non si simulano conti territoriali assenti.
@@ -82,9 +84,11 @@ il secondo richiede MEC-006, ancora proposta.
 Schema esatto delle proiezioni e trattamento dei campi tecnici propri sono candidati,
 da congelare nella revisione completa. Non cambiano formule e snapshot MEC-002.
 
-## 2. Incrementi successivi v0.0.3 — procedure di carriera
+## 2. Procedure di carriera — incrementi successivi ed eccezione automatica preview
 
-Esclusi come comandi manuali dalla prima preview per C2.
+Nomine, revoche e dimissioni manuali escluse dalla prima preview per C2.
+E3 include già O06 e le risposte necessarie P18/P19 alle offerte di reggenza;
+nessuna estensione alle normali nomine manuali.
 Nessuna riga rende operative procedure che richiedono dipendenze ancora proposed.
 
 | ID | Operazione/dati | Fonte autorizzante | Ambito e precondizioni principali | Limiti/stato |
@@ -94,7 +98,7 @@ Nessuna riga rende operative procedure che richiedono dipendenze ancora proposed
 | O03 | Ritirare offerta ordinaria | Proponente con fonte specifica ancora valida | Propria offerta pendente | Cessazione fonte invalida offerta: successore non si appropria della pending |
 | O04 | Revocare incarico fiduciario | Titolare attuale della posizione autorizzante prevista dallo statuto | Stesso partito/ambito, incarico revocabile, autorità attuale | Non necessariamente persona che nominò; no revoca diretta elettivi |
 | O05 | Dimettersi | Titolare dell'incarico | Proprio mandato attivo | Perdita immediata dei poteri di quella fonte, altri poteri validi conservati; avvertire stallo pertinente |
-| O06 | Cessazioni/scadenze e successione statutaria | Sistema con causa verificata | Date, statuto, mandato originario e episodio di vacancy | Nessun amministratore fittizio; reggenza con consenso, durata e limiti MEC-003 |
+| O06 | Cessazioni/scadenze e successione statutaria | Sistema con causa verificata | Date, statuto, mandato originario e episodio di vacancy | Già nella preview E3: applicare ordine tick, invalidazioni, consenso, durata e unicità del ciclo MEC-003. Nessun amministratore fittizio o nomina ordinaria autonoma |
 | O07 | Leggere offerta ed esiti come parte | Candidato/proponente, contenuti legittimamente comunicati | Offerta a cui partecipa/ha partecipato | B2/B4: storico personale conservato dopo carica; no score o poteri residui |
 | O08 | Leggere archivio della carica come successore | Mandato attuale più permesso esplicito di archivio | Documenti pertinenti, stesso ambito, campi consentiti | B5: non eredità di conoscenza privata. Associazione precisa incarichi/archivi aperta Q4 |
 | O09 | Lasciare incompatibili e accettare insieme | Direzione C1 confermata, procedura ancora da rivedere | Offerta condizionata, fonte valida, requisiti, elenco mandati cessanti; tutto o niente | Richiede revisione separata MEC-003 e policy NPC. NON permesso già approvato sul base |
@@ -160,6 +164,9 @@ e non beneficia automaticamente di alcuna direzione futura.
 | Reggente che è anche tesoriere nazionale effettivo | Lettura P09 dal mandato tesoriere; nessun potere finanziario dalla sola reggenza |
 | Stessa biografia pubblica, diverso seed/skill privato NPC | Stessa stima mostrata, nessun leak |
 | Autorità persa dopo apertura dettaglio riservato | Vista/cache riservata invalidata; conferma comando non usa la vecchia capacità |
+| Reggenza offerta al personaggio controllato nella preview | Può consultare e accettare/rifiutare la propria offerta; nessuna assegnazione senza consenso |
+| Reggenza automatica NPC | Risposta secondo policy approvata, fonte originaria rivalidata e nessun score privato esposto |
+| Statuto di un altro partito | Consultabile per E1, senza archivi interni o elenco privato degli iscritti |
 | Offerta pending e fonte specifica cessata | Invalidata secondo MEC-003, non ereditata dal successore |
 | Ex proponente legge esito già comunicato di propria offerta | Consentito da B4, nessuna operazione residua |
 | Nuovo titolare apre archivio non ancora associato a un permesso | Nessun accesso dedotto dalla sola successione; definire Q4 |
@@ -168,15 +175,15 @@ e non beneficia automaticamente di alcuna direzione futura.
 | Fallimento controllo nel futuro passaggio C1 | Nessuna dimissione o nuovo mandato parziale; procedura ancora da approvare |
 | Richiesta privata su risorsa non conoscibile | Nessuna enumerazione/anteprima; codici e ordine dei controlli ancora da chiudere |
 
-## 6. Lacune e prossime decisioni, senza nuove approvazioni attribuite
+## 6. Tracciamento delle lacune e decisioni, senza approvazione completa attribuita
 
 | ID | Punto | Raccomandazione candidata / lavoro necessario | Impatto |
 |---|---|---|---|
 | Q1 | Creazione prima che esista actorCharacterId | Contesto setup distinto, consentito solo durante inizializzazione; bozza e conferma non riutilizzabili nel mondo attivo | Preview; contratto concreto da revisionare |
-| Q2 | Visibilità statuto | Proposta: statuto e regole degli organi pubblici; nessuna lista privata di iscritti | Preview; classificazione da confermare |
-| Q3 | Whitelist reggente | Proposta preview: sole viste organizzative pubbliche già esistenti; nessun nuovo documento interno finché non è definito. B6 resta valida per risorse future esplicite | Preview, nessuna estensione economica |
+| Q2 | Visibilità statuto | E1 A confermata: statuto e regole degli organi pubblici; nessuna lista privata di iscritti | Direzione chiusa, da includere nello snapshot formale |
+| Q3 | Whitelist reggente | E2 A confermata: sole viste organizzative pubbliche previste nella preview, nessun documento interno aggiuntivo. B6 futura solo con risorse definite | Direzione preview chiusa; nessuna estensione economica |
 | Q4 | Archivi offerta e successori | B4 personale definito; B5 richiede mappatura carica/archivio/campi/destinatari senza score o conoscenza privata | Incrementi di carriera successivi |
-| Q5 | Tick della preview con carriere solo consultabili | La validità dei mandati va sempre valutata alla data corrente: mai conservare poteri scaduti. Esplicitare quali transizioni/eventi automatici e procedura di reggenza integrare già, oltre ai processi contabili esistenti; nessuna scelta dedotta da C2 | Preview; comportamento NPC/processi da esplicitare |
+| Q5 | Tick e carriere nella preview | E3 A confermata: scadenze e successione/reggenza automatiche MEC-003, con offerte/consenso P18/P19 e policy NPC approvata. Validità sempre alla data corrente | Direzione chiusa; integrazione e fixture/test ancora da verificare |
 | Q6 | Errori e audit | Catalogo motivi divulgabili, precedenza privacy, eventuale registro tentativi negati; niente penalità o mutazioni implicite | Contratto motore/UI |
 | Q7 | Cambio incompatibili | Revisione separata MEC-003: offerta condizionata, transizione atomica e scelta NPC, senza riscrivere snapshot approvato | Incremento carriera |
 | Q8 | Risorse finanziarie e sedi | Costi, limiti, esecutore R05, autorità politica R03 per preset, territorialità e stati D1 con MEC-001/005 | Successivi incrementi v0.0.3 |

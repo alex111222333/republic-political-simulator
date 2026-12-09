@@ -49,3 +49,10 @@ incremento successivo alla preview. Specifiche pertinenti, integrazione e test r
 prerequisiti; non è approvazione formale della MEC-004 completa o completamento milestone.
 C1 richiede revisione separata MEC-003 per il passaggio fra incarichi incompatibili;
 nessuna modifica alla revisione già approvata e nessuna implementazione avviata qui.
+
+## Preview — precisazioni E1/E2/E3 confermate, 2026-12-09
+Statuto pubblico; reggente con sole viste organizzative pubbliche previste, senza
+nuovi documenti interni. Già nella preview scadenze e successione/reggenza automatiche
+MEC-003 con consenso obbligatorio (risposta propria offerta per giocatore, policy NPC).
+Nomine, revoche e dimissioni manuali ordinarie nell'incremento successivo v0.0.3.
+Direzione MEC-004, non approvazione completa, implementazione o milestone validata.

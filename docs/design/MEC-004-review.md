@@ -186,3 +186,23 @@ Hash LF scheda r8: be64be10e1832a5e38176d233b96c852f0e74b8bcfd26c394ea8e4b25d181
 Hash LF matrice r1: 9d3ad51431bd91ce8434d5c85fd7aa058f40ad0978d1c201874b3f3125bb26d5.
 Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
 nuova UI, APK o playtest effettuati.
+
+## Avanzamento r9 — 9 dicembre 2026
+Confermate E1 A/E2 A/E3 A con «tutte A». Aggiornata matrice r2:
+statuto pubblico, whitelist reggente limitata alle viste pubbliche nella preview,
+processi automatici MEC-003 compresi scadenze e successione/reggenza inclusi.
+Chiusura delle direzioni Q2/Q3/Q5, non attestazione di realizzazione o test.
+P18/P19 aggiunte per conservare il consenso obbligatorio alle offerte di reggenza
+del personaggio controllato e la policy NPC; non riaprono nomine manuali ordinarie.
+O06 esplicitamente nella preview, altri comandi manuali secondo C2 rinviati.
+41 righe (P 19/O 11/R 8/F 3); casi di controllo aggiuntivi di progetto.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r9: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo documentale senza errori, 41 ID unici/sequenze complete. Continuità
+della tabella preview verificata dopo correzione di una riga vuota.
+Hash LF scheda r9: ce19ff73fbfc2c81a6c35011fc25f00527250ef83c9d05e79ac05c716615cb37.
+Hash LF matrice r2: 85429a3865eb3e60f670f4c632db747b6354a36e33d0aee9672732668c3f26a3.
+Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
+nuova UI, APK o playtest effettuati.

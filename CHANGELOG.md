@@ -56,3 +56,7 @@
 
 - MEC-004 r8: matrice documentale dei permessi, profili/ambiti/condizioni,
   quattro preset, fixture e punti aperti. Proposta, nessuna implementazione.
+
+- MEC-004 r9/matrice r2: registrate E1/E2/E3 confermate, Q2/Q3/Q5 chiuse come
+  direzione. Statuto pubblico, informazioni reggente e reggenza automatica preview;
+  consenso conservato con P18/P19. Nessuna implementazione o nuova approvazione completa.

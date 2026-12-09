@@ -1,6 +1,6 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 3 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 4 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
 Gruppi A e B confermati come direzione progettuale dal responsabile; gruppi C/D aperti.
 Non è approvazione formale della specifica completa; approval resta null.
@@ -130,8 +130,8 @@ Esempio B3a: la sezione Finanze rimane riconoscibile all'iscritto senza saldo,
 mentre l'elenco di offerte altrui non viene mostrato con nomi o contatori.
 In entrambi i casi il motore filtra i dati prima della UI; la scelta è di presentazione.
 
-Dopo B1/B2/B3 restano da chiudere matrice campi/destinatari, accesso storico alle
-offerte, passaggio di consegne e whitelist informativa della reggenza.
+B1/B2/B3 confermate; B4/B5/B6 sottostanti precisano storico e continuità.
+Restano da enumerare matrice campi/destinatari e whitelist informativa della reggenza.
 Non si propone di trasferire conoscenza privata da un titolare al successore.
 
 
@@ -167,10 +167,54 @@ Punti di completamento proposti per la matrice finale, non nuove scelte conferma
 - Verificare insieme a MEC-007 payload, cache, errori, accessibilità e dettagli,
   non solo la visibilità grafica dei campi.
 
-Restano da decidere archivi delle offerte, passaggio di consegne e whitelist della
-reggenza; non sono informazioni personali pubbliche per effetto di questa tabella.
+Accessi agli archivi e passaggio di consegne seguono B4/B5/B6: la matrice concreta
+è ancora da completare. La tabella non rende pubbliche informazioni personali.
 Economia iniziale, generatore NPC e integrazione app ancora mancanti in MEC-002
 non vengono implementati o dichiarati completati da questo coordinamento.
+
+
+#### B4/B5/B6 — storico, passaggio di consegne e reggenza: preferenze confermate
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09
+«ok confermo», in risposta alla tabella con questi tre punti. La precedente
+richiesta «allora direi di chiudere prima i tre punti sull'accesso alle informazioni»
+delimita l'ambito: non conferma la proposta di cambio fra incarichi incompatibili.
+
+B4. Storico personale delle offerte: candidato e proponente conservano accesso
+alle offerte a cui hanno partecipato, anche dopo la perdita dell'incarico.
+Solo contenuti ed esiti legittimamente comunicati; nessun potere operativo residuo
+o accesso alle offerte successive. L'accesso personale allo storico non deriva
+da una carica cessata e non consente lettura di motivazioni private o score NPC.
+Esempio: ex segretario rilegge il rifiuto ricevuto a una propria proposta.
+
+B5. Passaggio di consegne: nuovo titolare può consultare documenti e storico
+procedurale pertinenti alla carica tramite un permesso esplicito, non perché
+eredita la persona del predecessore. Non acquisisce conoscenze personali,
+motivazioni private o punteggi decisionali di quest'ultimo.
+Esempio: accesso all'esito registrato di un'offerta solo se la matrice autorizza
+l'archivio della carica, non al calcolo privato NPC. Campi, risorse e destinatari
+della matrice vanno ancora enumerati prima dell'approvazione completa.
+
+B6. Informazioni del reggente: riepilogo organizzativo e documenti interni
+necessari alla continuità, da elencare nella matrice dei permessi.
+La sola reggenza non apre finanze, nomine o revoche; restano validi i diritti
+derivanti da altri incarichi. Non equivale alla segreteria ordinaria.
+La lista concreta dei documenti rimane da completare con risorse realmente
+presenti nella versione, senza inventare dossier o funzioni.
+
+Alternative già discusse: perdita di ogni storico personale con la carica;
+archivi limitati ai partecipanti originari senza continuità per il successore.
+Non selezionate. Equiparare il reggente al segretario ordinario contrasterebbe
+con i limiti già approvati MEC-003 e non è una proposta adottata.
+Queste conferme chiudono le tre direzioni, non la matrice completa né il gate.
+
+#### Caso separato — passaggio fra incarichi incompatibili: proposta non confermata
+Il responsabile ha chiesto se si possa lasciare un incarico e poi accettarne uno
+incompatibile; prima ha scelto di chiudere B4/B5/B6. La proposta di consentire
+offerte a titolari incompatibili e di un comando atomico «Lascia gli incarichi
+incompatibili e accetta» resta da discutere. Non dedurre approvazione da «ok confermo».
+MEC-003 attuale richiede compatibilità nei comandi e all'accettazione:
+la nuova procedura richiederebbe una revisione tracciata e separatamente approvata
+della specifica pertinente, inclusa la policy NPC; nessuna modifica a quello snapshot.
 
 ### Gruppo C — procedure e risorse (da discutere)
 Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione

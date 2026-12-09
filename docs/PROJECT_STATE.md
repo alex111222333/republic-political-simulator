@@ -47,3 +47,8 @@ registry proposed/approval null invariato. Nessuna implementazione autorizzata.
 MEC-004 r3: B1a/B2a/B3a confermate come preferenze; aggiunto raccordo con profili,
 privacy e stime della MEC-002 approvata. Gruppi C/D e dettagli B residui aperti.
 Nessuna implementazione o nuova approvazione completa. MEC-004 proposed, approval null.
+
+MEC-004 r4: confermate B4/B5/B6 su storico personale offerte, archivi della carica
+per il successore e informazioni del reggente. Matrice concreta e gruppi C/D aperti.
+Passaggio fra incarichi incompatibili ancora proposta non confermata.
+Registry proposed/approval null invariato; nessun codice o nuovo playtest.

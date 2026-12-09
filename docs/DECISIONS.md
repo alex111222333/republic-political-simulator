@@ -130,3 +130,21 @@ campi divulgati NPC, intervalli da evidenze consentite e nessun dato privato nel
 Le chiusure tecniche residue sono proposte da revisionare. Nessuna modifica alla
 specifica/hash approvati MEC-002, nessuna nuova implementazione autorizzata.
 MEC-004 resta proposed/approval null; gruppi C/D e dettagli residui B ancora aperti.
+
+## MEC-004 — revisione 4, storico e continuità informativa — 2026-12-09
+Fonte: continuazione di 01 Game_Design. Dopo «allora direi di chiudere prima i tre
+punti sull'accesso alle informazioni», il responsabile risponde alla tabella
+storico personale/passaggio di consegne/reggente:
+> ok confermo
+
+Confermate B4 accesso candidato/proponente ai contenuti ed esiti legittimamente
+comunicati delle proprie offerte anche dopo cessazione, senza poteri residui;
+B5 accesso del successore a documenti/storico pertinenti alla carica con permesso
+esplicito, senza trasferire conoscenza personale o dati privati;
+B6 accessi informativi limitati del reggente, senza finanze/nomine/revoche dalla
+sola reggenza, conservando poteri indipendenti di altri incarichi.
+Matrice campi/risorse/destinatari ancora da enumerare. Conferma di direzione,
+non approvazione completa: registry proposed/approval null invariato.
+La proposta sul passaggio fra incarichi incompatibili resta non confermata;
+eventuale adozione richiede revisione tracciata della MEC pertinente.
+Nessuna modifica agli snapshot MEC-002/003 approvati o al runtime.

@@ -39,3 +39,6 @@
 
 - MEC-004 r3: registrate le tre preferenze B confermate; raccordo documentale
   profili/permessi MEC-002, conservando specifica/hash e implementazione esistenti.
+
+- MEC-004 r4: registrate le preferenze B4/B5/B6 confermate; proposta sul cambio
+  fra incarichi incompatibili tenuta separata. Nessuna approvazione completa o codice.

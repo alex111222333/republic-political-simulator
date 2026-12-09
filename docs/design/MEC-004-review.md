@@ -96,3 +96,17 @@ Verifica locale r3: npm test 47/47 superati; controllo strutturale checkDesign
 programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
 nuova UI, APK o playtest. Hash LF proposta r3:
 63aa2e325ab024fcd471db471fb0df6d1c4da6bbfdedb6dc0c95d2c67ed7be78.
+
+## Avanzamento r4 — 9 dicembre 2026
+Confermate B4/B5/B6 con «ok confermo» dopo riepilogo esplicito dei tre punti.
+Registrati storico personale offerte, passaggio di consegne autorizzato e
+informazioni limitate del reggente. Matrice concreta ancora da completare.
+Caso incarichi incompatibili separato come proposta non confermata;
+nessuna approvazione estesa o modifica allo snapshot MEC-003.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r4: npm test 47/47 superati; controllo strutturale checkDesign
+programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
+nuova UI, APK o playtest. Hash LF proposta r4:
+d481aecc55a1742d94f319bd2e87be5db95f09344d6777564adbac4c82f9412e.

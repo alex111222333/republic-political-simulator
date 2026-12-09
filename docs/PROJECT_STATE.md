@@ -78,3 +78,8 @@ MEC-004 r9/matrice r2: E1/E2/E3 confermate; statuto pubblico, reggente senza
 nuovi documenti interni nella preview, scadenze e successione/reggenza automatiche
 MEC-003 incluse con consenso obbligatorio e policy NPC. Comandi manuali ordinari
 rinviati come C2; Q2/Q3/Q5 chiusi come direzione, non implementati. Proposed/approval null.
+
+MEC-004 r10/matrice r3: F1/F2/F3 confermate su errori senza conseguenze,
+storico sintetico/dettagliato e bozza ripulita conservata in sessione. Q6 visibile
+chiuso, codici e contratto tecnico proposti da revisionare. Nessuna approvazione
+completa o implementazione; registry proposed/approval null invariato.

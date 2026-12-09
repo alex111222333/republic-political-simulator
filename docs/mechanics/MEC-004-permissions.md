@@ -1,8 +1,8 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 9 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 10 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A/B/C, tre scelte D e precisazioni preview E1/E2/E3 confermati come direzione progettuale.
+Gruppi A/B/C, tre scelte D, precisazioni E1/E2/E3 e F1/F2/F3 confermati come direzione progettuale.
 Matrice, casi limite e contratti concreti ancora da completare.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
@@ -388,7 +388,7 @@ Nessuna nuova regola dettagliata per risorse o deleghe viene dedotta dalle confe
    offerta privata/storico personale, archivio della carica, whitelist reggenza.
 2. Catalogo reasonCode pubblici, dati negli errori e condizioni del risultato;
    comando negato senza mutazione e tracciabilità delle operazioni riuscite.
-   Eventuale audit dei tentativi negati non ancora deciso.
+   F1: nessuno storico simulato del tentativo negato; nomi codici e schema errori ancora candidati.
 3. Eventi con fonte autorizzante e visibilità; rivalidazione al commit, tick/load,
    invalidazione cache e contratto MEC-007; fixture e test normali/limite.
 4. Revisione separata MEC-003 per C1, con offerte condizionate, cambio atomico
@@ -403,9 +403,9 @@ nuove regole, presentarle come proposte e ottenerne il consenso prima di congela
 la revisione completa da sottoporre ad approvazione formale con hash.
 
 
-## Matrice dei permessi — proposta allegata r2
+## Matrice dei permessi — proposta allegata r3
 [Matrice leggibile](../design/MEC-004-permission-matrix.md), allegato integrante
-di questa revisione di lavoro 9, non approvato formalmente.
+di questa revisione di lavoro 10, non approvato formalmente.
 Distingue V vincoli già approvati, C preferenze confermate, P precisazioni candidate
 e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API.
 
@@ -456,6 +456,44 @@ dalla revisione MEC-003 approvata; nessun automatismo di nomina ordinaria.
 Scadenze e cessazioni aggiornano subito fonti di autorità, accessi e proiezioni.
 Le nuove precisazioni E non approvano la specifica MEC-004 completa.
 
+
+## F1/F2/F3 — errori, storico e interruzioni: preferenze confermate il 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative F1/F2/F3:
+> tutte A
+
+F1 A — Azione non autorizzata: bloccare, spiegare il motivo consentito e non
+produrre conseguenze nel mondo. Nessun movimento di denaro, incarico, evento
+politico, memoria/reazione NPC o storico personale del tentativo.
+Alternativa non selezionata: registrare il tentativo in uno storico personale privato.
+Diagnostica tecnica eventuale resta distinta dalla simulazione, senza payload
+privati o effetti politici; non introdotta come nuova funzionalità di gioco.
+Esempio: organizzatore tenta spesa riservata al tesoriere, riceve spiegazione
+consentita; niente spesa e nessun NPC reagisce al solo tentativo.
+
+F2 A — Operazione riuscita: riepilogo breve nello storico, dettaglio a richiesta
+con attore, incarico/fonte, data e risorsa nei limiti del permesso corrente.
+Alternativa non selezionata: tutti i dettagli già nell'elenco principale.
+Il dettaglio è proiezione dell'evento effettivo, non nuovo evento duplicato:
+non genera falso storico, movimenti assenti o conoscenze private.
+Esempio futuro MEC-001/005: «Sede aperta a Torino», con responsabili,
+autorizzazioni e costo effettivo nel dettaglio solo quando operazione/dati esistono
+e sono visibili. Nella preview mostrare solo eventi realmente prodotti dai moduli integrati.
+
+F3 A — Condizione cambiata prima della conferma: fermare l'operazione,
+conservare bozza ripulita dai dati non più accessibili e spiegare cosa aggiornare.
+Serve nuova conferma; nessuna esecuzione o ripetizione automatica.
+Alternativa non selezionata: chiudere la bozza e ricominciare.
+Rivalidazione finale era già vincolo: questa scelta definisce gestione dell'interruzione.
+Conservazione in sessione, senza promettere persistenza dopo riavvio MEC-006.
+Esempio: mandato tesoriere terminato prima della conferma; niente spesa,
+input ancora consentiti leggibili, dati riservati decaduti rimossi dalla bozza,
+dettagli e cache. Bozza conservata non concede nuovi poteri.
+
+Queste tre preferenze chiudono comportamento visibile e assenza di audit
+simulato del tentativo, non i nomi tecnici dei codici, lo schema completo degli
+errori o l'intera specifica. Proposte tecniche nella matrice r3 da congelare
+con acceptance criteria e piano test prima dell'approvazione formale.
+
 ## Permissions
 Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,
 data di gioco ricavata dallo stato e contesto effettivo. Il chiamante non può
@@ -481,8 +519,9 @@ Deny by default per azioni non definite. Nessuna autorizzazione dal nome del ruo
 MEC-004 non crea denaro, iscritti, incarichi o bonus. Governa accessi e ammissibilità;
 effetti delle operazioni appartengono alle meccaniche corrispondenti.
 Proposta: comando respinto senza mutazione del mondo e senza penalità automatica.
-Diagnostica tecnica separata dagli eventi di simulazione; eventuale registrazione
-dei tentativi non autorizzati è da decidere, non un nuovo sistema reputazionale.
+F1 esclude uno storico simulato dei tentativi non autorizzati e conseguenze politiche.
+Eventuale diagnostica tecnica resta separata dagli eventi di simulazione,
+senza dati privati o nuovo sistema reputazionale.
 Transizione reale di un'offerta già esistente può invece produrre evento MEC-003.
 
 Operazioni riuscite conservano evento causale, data/sequence, attore o trigger,

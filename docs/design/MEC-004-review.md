@@ -206,3 +206,22 @@ Hash LF scheda r9: ce19ff73fbfc2c81a6c35011fc25f00527250ef83c9d05e79ac05c716615c
 Hash LF matrice r2: 85429a3865eb3e60f670f4c632db747b6354a36e33d0aee9672732668c3f26a3.
 Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
 nuova UI, APK o playtest effettuati.
+
+## Avanzamento r10 — 9 dicembre 2026
+Confermate F1 A/F2 A/F3 A con «tutte A». Azione negata senza conseguenze o storico
+personale; storico riuscito con riepilogo/dettaglio filtrato; bozza ripulita
+conservata all'interruzione e nuova conferma. Nessuna promessa di save su riavvio.
+Matrice r3 mantiene 41 righe operative e aggiunge contratto tecnico candidato
+di errori/storico/bozza, otto codici proposti e casi di controllo pertinenti.
+Q6: comportamento visibile chiuso, schema/codici ancora da congelare.
+Richiesta di esempi semplici per ogni decisione conservata come preferenza di metodo.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r10: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo documentale senza errori, 41 ID unici/sequenze complete.
+Allineato il precedente testo audit aperto alla preferenza F1 confermata.
+Hash LF scheda r10: 0d1e363b769533710c93c90666de802213565f27214acfd5ca02263ed04a2f18.
+Hash LF matrice r3: c7a9678110cd50bdb2fd72c13727f7bf7cb03f66ca3e4cd517fdaf8c9c760338.
+Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
+nuova UI, APK o playtest effettuati.

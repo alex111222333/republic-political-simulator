@@ -1,6 +1,6 @@
-# MEC-004 — Matrice dei permessi r2
+# MEC-004 — Matrice dei permessi r3
 
-Data: 2026-12-09. Allegato alla specifica MEC-004 revisione di lavoro 9.
+Data: 2026-12-09. Allegato alla specifica MEC-004 revisione di lavoro 10.
 Stato: proposta documentale, non autorizza implementazione.
 Base ufficiale: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Branch di lavoro: design/MEC-004-permissions; PR #11.
@@ -153,7 +153,54 @@ Queste righe non attribuiscono ai quattro preset l'approvazione sede R03 ancora 
 La reggenza MEC-003 è un mandato statutario distinto: non una delega F01
 e non beneficia automaticamente di alcuna direzione futura.
 
-## 5. Casi di controllo — fixture di progetto, non test eseguiti
+
+## 5. Errori e storico — F1/F2/F3 confermate, contratto tecnico candidato
+
+Le preferenze seguenti sono confermate; i codici proposti sotto non sono ancora
+una nuova API approvata. Valgono anche per le procedure successive, quando operative.
+
+- F1: rifiuto senza mutazione del mondo, penalità, reazione NPC o evento personale
+  del tentativo. Il motivo visibile deve rispettare l'accesso dell'attore.
+- F2: storico di operazioni riuscite con riepilogo e dettaglio dell'evento esistente,
+  filtrato per l'osservatore; niente evento duplicato o storico fittizio.
+- F3: a fronte di contesto cambiato, blocco e bozza conservata in sessione con soli
+  dati ancora consentiti; nuova conferma obbligatoria. Nessuna promessa di save
+  dopo riavvio o comando automaticamente ripetuto con il nuovo contesto.
+
+### Motivi candidati da congelare nella revisione completa
+
+| Codice proposto | Quando è divulgabile | Esempio semplice consentito |
+|---|---|---|
+| INVALID_INPUT | L'errore riguarda input dell'attore e non rivela dati di terzi | «La data inserita non è valida» |
+| ACCESS_DENIED | Operazione/risorsa già conoscibile, autorità insufficiente | «Questo incarico non consente di autorizzare la spesa» |
+| RESOURCE_INACCESSIBLE | Non è consentito sapere se la risorsa privata esiste | «Risorsa non accessibile», stesso esito esterno anche se inesistente |
+| NOT_AVAILABLE | Funzione/operazione nota ma non implementata nel perimetro corrente | «Le nomine manuali non sono ancora disponibili in questa preview» |
+| CONTEXT_CHANGED | È consentito spiegare il cambiamento relativo all'attore o a dati già pubblici | «Il tuo mandato è terminato; aggiorna la bozza prima di confermare» |
+| PRECONDITION_FAILED | Una condizione non soddisfatta è conoscibile dall'attore | «Il posto non è più vacante» per un posto pubblico |
+| INSUFFICIENT_RESOURCES | Operazione e risorsa autorizzate; motivo/importi solo nei limiti di lettura | «Fondi insufficienti»; nessun saldo o ammontare privato aggiunto |
+| PUBLIC_NOT_FOUND | Ricerca in un insieme effettivamente pubblico | «Posto non trovato»; mai usarlo per distinguere offerte private altrui |
+
+**Ordine candidato per evitare rivelazioni:** validare la struttura della richiesta,
+identità/contesto e perimetro divulgabile; per risorse private non conoscibili usare
+esito indistinguibile; poi verificare autorità, procedura, condizioni e fattibilità
+rivelando solo motivi consentiti. Ultima rivalidazione atomica prima degli effetti.
+I controlli possono usare dati interni, ma i loro dettagli non passano automaticamente
+nell'errore. Nessun punteggio NPC, requisito inferito da dato privato o numero riservato.
+Questa sequenza è proposta tecnica da verificare, non nuova preferenza attribuita.
+
+**Storico riuscito candidato:** eventId, data/sequence e sintesi visibile; dettaglio
+con attore/trigger, fonte autorizzante, azione, risorsa/ambito, esito e cause
+effettivamente disponibili. Campi omessi se non visibili. Riutilizzare l'evento
+della meccanica responsabile, senza un secondo registro di simulazione duplicato.
+Non includere né inventare costo prima di MEC-001/005 operative e dei relativi eventi.
+
+**Bozza candidato:** rivalutare anche proiezioni, anteprime, dettagli, cache e
+risultati derivati. Conservare solo input e dati ancora consentiti. Se un campo
+non può più essere mostrato, rimuoverlo prima di ripresentare la bozza.
+Nessuna capacità ricavata dalla bozza o dalla vista precedente autorizza il commit.
+Errori visualizzati non diventano messaggi conosciuti dagli NPC del mondo.
+
+## 6. Casi di controllo — fixture di progetto, non test eseguiti
 
 | Caso | Esito atteso dalla direzione approvata/confermata |
 |---|---|
@@ -173,9 +220,12 @@ e non beneficia automaticamente di alcuna direzione futura.
 | Nuova apertura sede, posto organizzatore vacante | Nessun sostituto automatico; valutare altre fonti esplicite realmente previste |
 | Costo automatico già previsto con tesoreria vacante | Tick contabile continua; nessuna cancellazione per vacancy |
 | Fallimento controllo nel futuro passaggio C1 | Nessuna dimissione o nuovo mandato parziale; procedura ancora da approvare |
-| Richiesta privata su risorsa non conoscibile | Nessuna enumerazione/anteprima; codici e ordine dei controlli ancora da chiudere |
+| Richiesta privata su risorsa non conoscibile | Nessuna enumerazione/anteprima; esito esterno indistinguibile, codici/ordine tecnici ancora candidati |
+| Organizzatore tenta autorizzazione di spesa senza permesso | Blocco con motivo consentito; mondo invariato, nessun evento/reazione personale del tentativo |
+| Operazione riuscita consultata da osservatori diversi | Stesso evento, proiezioni filtrate; riepilogo breve e dettagli soltanto autorizzati |
+| Mandato cessato mentre una bozza è aperta | Nessun commit, bozza conservata solo nei dati ancora accessibili, cache/anteprime ripulite e nuova conferma richiesta |
 
-## 6. Tracciamento delle lacune e decisioni, senza approvazione completa attribuita
+## 7. Tracciamento delle lacune e decisioni, senza approvazione completa attribuita
 
 | ID | Punto | Raccomandazione candidata / lavoro necessario | Impatto |
 |---|---|---|---|
@@ -184,7 +234,7 @@ e non beneficia automaticamente di alcuna direzione futura.
 | Q3 | Whitelist reggente | E2 A confermata: sole viste organizzative pubbliche previste nella preview, nessun documento interno aggiuntivo. B6 futura solo con risorse definite | Direzione preview chiusa; nessuna estensione economica |
 | Q4 | Archivi offerta e successori | B4 personale definito; B5 richiede mappatura carica/archivio/campi/destinatari senza score o conoscenza privata | Incrementi di carriera successivi |
 | Q5 | Tick e carriere nella preview | E3 A confermata: scadenze e successione/reggenza automatiche MEC-003, con offerte/consenso P18/P19 e policy NPC approvata. Validità sempre alla data corrente | Direzione chiusa; integrazione e fixture/test ancora da verificare |
-| Q6 | Errori e audit | Catalogo motivi divulgabili, precedenza privacy, eventuale registro tentativi negati; niente penalità o mutazioni implicite | Contratto motore/UI |
+| Q6 | Errori, storico e interruzioni | F1/F2/F3 A confermate: nessun audit simulato del tentativo, riepilogo/dettaglio filtrati e bozza ripulita conservata. Catalogo/ordine dei codici e schema tecnico proposti nella sezione 5 | Comportamento visibile chiuso; contratto tecnico da revisionare |
 | Q7 | Cambio incompatibili | Revisione separata MEC-003: offerta condizionata, transizione atomica e scelta NPC, senza riscrivere snapshot approvato | Incremento carriera |
 | Q8 | Risorse finanziarie e sedi | Costi, limiti, esecutore R05, autorità politica R03 per preset, territorialità e stati D1 con MEC-001/005 | Successivi incrementi v0.0.3 |
 | Q9 | Proiezioni e integrazione | Schema esatto e whitelist dei campi, cache/read model, round-trip e migrazioni MEC-006 dove pertinenti | Preview e incrementi, nessun save attestato |

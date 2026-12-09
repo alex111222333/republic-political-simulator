@@ -227,3 +227,19 @@ Non è una nomina manuale libera né nuova regola di assegnazione senza consenso
 Matrice r2: Q2/Q3/Q5 direzioni chiuse, altre lacune ancora esplicite.
 Nessuna approvazione formale completa; registro proposed/approval null invariato.
 Nessun runtime, snapshot approvato, manifest o checker modificato.
+
+## MEC-004 — revisione 10, F1/F2/F3 confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta alle alternative F1/F2/F3:
+> tutte A
+
+F1: azione non autorizzata bloccata con motivo consentito e senza conseguenze
+nel mondo o storico personale del tentativo. F2: riepilogo breve e dettaglio
+delle operazioni riuscite, nei limiti dell'accesso. F3: blocco al cambiamento
+delle condizioni, bozza ripulita conservata e nuova conferma.
+Il controllo finale era già obbligatorio. Nessuna persistenza dispositivo
+o comando automatico introdotto. Alternative conservate nella scheda.
+Matrice r3 propone codici/errori, ordine privacy e schema dettaglio/bozza:
+precisazioni tecniche da revisionare, non approvate dalla conferma F.
+Preferenza di collaborazione del responsabile: ogni decisione presentata con
+breve esempio concreto di gioco e spiegazione semplice, senza eccessivi dettagli politici.
+Nessuna approvazione completa o implementazione; registry proposed/approval null.

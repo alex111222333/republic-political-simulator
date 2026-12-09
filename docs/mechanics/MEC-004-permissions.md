@@ -1,6 +1,6 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 10 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 11 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
 Gruppi A/B/C, tre scelte D, precisazioni E1/E2/E3 e F1/F2/F3 confermati come direzione progettuale.
 Matrice, casi limite e contratti concreti ancora da completare.
@@ -8,6 +8,7 @@ Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
 [Matrice proposta dei permessi](../design/MEC-004-permission-matrix.md).
+[Contratti e casi limite proposti](../design/MEC-004-contracts-preview.md).
 
 ## Scope
 Sistema centralizzato nel motore puro per autorizzare comandi e proiezioni informative,
@@ -405,7 +406,7 @@ la revisione completa da sottoporre ad approvazione formale con hash.
 
 ## Matrice dei permessi — proposta allegata r3
 [Matrice leggibile](../design/MEC-004-permission-matrix.md), allegato integrante
-di questa revisione di lavoro 10, non approvato formalmente.
+di questa revisione di lavoro 11, non approvato formalmente.
 Distingue V vincoli già approvati, C preferenze confermate, P precisazioni candidate
 e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API.
 
@@ -414,7 +415,7 @@ e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API
 - Carriera: O01–O11 procedure e storico (O06 automatico già nella preview); R01–R08 spese e sedi nei successivi incrementi v0.0.3;
   nessuna procedura futura o risorsa inesistente viene autorizzata.
 - Direzioni v0.0.4: F01–F03 deleghe senza implementazione nella v0.0.3.
-- Fixture di progetto e lacune Q1–Q10 esplicitano contratti e scelte ancora aperti.
+- Fixture di progetto e lacune Q1–Q11 esplicitano contratti e scelte ancora aperti.
 
 Nuove precisazioni P non dedotte come consenso dal responsabile: contesto setup
 prima dell'esistenza dell'attore, statuto pubblico candidato, schema proiezioni,
@@ -493,6 +494,22 @@ Queste tre preferenze chiudono comportamento visibile e assenza di audit
 simulato del tentativo, non i nomi tecnici dei codici, lo schema completo degli
 errori o l'intera specifica. Proposte tecniche nella matrice r3 da congelare
 con acceptance criteria e piano test prima dell'approvazione formale.
+
+
+## Contratti tecnici e casi limite — proposta allegata r1
+[Contratti preview e casi limite](../design/MEC-004-contracts-preview.md):
+sei contratti candidati T01–T06 (contesto/attore, valutazione-lettura-comando,
+proiezioni, date/tick, errori/doppie conferme/bozze, eventi/round-trip) e 30 casi K01–K30.
+Sono precisazioni proposte da revisionare con lo snapshot, non codice o
+test del risolutore già eseguiti. Nessun consenso nuovo attribuito al responsabile.
+
+G1 da decidere: prima revisione formale completa limitata all'incremento preview
+(raccomandazione candidata), oppure completare prima tutte le dipendenze operative
+della MEC-004 v0.0.3. La richiesta di consolidamento non approva un cambio di perimetro.
+Entrambe le opzioni conservano direzioni successive e snapshot approvati.
+Per la futura approvazione integrare testo normativo di matrice e contratti
+nello snapshot MEC-004 coperto da hash; non affidarsi a regole aggiuntive in
+allegati modificabili e non cambiare il checker.
 
 ## Permissions
 Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,

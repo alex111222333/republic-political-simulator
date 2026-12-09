@@ -225,3 +225,26 @@ Hash LF scheda r10: 0d1e363b769533710c93c90666de802213565f27214acfd5ca02263ed04a
 Hash LF matrice r3: c7a9678110cd50bdb2fd72c13727f7bf7cb03f66ca3e4cd517fdaf8c9c760338.
 Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
 nuova UI, APK o playtest effettuati.
+
+## Avanzamento r11 — contratti e casi limite candidati, 9 dicembre 2026
+Preparato docs/design/MEC-004-contracts-preview.md, T01–T06 e 30 casi K01–K30.
+Rilette MEC-002/003 e codice world/organization su main invariato 6d707a1.
+Risultati attesi da regole/fonti distinti da proposte tecniche; nessun test
+del futuro risolutore, servizio o dipendenza aggiunto.
+Q1/Q6/Q9/Q10 hanno ora contratto candidato; Q11/G1 sul perimetro ancora da scegliere.
+Proposta preview-first e alternativa completa con esempio semplice di gioco.
+Matrice conserva r3 (stesse 41 righe operative), aggiornati riferimenti alle lacune.
+Normativa da includere integralmente nello snapshot della futura approvazione;
+nessuna modifica checker o approvazione basata su allegati modificabili.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r11: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo di otto file documentali senza errori. Controllo strutturale: 41 ID
+matrice unici, 30 casi K unici e completi, sei contratti T presenti, MEC-004 proposed.
+Non sono esecuzioni dei 30 casi sul futuro autorizzatore.
+Hash LF scheda r11: ed04af5c68b0c0ef4d2e0618e849780a070f03ddc010af1e1ed226737cda6d53.
+Hash LF matrice r3 aggiornata: 7f1d82f39687c0b11ae72163b20800d927d25e93b9e1564d992e74e76ee4c338.
+Hash LF contratti r1: 5471a7ee3a01c3a6c5369805ac4f579d661e23e9cba2932bc9b515fd2cb6dd44.
+Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
+nuova UI, APK o playtest effettuati.

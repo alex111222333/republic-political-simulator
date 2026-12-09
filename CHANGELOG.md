@@ -63,3 +63,6 @@
 
 - MEC-004 r10/matrice r3: registrate F1/F2/F3 confermate, aggiunti esempi,
   codici tecnici candidati e casi limite. Nessuna implementazione o nuovo APK.
+
+- MEC-004 r11: contratti preview candidati, trenta casi limite e percorso verso
+  snapshot formale; G1 preview-first/completa ancora proposto. Nessun codice.

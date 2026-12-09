@@ -243,3 +243,17 @@ precisazioni tecniche da revisionare, non approvate dalla conferma F.
 Preferenza di collaborazione del responsabile: ogni decisione presentata con
 breve esempio concreto di gioco e spiegazione semplice, senza eccessivi dettagli politici.
 Nessuna approvazione completa o implementazione; registry proposed/approval null.
+
+## MEC-004 — revisione 11, contratti e casi limite candidati — 2026-12-09
+Fonte: richiesta del responsabile:
+> ok allora andiamo avanti a capire come consolidare i contratti tecnici e i casi limite della revisione formale
+
+Preparati T01–T06 per contesti/attore, valutazione-proiezione-comando,
+whitelist, tempo/reggenza, errori/doppie conferme/bozze ed eventi/round-trip.
+Trenta casi K01–K30 con risultati attesi e fonti; sono specifiche di test futuri,
+non test motore eseguiti. Contratti tecnici ancora candidati.
+Proposta G1 A: prima revisione formale completa limitata alla preview;
+alternativa G1 B: prima completare tutte le dipendenze MEC-004 v0.0.3.
+Nessuna scelta G1 attribuita alla richiesta. Non approvata un'implementazione
+parziale o una riduzione tacita dello scope. Registro proposed/approval null.
+Normativa matrice/contratti da integrare nello snapshot con hash prima del gate.

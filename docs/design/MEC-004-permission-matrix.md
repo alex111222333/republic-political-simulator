@@ -229,19 +229,26 @@ Errori visualizzati non diventano messaggi conosciuti dagli NPC del mondo.
 
 | ID | Punto | Raccomandazione candidata / lavoro necessario | Impatto |
 |---|---|---|---|
-| Q1 | Creazione prima che esista actorCharacterId | Contesto setup distinto, consentito solo durante inizializzazione; bozza e conferma non riutilizzabili nel mondo attivo | Preview; contratto concreto da revisionare |
+| Q1 | Creazione prima che esista actorCharacterId | T01 del contratto candidato distingue setup/personaggio/sistema e vincola l'attore UI al personaggio controllato; setup non riutilizzabile sul mondo attivo | Proposta tecnica concreta, da revisionare |
 | Q2 | Visibilità statuto | E1 A confermata: statuto e regole degli organi pubblici; nessuna lista privata di iscritti | Direzione chiusa, da includere nello snapshot formale |
 | Q3 | Whitelist reggente | E2 A confermata: sole viste organizzative pubbliche previste nella preview, nessun documento interno aggiuntivo. B6 futura solo con risorse definite | Direzione preview chiusa; nessuna estensione economica |
 | Q4 | Archivi offerta e successori | B4 personale definito; B5 richiede mappatura carica/archivio/campi/destinatari senza score o conoscenza privata | Incrementi di carriera successivi |
 | Q5 | Tick e carriere nella preview | E3 A confermata: scadenze e successione/reggenza automatiche MEC-003, con offerte/consenso P18/P19 e policy NPC approvata. Validità sempre alla data corrente | Direzione chiusa; integrazione e fixture/test ancora da verificare |
-| Q6 | Errori, storico e interruzioni | F1/F2/F3 A confermate: nessun audit simulato del tentativo, riepilogo/dettaglio filtrati e bozza ripulita conservata. Catalogo/ordine dei codici e schema tecnico proposti nella sezione 5 | Comportamento visibile chiuso; contratto tecnico da revisionare |
+| Q6 | Errori, storico e interruzioni | F1/F2/F3 confermate; sezione 5 e contratti candidati T02/T05 propongono risultati, precedenza privacy, doppia conferma e bozza ripulita | Comportamento visibile chiuso; contratto tecnico proposto da revisionare |
 | Q7 | Cambio incompatibili | Revisione separata MEC-003: offerta condizionata, transizione atomica e scelta NPC, senza riscrivere snapshot approvato | Incremento carriera |
 | Q8 | Risorse finanziarie e sedi | Costi, limiti, esecutore R05, autorità politica R03 per preset, territorialità e stati D1 con MEC-001/005 | Successivi incrementi v0.0.3 |
-| Q9 | Proiezioni e integrazione | Schema esatto e whitelist dei campi, cache/read model, round-trip e migrazioni MEC-006 dove pertinenti | Preview e incrementi, nessun save attestato |
-| Q10 | Regole/revisioni definitive | Trasformare righe e fixture in acceptance criteria/test plan, verificare copertura e sottoporre revisione esatta con hash | Gate prima del codice |
+| Q9 | Proiezioni e integrazione | T03/T05/T06 propongono whitelist, valori mancanti, invalidazione cache e round-trip senza rigenerazione; integrazione/migrazioni MEC-006 dove pertinenti | Contratto proposto, nessuna implementazione/save attestati |
+| Q10 | Regole/revisioni definitive | T01–T06 e casi K01–K30 candidati; integrare tutte le regole normative nello snapshot MEC-004 con hash e completare acceptance criteria/piano test | Gate prima del codice |
+| Q11 | Perimetro della prima revisione formale | G1: preview completa prima (raccomandato) oppure attendere MEC-004 v0.0.3 intera con dipendenze operative definite | Scelta non ancora confermata |
 
 Nessuna lacuna autorizza silenziosamente un nuovo comportamento. La matrice è
 una proposta verificabile e separa ciò che può essere chiuso per la preview
 dalle dipendenze successive. Lo scope dell'eventuale revisione formale
 (sola preview o MEC-004 completa con moduli rinviati) deve essere esplicito,
 senza promuovere parti incomplete né eliminare i requisiti della v0.0.3.
+
+## 8. Contratti e casi limite candidati
+
+[Contratti preview r1](MEC-004-contracts-preview.md): T01–T06 e K01–K30.
+Documentazione proposta, nessuna nuova approvazione o test del risolutore.
+G1 sul perimetro della prima revisione formale ancora da scegliere.

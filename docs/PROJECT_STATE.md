@@ -83,3 +83,8 @@ MEC-004 r10/matrice r3: F1/F2/F3 confermate su errori senza conseguenze,
 storico sintetico/dettagliato e bozza ripulita conservata in sessione. Q6 visibile
 chiuso, codici e contratto tecnico proposti da revisionare. Nessuna approvazione
 completa o implementazione; registry proposed/approval null invariato.
+
+MEC-004 r11: [contratti e casi limite candidati](design/MEC-004-contracts-preview.md),
+sei contratti T01–T06 e trenta casi K01–K30. Non test del risolutore eseguiti.
+G1 sul perimetro della revisione formale ancora da scegliere; nessuna riduzione
+tacita dello scope o nuova approvazione. Proposed/approval null invariato.

@@ -2,6 +2,8 @@
 Attuale: React Native 0.81.5, React 19.1, Expo SDK 54, JavaScript. Android/iOS target, solo Android validato. Node per test. Migrazione TypeScript futura, non obbligatoria ora.
 
 ## Struttura attuale
+`organization-scenario.mjs` compone territori sintetici, posti, titolari e roster NPC in uno scenario atomico. `statutes.mjs` risolve procedure e composizione degli organi tramite i registri. [Contratti](implementation/MEC-003-initial-organization.md).
+
 `character-npcs.mjs` compone i moduli MEC-002 per generare NPC e roster deterministici. Restituisce i riferimenti dei titolari allo scenario organizzativo, con identità e profili conservati separatamente. [Contratto](implementation/MEC-002-npc-generation.md).
 
 `character-economy.mjs` ricostruisce le finanze iniziali da biografia, abitazione, sostegni e prestiti espliciti. Il modulo puro restituisce saldi sintetici, riepiloghi annuali e preventivi con fonti tracciabili. [Contratto](implementation/MEC-002-initial-economy.md).

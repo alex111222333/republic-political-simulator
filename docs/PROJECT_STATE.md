@@ -1,5 +1,7 @@
 # Stato del progetto — 9 dicembre 2026
 
+Incremento 2 MEC-003: scenario organizzativo sintetico, quattro statuti e organi derivati dagli incarichi. Fixture pre-scelta verificata con 191 unità, 396 posti ordinari e 194 titolari. 64/64 test locali superati. Stato implementing. [Dettagli e limiti](implementation/MEC-003-initial-organization.md). Seguono procedure temporali e reggenza.
+
 Incremento 4 MEC-002: generatore iniziale dei profili NPC e composizione atomica del roster. Tutte le 30 professioni raggiungibili nei test con biografia e copertura economica valide, 59/59 test locali superati. [Copertura](implementation/MEC-002-npc-generation.md). MEC-002 implementing. L'integrazione nello scenario organizzativo prosegue con MEC-003.
 
 Incremento 3 MEC-002: ricostruzione economica iniziale nel motore puro, con saldi derivati da impieghi, spese, sostegni e prestiti espliciti. 55/55 test locali superati. Stato implementing. [Contratto e copertura](implementation/MEC-002-initial-economy.md). Segue il generatore NPC. La versione giocabile è ancora 0.0.2. La PR di design #11 è integrata e MEC-004 r12 è approvata per la sola preview.

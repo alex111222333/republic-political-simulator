@@ -1,6 +1,8 @@
 # Registro decisioni
 ## Note tecniche di implementazione — 2026-12-09
 
+MEC-003 incremento 2: la fixture territoriale sintetica è versionata e riusa i valori iniziali dei partiti dal motore esistente. Mandati, appartenenze e persone restano registri distinti. Query e limiti in [MEC-003-initial-organization](implementation/MEC-003-initial-organization.md).
+
 MEC-002 incremento 4: generazione di biografia, finanze e altre caratteristiche NPC con sottosequenze riproducibili. Associazioni del roster separate dalle nomine MEC-003. Convenzioni dei percorsi formativi e dei sostegni in [MEC-002-npc-generation](implementation/MEC-002-npc-generation.md).
 
 MEC-002 incremento 3: economia personale iniziale ricostruita in centesimi e separata dal mondo giocabile. Convenzioni per segmenti, arrotondamento del movimento di consumo, date delle rate e massimo cumulativo dei sussidi in [MEC-002-initial-economy](implementation/MEC-002-initial-economy.md). Snapshot e approvazione invariati.

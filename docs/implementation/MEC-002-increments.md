@@ -1,5 +1,10 @@
 # MEC-002 — implementazione incrementale
 
+## Incremento 2 — 2026-12-09
+
+[Cataloghi e biografia](MEC-002-biography.md): 16 percorsi, 30 professioni, ricostruzione scolastica, validazione cronologica/professionale e collegamento della pratica alle competenze. 47/47 test locali superati. Stato implementing; finanze biografiche, generazione NPC e integrazione nell'app ancora da completare. Le parti mancanti elencate nell'incremento 1 sono una fotografia precedente a questo incremento.
+
+
 ## Incremento 1 — 2026-12-09
 
 Base verificato: b9b118c324d773701a4c64254bfb6287ec3e848a (main, PR design #2 e #5 integrate).

@@ -1,5 +1,23 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## Allineamento del branch UI a main — 9 dicembre 2026
+Richiesta esplicita del responsabile di allineare il branch UI. Main di riferimento:
+6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d (PR #10, incremento biografie MEC-002).
+Head UI precedente: 10e7929d40e7f4c5d798317c06df43e4e37362cb; base comune 0967de4.
+Recuperati due commit main tramite merge conservativo con entrambi i genitori,
+senza rebase, force push o modifica di main. Sovrapposizioni documentali risolte
+conservando integralmente le aggiunte UI e il corpo aggiornato di main in CHANGELOG,
+DECISIONS, PROJECT_STATE e ROADMAP. Mockup r1/r2/r3, specifica MEC-007 e manifest
+dei riferimenti invariati. Codice, test, configurazione e specifiche approvate
+ereditati da main senza modifiche aggiuntive della proposta.
+
+Verifiche sulla copia isolata del risultato: npm test **47/47 pass**, zero fallimenti;
+checkDesign programmatico sul diff documentale verso main senza errori.
+MEC-007 resta proposed / approval null, PR di design in bozza, nessun merge in main
+o nuova validazione su dispositivo. Aggiornamento remoto con controllo dell'head
+atteso per evitare sovrascrittura di contributi concorrenti.
+
+
 ## Riferimento effettivo r3 — 9 dicembre 2026
 Il responsabile fornisce le immagini originali e chiede esplicitamente di seguirle.
 Le interpretazioni r1/r2 non sono più il riferimento visivo corrente. Provenienza e

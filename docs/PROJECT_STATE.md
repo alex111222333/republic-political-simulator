@@ -95,3 +95,10 @@ snapshot unico con matrice/contratti/criteri/test, allegati solo lettura/storico
 attribuita, proposed/approval null invariato. Incrementi futuri non operativi;
 un eventuale stato successivo MEC-004 dovrà riferirsi al perimetro effettivamente
 approvato e implementato, non all'intera futura v0.0.3. Nessun codice/APK nuovo.
+
+## MEC-004 — approvazione formale preview, 9 dicembre 2026
+Revisione 12 approvata dal responsabile: registry approved, evidenza in DECISIONS,
+snapshot/hash immutati. Approvazione limitata alla preview, non agli incrementi
+futuri o all'intera v0.0.3. Nessun codice autorizzativo ancora implementato/testato,
+nessuna nuova UI, APK o playtest. PR #11 design da integrare dopo controlli;
+verificare presenza sul base prima della distinta PR runtime.

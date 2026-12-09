@@ -64,3 +64,10 @@ scadenze e reggenza con consenso. La candidata r12 non è ancora approvata.
 Comandi manuali di carriera, C1, sedi/spese/ledger, archivi successori e deleghe
 restano negli incrementi futuri con specifiche/revisioni approvate pertinenti.
 La scelta non dichiara completa la milestone v0.0.3 né rimuove i requisiti finali.
+
+## MEC-004 — revisione 12 preview approvata, 2026-12-09
+Approvazione esplicita registrata per il perimetro preview scelto con G1 A.
+Specifica e hash invariati; registro approved. Prima del codice verificare
+integrazione della PR design #11 sul base e dipendenze pertinenti.
+Sedi/nuove spese/ledger/C1/archivi successori/deleghe rimangono incrementi futuri;
+MEC-007/MEC-006 non approvate implicitamente. Nessun completamento v0.0.3 attestato.

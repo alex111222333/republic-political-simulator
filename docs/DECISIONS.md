@@ -273,3 +273,31 @@ Le estensioni future rimangono pianificate, richiederanno approvazioni pertinent
 Limite di preview reso esplicito: anche le dimissioni manuali del reggente sono
 rinviate; prima dell'accettazione avviso, scelta libera e cessazioni automatiche
 MEC-003 conservate. Nessun comando di dimissioni introdotto fuori dal catalogo.
+
+## MEC-004 — approvazione formale revisione 12 — 2026-12-09
+Responsabile: Alessandro Attanasio. Fonte recuperata con read_thread:
+chat Codex «Progetta MEC-004 permessi», ID 01a25823-5d42-7e43-951a-491ddce0b335,
+turn 01a25a6c-0a09-7510-9330-d740c34299c3, messaggio utente 01a25a6c-0a71-7c20-85dd-753dd869b596.
+Risposta al messaggio finale della revisione candidata (ID
+msg_02f1dec4ccefde02016b192d54ed0887d291ef9a15b0326257), che indicava
+il commit esatto 410dc423414732b8177f855535f51231edeaf903, il perimetro preview
+e i collegamenti alla specifica e al riepilogo.
+Citazione reale del responsabile:
+> approvo formalmente mec 004 rev 12
+
+Snapshot approvato: docs/mechanics/MEC-004-permissions.md al commit
+410dc423414732b8177f855535f51231edeaf903.
+SHA-256 UTF-8 normalizzato LF:
+adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+Approvazione formale della revisione completa limitata all'incremento preview:
+matrice P01–P19/O06, contratti T01–T06, 14 criteri, 30 casi e piano test.
+Registro MEC-004 approved. Nessuna riscrittura dello snapshot o rettifica formale:
+le diciture proposed/candidata interne descrivono il momento della candidatura
+e restano immutate per preservare integralmente il digest approvato.
+
+Non approvati implicitamente moduli rinviati: sedi, nuove spese/ledger,
+archivi successori, C1 incompatibili e deleghe, né MEC-007/MEC-006 ancora proposte.
+Approvazione non equivale a implementazione, test del risolutore o playtest.
+Versione giocabile ancora 0.0.2. Registrazione in PR #11 di solo design,
+integrazione sul base subordinata a test/CI e controlli richiesti.
+Implementazione solo in PR distinta dopo verifica dell'approvazione sul base.

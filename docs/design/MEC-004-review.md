@@ -270,3 +270,18 @@ nessun marcatore normativo irrisolto, registry proposed/approval null invariato.
 Hash LF candidata r12: adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
 Non sono esecuzioni dei 30 casi sul futuro autorizzatore. Nessun test motore
 MEC-004, nuova UI, APK o playtest effettuati. Hash non costituisce approvazione.
+
+## Approvazione formale revisione 12 — 9 dicembre 2026
+Messaggio reale del responsabile: «approvo formalmente mec 004 rev 12».
+Fonte recuperata: chat 01a25823-5d42-7e43-951a-491ddce0b335, turn 01a25a6c-0a09-7510-9330-d740c34299c3,
+messaggio 01a25a6c-0a71-7c20-85dd-753dd869b596; contesto della revisione esatta verificato.
+Registry approved per preview, digest adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+Snapshot 410dc423414732b8177f855535f51231edeaf903 immutato.
+Main prima della registrazione 6d707a1; PR #11 ancora aperta e draft alla verifica.
+Registrazione di approvazione separata da implementazione, nessun runtime modificato.
+Integrazione sul base soltanto dopo nuova CI sul commit che registra l'approvazione;
+esito merge da verificare prima di dichiarare approvazione presente su main.
+
+Verifica locale della registrazione: npm test 47/47 superati; checkDesign
+programmatico sul diff documentale senza errori, status approved e digest
+identico allo snapshot sottoposto al responsabile. Non sono test del risolutore.

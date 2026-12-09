@@ -41,9 +41,15 @@
       "id": "MEC-004",
       "title": "Autorizzazioni operative",
       "target": "0.0.3",
-      "status": "proposed",
+      "status": "approved",
       "spec": "docs/mechanics/MEC-004-permissions.md",
-      "approval": null
+      "approval": {
+        "by": "Alessandro Attanasio",
+        "date": "2026-12-09",
+        "source": "codex://threads/01a25823-5d42-7e43-951a-491ddce0b335 (turn 01a25a6c-0a09-7510-9330-d740c34299c3, messaggio utente 01a25a6c-0a71-7c20-85dd-753dd869b596; trascrizione in docs/DECISIONS.md, approvazione formale MEC-004 revisione 12 del 2026-12-09)",
+        "quote": "approvo formalmente mec 004 rev 12",
+        "specSha256": "adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024"
+      }
     },
     {
       "id": "MEC-005",

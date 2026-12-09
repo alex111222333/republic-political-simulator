@@ -70,3 +70,8 @@
 - MEC-004 r12 candidata: G1 A selezionata, specifica completa dell'incremento
   preview in un unico snapshot con 20 righe, sei contratti, 14 criteri e 30 casi.
   Allegati storici e riepilogo di revisione; nessuna approvazione formale o codice.
+
+## MEC-004 — approvazione formale preview — 2026-12-09
+- Approvata revisione 12 dal responsabile con citazione reale, fonte recuperabile
+  e SHA-256 nel registro; snapshot immutato. Perimetro soltanto preview.
+- Nessuna implementazione, nuovo test del risolutore, APK o playtest attestati.

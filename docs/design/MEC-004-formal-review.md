@@ -1,3 +1,8 @@
+> **Stato aggiornato — 2026-12-09:** revisione 12 approvata formalmente dal
+> responsabile, limitatamente alla preview; registro ed evidenza in DECISIONS.
+> Snapshot e hash invariati. Il testo sottostante documenta la candidatura.
+> Nessuna implementazione o nuova validazione attestata.
+
 # MEC-004 — Revisione formale candidata 12, preview v0.0.3
 
 Data: 2026-12-09. Stato proposed, approval null. Nessuna implementazione autorizzata.

@@ -28,6 +28,10 @@ const LEVEL_ROLES = {
 };
 const sortIds = ids => [...new Set(ids)].sort();
 
+export function statutePresetIds() {
+  return Object.keys(PRESETS);
+}
+
 export function createInitialStatute(partyId, presetId, options = {}) {
   if (typeof partyId !== 'string' || !partyId.trim() || !Object.hasOwn(PRESETS, presetId) ||
     !options || Object.keys(options).some(key => !['electiveYears', 'fiduciaryYears', 'regencyEnabled', 'regencyDays', 'regencyOrder'].includes(key))) {

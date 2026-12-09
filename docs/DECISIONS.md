@@ -1,5 +1,7 @@
 # Registro decisioni
 
+MEC-007 r6, implementazione issue #17. Riepilogo e conferma riusano lo stesso calcolo del personaggio. Cataloghi di setup e disponibilità condividono le definizioni della configurazione iniziale. Il coordinatore Expo mantiene il mondo in memoria e restituisce viste autorizzate. [Copertura e limiti](implementation/MEC-007-preview-app.md).
+
 ## MEC-007 — approvazione formale revisione 6 — 9 dicembre 2026
 Autore: Alessandro Attanasio, responsabile del progetto.
 Fonte recuperabile: codex://threads/01a25802-761f-7e11-b21f-f120e0d9918a (turn 01a25aff-9e28-7780-9654-c495c9d08a12, messaggio utente 01a25aff-9e75-7bb3-bc34-5de96203763b; trascrizione in docs/DECISIONS.md, approvazione formale MEC-007 revisione 6 del 2026-12-09).

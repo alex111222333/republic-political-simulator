@@ -1,5 +1,9 @@
 # Changelog
 
+## In sviluppo — prima preview MEC-007 r6
+- Collegati riepilogo G01, contesti G02, creazione in sei passi e cinque sezioni della preview Expo.
+- Calendario +1/+7, viste correnti, offerte proprie e sessione in memoria. 81 test locali superati. Playtest su dispositivo pendente.
+
 ## Approvazione design MEC-007 r6 — 2026-12-09
 - Approvazione esplicita di Alessandro Attanasio del commit cbb99ec registrata con
   fonte chat/turn/messaggio recuperabile, citazione reale e SHA-256 della specifica.

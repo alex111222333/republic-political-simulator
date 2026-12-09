@@ -73,10 +73,14 @@ export function projectOwnCharacter(state, character) {
   const {characterId, name, birthDate, birthplaceId, residenceId} = character;
   const identity = {characterId, name, birthDate, birthplaceId, residenceId, age: ageOn(birthDate, state.asOf)};
   if (!profile) return {...identity, details: {status: 'unknown'}};
+  return {...identity, ...projectPersonalDetails(profile)};
+}
+
+export function projectPersonalDetails(profile) {
   const {biography, skills, skillContributions, personality, ideology, employment, finances} = profile;
   const {cashCents, debtCents, netWorthCents, asOf, source, forecast, annualTotals} = finances;
-  return {...identity, ...clone({biography: biography.periods, skills, skillContributions, personality, ideology, employment,
-    finances: {cashCents, debtCents, netWorthCents, asOf, source, forecast, annualTotals, unit: 'EUR cent'}})};
+  return clone({biography: biography.periods, skills, skillContributions, personality, ideology, employment,
+    finances: {cashCents, debtCents, netWorthCents, asOf, source, forecast, annualTotals, unit: 'EUR cent'}});
 }
 
 export function projectOrganization(state, partyId) {

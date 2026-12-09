@@ -1,27 +1,56 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput, StyleSheet, ScrollView, StatusBar } from 'react-native';
-import { partyNames as parties, availableRoles, canViewFinances, gameDate, createWorld, advanceWorld } from './src/simulation/world.mjs';
+import React, {useCallback, useRef, useState} from 'react';
+import {Platform, SafeAreaView, ScrollView, StatusBar, Text, View} from 'react-native';
+import {createPreviewCoordinator} from './src/simulation/preview-coordinator.mjs';
+import Setup from './src/preview/Setup';
+import Session from './src/preview/Session';
+import {Action, Body, Heading, palette, ui} from './src/preview/ui';
 
 export default function App() {
-  const [screen,setScreen]=useState('menu');
-  const [party,setParty]=useState('');
-  const [role,setRole]=useState('');
-  const [custom,setCustom]=useState(false);
-  const [world,setWorld]=useState(null);
-  const [budget,setBudget]=useState(15000);
-  const date=gameDate(world?.day??0);
-  const activeParty=world?.parties[world.partyId];
-  const money=n=>n.toLocaleString('it-IT')+' €';
-  const Button=({label,action})=><TouchableOpacity style={s.button} onPress={action}><Text style={s.buttonText}>{label}</Text></TouchableOpacity>;
-  const Stat=({label,value})=><View style={s.stat}><Text style={s.caption}>{label}</Text><Text style={s.value}>{value}</Text></View>;
-  return <View style={s.container}><StatusBar barStyle="light-content"/><ScrollView contentContainerStyle={s.content}>
-  <Text style={s.brand}>REPUBLIC</Text><Text style={s.caption}>POLITICAL SIMULATOR</Text>
-  {screen==='menu'&&<View style={s.section}><Text style={s.title}>Il potere si conquista.</Text><Text style={s.caption}>Costruisci la tua carriera politica.</Text><Button label="Nuova partita" action={()=>setScreen('setup')}/><Text style={s.footer}>Development build 0.0.2</Text></View>}
-  {screen==='setup'&&<View style={s.section}><Text style={s.title}>Nuova carriera</Text><Button label="Crea un partito" action={()=>{setCustom(true);setParty('');setBudget(15000);setScreen('party');}}/><Button label="Entra in un partito" action={()=>{setCustom(false);setParty('');setScreen('party');}}/></View>}
-  {screen==='party'&&<View style={s.section}><Text style={s.title}>{custom?'Fonda il tuo partito':'Scegli il partito'}</Text>{custom?<><TextInput style={s.input} placeholder="Nome del partito" placeholderTextColor="#666" value={party} onChangeText={setParty}/><Stat label="Capitale iniziale" value={money(budget)}/><View style={s.grid}><Button label="− 1.000 €" action={()=>setBudget(b=>Math.max(5000,b-1000))}/><Button label="+ 1.000 €" action={()=>setBudget(b=>Math.min(25000,b+1000))}/></View><Stat label="Iscritti fondatori" value="100"/><Button label="Continua" action={()=>{if(party.trim())setScreen('role');}}/></>:parties.map(p=><Button key={p} label={p} action={()=>{setParty(p);setScreen('role');}}/>)}</View>}
-  {screen==='role'&&<View style={s.section}><Text style={s.title}>Scegli il tuo incarico</Text><Text style={s.caption}>{party}</Text>{availableRoles(custom,party).map(r=><Button key={r} label={r} action={()=>{setRole(r);setWorld(createWorld({custom,name:party,role:r,budget}));setScreen('game');}}/>)}</View>}
-  {screen==='game'&&<View style={s.section}><Text style={s.caption}>{date.toLocaleDateString('it-IT')}</Text><Text style={s.title}>{party}</Text><Text style={s.caption}>{role}</Text><Text style={s.heading}>ITALIA — ECONOMIA (DATI DIMOSTRATIVI)</Text><View style={s.grid}><Stat label="PIL" value="2.140 mld €"/><Stat label="Inflazione" value="2,8%"/><Stat label="Disoccupazione" value="7,4%"/><Stat label="Debito / PIL" value="136%"/></View><Text style={s.heading}>CARRIERA POLITICA</Text><View style={s.grid}><Stat label="Esperienza" value={Math.floor(world.day/365)+" anni"}/><Stat label="Leadership" value="25 / 100"/><Stat label="Organizzazione" value="40 / 100"/><Stat label="Notorietà" value="0,1%"/></View><Text style={s.heading}>PARTITO</Text><View style={s.grid}><Stat label="Iscritti" value={activeParty.members.toLocaleString('it-IT')}/><Stat label="Sedi" value={activeParty.offices}/><Stat label="Deputati" value={activeParty.seats}/>{canViewFinances(role)&&<><Stat label="Tesoreria" value={money(activeParty.cash)}/><Stat label="Entrate cumulative" value={money(activeParty.income)}/><Stat label="Uscite cumulative" value={money(activeParty.expenses)}/><Stat label="Debiti scaduti" value={money(activeParty.arrears)}/></>}</View><Text style={s.heading}>ORGANIGRAMMA</Text>{activeParty.officers.map(o=><View key={o.role} style={s.stat}><Text style={s.caption}>{o.role}</Text><Text style={s.value}>{o.name||'Vacante'}</Text></View>)}<Text style={s.heading}>ALTRI PARTITI</Text>{world.parties.filter(p=>p.id!==world.partyId).map(p=><View key={p.id} style={s.stat}><Text style={s.caption}>{p.name}</Text><Text style={s.value}>{p.members.toLocaleString('it-IT')} iscritti</Text></View>)}<Button label="Avanza di 1 giorno" action={()=>setWorld(w=>advanceWorld(w,1))}/><Button label="Avanza di 7 giorni" action={()=>setWorld(w=>advanceWorld(w,7))}/></View>}
-  {screen!=='menu'&&<TouchableOpacity onPress={()=>setScreen('menu')}><Text style={s.footer}>Torna al menu</Text></TouchableOpacity>}
-  </ScrollView></View>;
+  const coordinator = useRef(null);
+  const [phase,setPhase] = useState('intro');
+  const [setup,setSetup] = useState(null);
+  const [revision,setRevision] = useState(0);
+
+  const begin = useCallback(() => {
+    const current = createPreviewCoordinator(Math.floor(Math.random() * 0x100000000));
+    coordinator.current = current;
+    setSetup(current.setup().value);
+    setPhase('setup');
+  },[]);
+  const exit = useCallback(() => {
+    coordinator.current = null;
+    setSetup(null);
+    setPhase('intro');
+  },[]);
+  const confirm = useCallback(draft => {
+    const result = coordinator.current.confirm(draft);
+    if (result.status === 'allowed') setPhase('session');
+    return result;
+  },[]);
+  const command = useCallback(request => {
+    const result = coordinator.current.command(request);
+    setRevision(previous => previous + 1);
+    return result;
+  },[]);
+  const readViews = useCallback(selection => coordinator.current.views(selection),[]);
+
+  const androidInsets = Platform.OS === 'android' ? {paddingTop:StatusBar.currentHeight ?? 0,paddingBottom:16} : null;
+  return <SafeAreaView style={[ui.root,androidInsets]}>
+    <StatusBar barStyle="light-content" backgroundColor={palette.background}/>
+    <View style={ui.frame}>
+      {phase === 'intro' && <ScrollView contentContainerStyle={ui.page}>
+        <Text style={ui.brand}>REPUBLIC</Text>
+        <Heading>Preview giocabile</Heading>
+        <Body>Sandbox politica · Preview v0.0.3</Body>
+        <View style={ui.card}>
+          <Heading small>Sessione in memoria</Heading>
+          <Body>La partita corrente andrà persa se chiudi l’app o abbandoni la sessione.</Body>
+        </View>
+        <Action label="Nuova partita" onPress={begin}/>
+      </ScrollView>}
+      {phase === 'setup' && <Setup setup={setup} exit={exit} confirm={confirm}
+        readSchool={coordinator.current.school} readSummary={coordinator.current.summary}/>}
+      {phase === 'session' && <Session catalogs={setup.catalogs} readViews={readViews} command={command} exit={exit} revision={revision}/>}
+    </View>
+  </SafeAreaView>;
 }
-const s=StyleSheet.create({container:{flex:1,backgroundColor:'#0D1117'},content:{padding:24,paddingTop:65,paddingBottom:40},brand:{color:'#E8EDF2',fontSize:36,fontWeight:'900',letterSpacing:4},caption:{color:'#8793A1',fontSize:12,marginVertical:5},section:{marginTop:32,gap:12},title:{color:'#FFFFFF',fontSize:26,fontWeight:'bold'},heading:{color:'#8793A1',fontSize:12,letterSpacing:2,marginTop:15},button:{backgroundColor:'#1C2938',borderColor:'#34475C',borderWidth:1,padding:17,borderRadius:8},buttonText:{color:'#E8EDF2',fontSize:15,fontWeight:'600',textAlign:'center'},input:{backgroundColor:'#161D26',borderWidth:1,borderColor:'#34475C',color:'#FFFFFF',padding:16,borderRadius:8},grid:{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',gap:8},stat:{backgroundColor:'#161D26',borderColor:'#293544',borderWidth:1,padding:14,borderRadius:8,width:'48%',flexGrow:1},value:{color:'#E8EDF2',fontSize:20,fontWeight:'bold'},footer:{color:'#667788',textAlign:'center',marginTop:25,fontSize:12}});

@@ -1,5 +1,7 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 r6: flusso Expo della prima preview collegato in una PR di implementazione per la [issue #17](https://github.com/alex111222333/republic-political-simulator/issues/17). G01/G02, sei passaggi, cinque tab, calendario e risposta alla reggenza. 81/81 test locali. Stato implementing. Verifica UI e playtest su dispositivo pendenti. [Copertura](implementation/MEC-007-preview-app.md).
+
 MEC-007 revisione 6 approvata formalmente il 9 dicembre 2026 da Alessandro
 Attanasio, perimetro prima preview e contratti inclusi. [Registro](mechanics/registry.json)
 e [citazione originale](DECISIONS.md). Snapshot cbb99ec e hash invariati; nessuna

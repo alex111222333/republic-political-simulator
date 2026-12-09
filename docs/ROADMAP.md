@@ -1,5 +1,7 @@
 # Roadmap
 
+Prima preview MEC-007 r6 collegata in Expo nella PR di implementazione della issue #17. Verifiche automatiche dei contratti e delle regressioni completate in locale. Dopo merge e CI verde seguono build manuale e playtest su telefono. [Copertura](implementation/MEC-007-preview-app.md).
+
 MEC-007 r6 prima preview: design approvato formalmente, snapshot e hash registrati.
 Comprende scelte 1A/2A/3A e contratti G01/G02, non sviluppo completato o v0.0.3 validata.
 Prima della PR runtime integrare PR #9 design e verificare lo stesso snapshot sul base.

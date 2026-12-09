@@ -41,7 +41,7 @@
       "id": "MEC-004",
       "title": "Autorizzazioni operative",
       "target": "0.0.3",
-      "status": "approved",
+      "status": "implementing",
       "spec": "docs/mechanics/MEC-004-permissions.md",
       "approval": {
         "by": "Alessandro Attanasio",

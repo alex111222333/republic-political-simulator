@@ -2,6 +2,8 @@
 Attuale: React Native 0.81.5, React 19.1, Expo SDK 54, JavaScript. Android/iOS target, solo Android validato. Node per test. Migrazione TypeScript futura, non obbligatoria ora.
 
 ## Struttura attuale
+`preview-setup.mjs`, `preview-permissions.mjs` e `preview-projections.mjs` formano il confine del motore della preview MEC-004. La presentazione potrà leggere proiezioni autorizzate e invocare soltanto comandi di sessione previsti. [Contratti](implementation/MEC-004-preview-permissions.md).
+
 `organization-timeline.mjs` elabora il giorno organizzativo e la risposta a offerte proprie, con mandati, episodi di vacancy, offerte ed eventi serializzabili. [Contratti](implementation/MEC-003-regency-calendar.md).
 
 `organization-scenario.mjs` compone territori sintetici, posti, titolari e roster NPC in uno scenario atomico. `statutes.mjs` risolve procedure e composizione degli organi tramite i registri. [Contratti](implementation/MEC-003-initial-organization.md).

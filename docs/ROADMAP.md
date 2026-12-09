@@ -1,4 +1,6 @@
 # Roadmap
+MEC-004 incremento 1: confine del motore preview r12 con setup, proiezioni, calendario e risposta alla propria offerta. 74 test locali superati. Seguono integrazione UI, persistenza e verifica della versione giocabile, dopo le approvazioni pertinenti. [Copertura](implementation/MEC-004-preview-permissions.md).
+
 MEC-003 incremento 3: scadenze, successione e reggenza nel motore puro. 68 test locali superati. Segue MEC-004 revision 12 per la sola preview. [Copertura](implementation/MEC-003-regency-calendar.md).
 
 MEC-003 incremento 2: scenario organizzativo, preset e organi, 64 test locali superati. Prossimo incremento: scadenze e reggenza, in preparazione del motore autorizzativo MEC-004 preview. [Copertura](implementation/MEC-003-initial-organization.md).

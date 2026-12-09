@@ -1,6 +1,8 @@
 # Registro decisioni
 ## Note tecniche di implementazione — 2026-12-09
 
+MEC-004 incremento 1: setup atomico con seed del coordinatore, valutazione dal contesto corrente e viste con campi espliciti. Eventi pubblici e mandati usano identificativi indipendenti dalle offerte private. [Implementazione e convenzioni](implementation/MEC-004-preview-permissions.md). Perimetro r12 immutato.
+
 MEC-003 incremento 3: episodi di successione con candidati effettivi e ordine stabile, scadenze e consenso esplicito, eventi con visibilità privata/pubblica. Il tick organizzativo indipendente dall'app è documentato in [MEC-003-regency-calendar](implementation/MEC-003-regency-calendar.md).
 
 MEC-003 incremento 2: la fixture territoriale sintetica è versionata e riusa i valori iniziali dei partiti dal motore esistente. Mandati, appartenenze e persone restano registri distinti. Query e limiti in [MEC-003-initial-organization](implementation/MEC-003-initial-organization.md).

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — fondazioni v0.0.3
+- MEC-004 incremento 1: setup e permessi della preview nel motore puro, viste autorizzate, calendario +1/+7 e risposte proprie. 74 test locali superati.
 - MEC-003 incremento 3: scadenze, successione statutaria, consenso e reggenza nel motore puro. 68 test locali superati.
 - MEC-003 incremento 2: scenario organizzativo iniziale, quattro preset statutari, composizione degli organi e query d'idoneità. 64 test locali superati.
 - MEC-002 incremento 4: generazione dei profili NPC e del roster con validatori condivisi, 59 test locali superati. Roster ancora da collegare allo scenario organizzativo.

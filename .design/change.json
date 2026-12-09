@@ -2,8 +2,8 @@
   "version": 1,
   "mechanics": [{
     "id": "MEC-002",
-    "files": ["src/simulation/character-catalogs.mjs", "src/simulation/character-biography.mjs"],
-    "tests": ["tests/biography.test.mjs"],
-    "docs": ["docs/implementation/MEC-002-biography.md", "docs/PROJECT_STATE.md"]
+    "files": ["src/simulation/character-economy.mjs", "src/simulation/character-biography.mjs", "src/simulation/characters.mjs"],
+    "tests": ["tests/character-economy.test.mjs"],
+    "docs": ["docs/implementation/MEC-002-initial-economy.md", "docs/PROJECT_STATE.md"]
   }]
 }

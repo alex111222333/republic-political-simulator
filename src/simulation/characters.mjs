@@ -76,9 +76,12 @@ export function ideologicalCompatibility(positions, priorities, partyPositions) 
 }
 // Initial forecast primitive only; no transactions, balances, or retroactive salary.
 export function monthlyProfessionalIncomeCents(baseEuros, experienceYears, hoursFraction = 1) {
+  return Math.floor(monthlyProfessionalIncomeBeforeRounding(baseEuros, experienceYears, hoursFraction) + 0.5);
+}
+export function monthlyProfessionalIncomeBeforeRounding(baseEuros, experienceYears, hoursFraction = 1) {
   bounded(baseEuros, 0, Number.MAX_SAFE_INTEGER / 100);
   bounded(experienceYears, 0, Number.MAX_SAFE_INTEGER); bounded(hoursFraction, 0, 1);
-  const cents = Math.floor(baseEuros * 100 * (1 + 0.6 * (1 - Math.exp(-0.08 * experienceYears))) * hoursFraction + 0.5);
-  if (!Number.isSafeInteger(cents)) throw new Error('Income exceeds safe integer');
+  const cents = baseEuros * 100 * (1 + 0.6 * (1 - Math.exp(-0.08 * experienceYears))) * hoursFraction;
+  if (cents > Number.MAX_SAFE_INTEGER) throw new Error('Income exceeds safe integer');
   return cents;
 }

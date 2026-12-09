@@ -82,7 +82,7 @@ function equivalentYears(history,date,predicate,fullTime) {
   }
   return years;
 }
-function workYears(history,date,ids) {
+export function workYears(history,date,ids) {
   return equivalentYears(history,date,p => p.category === 'work' && ids.includes(p.professionId),p => PROFESSIONS[p.professionId].fullTimeHours);
 }
 function autonomousYears(history,date,subjects) {

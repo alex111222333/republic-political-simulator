@@ -1,5 +1,21 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## R6 — contratti candidati completati — 9 dicembre 2026
+G01/G02 definiti in [documento di lettura](MEC-007-preview-contracts.md) e inclusi
+integralmente nella scheda. Specificati input/output e limiti, assenza di mondo
+pre-creato, coerenza riepilogo/conferma e invalidazione di risultati vecchi;
+contesti setup/sessione con sola whitelist. Riepilogo prima del partito: nessun
+riordino dei sei passi MEC-002. Stile r3 e scelte C01/C02/C03 invariati.
+La richiesta «ok procediamo» non approva la specifica. Contratti non implementati;
+la tabella casi limite è piano futuro, non test già svolti delle nuove API.
+Verifiche r6 eseguite: npm test 74/74 pass, checkDesign programmatico su otto
+file documentali senza errori, inclusione integrale del contratto nella scheda
+normativa verificata. Hash SHA-256 LF candidato r6:
+a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2.
+Hash identificativo della proposta, non prova di approvazione. Nessuna nuova
+validazione delle API mancanti o su dispositivo dichiarata.
+
+
 ## R5 — conferma delle tre preferenze — 9 dicembre 2026
 Il responsabile risponde «confermo» alla proposta 1A/2A/3A: C01 riepilogo sintetico
 con dettagli, C02 viste già esposte, C03 sessione in memoria. Registrato il consenso

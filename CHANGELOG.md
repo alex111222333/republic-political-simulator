@@ -1,5 +1,12 @@
 # Changelog
 
+## MEC-007 r6 — contratti preview candidati — 2026-12-09
+- Specificati G01 riepilogo personale prima della scelta partito e G02 contesti
+  minimi setup/sessione, con whitelist, invalidazione e piano dei casi limite.
+- Contratti inclusi integralmente nella scheda per la revisione formale; proposed,
+  nessuna API nuova implementata, modifica di snapshot approvati o APK.
+
+
 ## MEC-007 r5 — scelte confermate — 2026-12-09
 - Confermate 1A/2A/3A: riepilogo sintetico espandibile, dati già esposti dal motore,
   preview in memoria. Specifica ancora proposed; contratti G01/G02 da chiudere.

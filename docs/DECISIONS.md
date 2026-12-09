@@ -1,5 +1,18 @@
 # Registro decisioni
 
+## MEC-007 r6 — contratti G01/G02 candidati — 9 dicembre 2026
+Il responsabile chiede «ok procediamo» dopo la conferma 1A/2A/3A. Richiesta di
+proseguire la progettazione, non approvazione formale. G01: riepilogo della sola bozza
+personale al passo 5, prima del partito, senza mondo/roster/ID definitivi, stessi
+validatori e seed del coordinatore; conferma atomica al passo 6. G02: opzioni di setup
+e contesto minimo di sessione separati, con ID/label pubblici, data e riferimento
+controllato effettivi; niente aggregati aggiuntivi o stato grezzo. Invalidazione,
+coerenza post-comando e whitelist incluse con piano dei casi limite. Nessuna nuova
+regola politica o finanziaria, nessuna modifica a snapshot approvati. Scheda integrale
+r6 proposed/approval null; contratti specificati, implementazione ancora mancante.
+[Documento di lettura](design/MEC-007-preview-contracts.md).
+
+
 ## MEC-007 r5 — scelte C01/C02/C03 confermate — 9 dicembre 2026
 Fonte: continuazione della chat 03 — UI / UX; alla proposta esplicita
 «1A · 2A · 3A» il responsabile risponde «confermo».

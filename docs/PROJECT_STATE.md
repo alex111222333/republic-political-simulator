@@ -1,5 +1,11 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 r6 proposed: contratti G01/G02 specificati per riepilogo personale
+pre-conferma e contesti minimi setup/sessione. C01/C02/C03 confermate; candidata
+alla revisione completa del responsabile, non approvata. Nuove viste ancora da
+implementare dopo il gate; nessuna integrazione nell'app.
+
+
 MEC-007 r5 proposed: il responsabile conferma 1A/2A/3A — riepilogo sintetico
 espandibile, dati già esposti, preview in memoria. G01/G02 da chiudere; nessuna
 approvazione formale della specifica o implementazione. [Scelte e perimetro](design/MEC-007-preview-scope.md).

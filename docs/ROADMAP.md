@@ -1,5 +1,10 @@
 # Roadmap
 
+MEC-007 r6: chiusura progettuale candidata G01/G02 e piano di verifica dei
+payload, invarianti e casi limite. Prima preview secondo 1A/2A/3A; revisione formale
+poi PR codice distinta. Nessuna milestone avanzata o persistenza anticipata.
+
+
 MEC-007: confermate le scelte 1A/2A/3A della prima preview (riepilogo espandibile,
 sole viste esistenti, sessione senza persistenza). MEC-006 resta incremento separato;
 nessuna milestone completata o modifica ai criteri finali v0.0.3. G01/G02 da definire.

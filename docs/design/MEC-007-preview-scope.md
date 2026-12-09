@@ -1,6 +1,6 @@
 # MEC-007 — confronto motore e perimetro della prima preview
 
-9 dicembre 2026. Proposta r5 con scelte C01/C02/C03 confermate; non approvazione formale. PR #9 di solo design.
+9 dicembre 2026. Proposta r6 con scelte C01/C02/C03 confermate e contratti G01/G02 specificati; non approvazione formale. PR #9 di solo design.
 Motore verificato su main **05b1d1816ab461fc310084b3cabbd405def290c0**;
 head della proposta confrontata **78765bfe7d92b0c5db006de317ee1624ef9b9d97**.
 I vecchi screenshot/r3 restano il riferimento estetico, non il dataset della preview.
@@ -21,7 +21,8 @@ Per C01 resta da definire il payload G01 senza confermare un mondo in anticipo.
 C02 chiude la scelta sulle statistiche; G02 resta limitato a riferimenti ed etichette
 minime per orchestrare le viste esistenti, senza aggregati o permessi nuovi.
 C03 rinvia la persistenza a MEC-006 senza ridurre lo scope finale della v0.0.3.
-Prossimo lavoro: chiusura progettuale G01/G02, poi revisione completa per approvazione.
+G01/G02 sono ora specificati nella r6; prossimo passaggio: revisione completa del
+responsabile prima dell'approvazione, poi implementazione e verifica separate.
 
 ## Esito del confronto
 App.js usa ancora world.mjs e la schermata unica v0.0.2. I nuovi moduli esistono
@@ -59,6 +60,9 @@ nella sessione giocabile accanto ai valori del mondo. La sola macroeconomia rest
 dimostrativa perché il relativo endpoint lo dichiara esplicitamente.
 
 ## Contratti verificati e limiti da risolvere prima del codice UI
+Le lacune del motore descritte sotto restano reali. La r6 ne specifica però la
+chiusura progettuale nel documento MEC-007-preview-contracts.md, incluso integralmente
+nella scheda: sono contratti candidati da implementare, non scelte ancora indefinite.
 **G01 — riepilogo pre-conferma.** evaluatePreviewDraft restituisce soltanto status
 (oppure reasonCode), non biografia normalizzata/competenze/finanze calcolate.
 confirmPreviewSetup restituisce status e state al coordinatore solo dopo conferma.
@@ -144,7 +148,8 @@ di riepilogo pre-conferma in evaluatePreviewDraft. Non è un test della nuova UI
 Nessun codice UI o del motore modificato, nessun APK/playtest/validazione r4 attestati.
 
 ## Passaggio alla revisione formale
-R5 registra C01/C02/C03 confermate per P1; r3 rimane riferimento estetico.
-Prima della richiesta di approvazione chiudere i contratti G01/G02 coerentemente
-con queste scelte. Poi sottoporre la revisione completa
-identificata da commit/hash. Nessuna approvazione è dedotta dalla richiesta odierna.
+R6 registra C01/C02/C03 confermate per P1 e specifica G01/G02: riepilogo personale
+prima della scelta partito e contesti minimi di setup/sessione, con whitelist,
+invarianti e piano dei casi limite. Le API mancano ancora nel codice: non dichiararle
+implementate. Il responsabile può revisionare la scheda completa identificata da
+commit/hash. Nessuna approvazione è dedotta dalla richiesta di procedere.

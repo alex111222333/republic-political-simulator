@@ -1,606 +1,564 @@
 # MEC-004 — Autorizzazioni operative
+## Revisione 12 — specifica candidata della prima preview v0.0.3
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 11 — 2026-12-09.
-Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A/B/C, tre scelte D, precisazioni E1/E2/E3 e F1/F2/F3 confermati come direzione progettuale.
-Matrice, casi limite e contratti concreti ancora da completare.
-Non è approvazione formale della specifica completa; approval resta null.
-Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
-Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
-[Matrice proposta dei permessi](../design/MEC-004-permission-matrix.md).
-[Contratti e casi limite proposti](../design/MEC-004-contracts-preview.md).
+Data: 2026-12-09. Stato: proposed, approval null.
+Candidata alla revisione formale del responsabile; non approvata, non implementata.
+Base ufficiale verificato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
+Registro autorevole: docs/mechanics/registry.json.
+
+**Perimetro G1 A scelto dal responsabile:**
+> Direi assolutamente di completare comunque la parte A consigliata.
+
+La citazione conferma la preparazione di una specifica completa limitata alla
+prima preview, non approvazione formale della presente revisione.
+Le precedenti scelte A–F restano tracciate in DECISIONS.md; questa revisione
+consolida quelle pertinenti alla preview e le chiusure tecniche candidate T01–T06.
+Tutte le regole normative nuove, matrice, contratti, acceptance criteria e piano
+test di questo incremento sono qui incluse e coperte dall'hash integrale.
+Gli allegati docs/design sono documenti di lettura/storici: non aggiungono
+permessi, regole o approvazioni oltre al presente testo.
 
 ## Scope
-Sistema centralizzato nel motore puro per autorizzare comandi e proiezioni informative,
-identico per personaggi controllati e NPC. Incarichi effettivi, risorsa, ambito,
-data di gioco e statuto determinano i diritti. La UI presenta il risultato.
 
-Proposta di incremento preview APK v0.0.3: creazione personaggio e ingresso iniziale
-secondo MEC-002/003; NPC persistenti; consultazione organigramma, incarichi, statuto,
-profili pubblici e propri; navigazione MEC-007 con dati filtrati e capacità motivate;
-revoca immediata degli accessi al cessare dell'autorità. Conservare il calendario e
-la consultazione finanziaria nazionale v0.0.2 per segretario/tesoriere effettivi.
-Questa preview intermedia non sostituisce i criteri della v0.0.3 completa.
+**Obiettivo:** risoluzione centralizzata nel motore puro, indipendente dalla UI,
+con medesime autorizzazioni per giocatore e NPC; proiezioni informative filtrate,
+comandi atomici e fonte di ogni diritto verificabile.
 
-In v0.0.3 completa servono anche autorizzazioni per le procedure dirette MEC-003 e,
-dopo specifiche pertinenti approvate, sedi MEC-001 e contabilità MEC-005.
-Deleghe dinamiche e autorizzazioni temporanee generiche proposte per v0.0.4,
-coerentemente con roadmap e fuori scope MEC-003; la reggenza statutaria è distinta
-e già prevista. Nessun sistema futuro diventa operativo tramite questo documento.
+**Incluso nell'incremento preview:**
+- contesti di creazione/inizializzazione, identità e NPC persistenti nello stato;
+- organigramma, cariche, mandati, statistiche organizzative e statuto consultabili;
+- profilo proprio, profili altrui con dati pubblicati e stime autorizzate MEC-002;
+- lettura delle finanze nazionali esistenti per segretario nazionale ordinario
+  e tesoriere nazionale effettivi dello stesso partito;
+- calendario e tick esistenti, scadenze mandati e offerte, successione/reggenza
+  statutaria automatica MEC-003, compresa consultazione/risposta alla propria offerta;
+- errori senza effetti nel mondo, storico reale filtrato, invalidazione cache
+  e conservazione della bozza in sessione solo nei dati ancora accessibili;
+- contratti di integrazione con MEC-007 e round-trip interno.
+
+**Non operativo e non autorizzato da questa revisione:** nomine/revoche/dimissioni
+manuali (incluse dimissioni del reggente), cambio atomico fra incarichi incompatibili C1, gestione sedi,
+nuovi impegni di spesa/trasferimenti, ledger, budget territoriali, archivi riservati
+di altri titolari, deleghe/subdeleghe, riforme statutarie in partita, elezioni,
+deliberazioni collegiali, relazioni/reputazione dinamiche, apprendimento operativo,
+economia personale dinamica, salvataggi su dispositivo o successione del personaggio.
+Sono moduli successivi, non eliminati dalla pianificazione.
+Le risposte alla propria offerta di reggenza sono incluse per rispettare il consenso
+MEC-003: non sono potere di nominare liberamente un dirigente.
+Non applicare score NPC al giocatore né assegnargli una reggenza senza consenso.
+
+Non presentare questa approvazione incrementale, quando avverrà, come completamento
+dell'intera v0.0.3 o di tutte le future autorizzazioni MEC-004. Ogni estensione
+richiederà una nuova specifica/revisione approvata sul base prima del relativo codice.
+Nessuna build APK richiesta da questo documento; implementazione e verifica separate.
 
 ## Rules
-### Vincoli già approvati
-- DP-01/06/07 e D04: poteri da incarichi effettivi, parità AI/giocatore,
-  dati pubblici consultabili anche senza carica; cumulabilità compatibile.
-- MEC-002 rev.10: identità/ID separati dagli incarichi; nessun potere dalle skill;
-  profili propri effettivi, NPC tramite dati divulgati e stime autorizzate.
-- MEC-003 rev.6: nessuna eredità implicita per gerarchia, stesso partito,
-  procedure statutarie, incompatibilità, date [start,end), poteri cessati subito.
-  Inizializzazione scenario/fondazione distinta dalle azioni ordinarie.
-- Statuto immutabile dopo fondazione nella v0.0.3. Organi non equivalgono a persone:
-  appartenere alla direzione non consente di esercitarne individualmente i poteri.
-  Procedure elettive/collegiali future restano non eseguibili.
 
-### Gruppo A — origine e combinazione dei poteri (preferenze confermate)
-Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09:
-> confermo le 3 raccomandazioni
+### Fonti vincolanti e precedenza
 
-Confermate A1b, A2a, A3a come presentate nel messaggio precedente della stessa chat.
-Le alternative sono conservate per tracciabilità. Nessun consenso esteso ai gruppi B/C/D.
-A1. Modello:
-- A1a: permessi fissi per etichetta di ruolo; semplice, ma non rappresenta
-  differenze statutarie, unità e cumuli.
-- A1b, confermato: catalogo esplicito di azioni/risorse; concessioni derivate
-  da singoli mandati attivi e regole statutarie tipizzate, mai regole eseguibili libere.
-  Ogni concessione conserva fonte e ambito.
-- A1c: linguaggio generale di policy; flessibile, costo e complessità eccessivi ora.
-Non sono alternative ammissibili: controlli solo UI o privilegi del giocatore.
+DP-01–DP-10 e D04: personaggio controllato distinto dal mondo, parità, autorità da
+incarichi effettivi, consultazione pubblica, cumulabilità compatibile, no XP/bonus,
+conseguenze reali e tracciabilità.
+MEC-002 revisione 10 rettificata, SHA-256
+1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982:
+identità, biografia, generatore/validatore, stime e dati privati.
+MEC-003 revisione 6, SHA-256
+61efd78ff1d228a154af766e58ecc0e296045904483277093d4baf0c699c9d3f:
+statuti, mandati, incompatibilità, date, procedure e reggenza.
+Snapshot immutabili consultati:
+[MEC-002](https://github.com/alex111222333/republic-political-simulator/blob/6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d/docs/mechanics/MEC-002-characters.md) e
+[MEC-003](https://github.com/alex111222333/republic-political-simulator/blob/6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d/docs/mechanics/MEC-003-organization.md).
+Nessuna modifica a essi.
 
-A2. Cumulabilità:
-- A2a, confermato: unione delle concessioni valide, ciascuna con il proprio ambito.
-  Per ogni operazione deve esistere una concessione completa valida: non assemblare
-  permesso finanziario di un mandato con territorio o soglia di un altro.
-  Vincoli oggettivi/statutari obbligatori dell'operazione restano applicati a tutti.
-  Il limite di un singolo mandato non annulla un altro mandato indipendente valido.
-- A2b: obbligo di scegliere manualmente una sola carica operativa per sessione;
-  più attrito e rischio di errore, senza vantaggio sistemico.
-Esempio: organizzatore nazionale più tesoriere regionale, se compatibili, non
-ottiene il permesso finanziario nazionale. Alla cessazione del mandato regionale
-perde solo i diritti derivati da esso. Reggenza non limita diritti autonomi del tesoriere.
+Questa revisione definisce i permessi del solo incremento dichiarato e non modifica
+le regole approvate MEC-002/003. In particolare non abilita C1 incompatibili.
+Il catalogo preview non esegue azioni rinviate, anche se una procedura futura
+potrebbe attribuirle al medesimo ruolo. Non trasferire al segretario i poteri
+di un organo collegiale non operativo.
 
-A3. Territorio:
-- A3a, confermato: unità stessa per default; discendenti soltanto se la regola
-  specifica lo dichiara; nessun accesso ad antenati, rami fratelli o altri partiti.
-  Nazionale non significa amministratore universale. Gerarchia geografica,
-  parent organizzativo sparso e autorità statutaria sono distinti.
-- A3b: concessioni elencate unità per unità; molto esplicito, ma fragile quando
-  cambia lo scenario. Possibile per eccezioni, non come regola generale.
-Esempio: nel leaderistico il segretario nazionale può proporre la nomina di un
-segretario territoriale quando previsto da MEC-003; non ne deriva il diritto
-a spendere fondi locali. Nel federale l'elezione locale non diventa nomina centrale.
-La matrice concreta azione/ruolo/preset/ambito va ancora definita nel gruppo C.
+### T01 — attore, risorsa e contesto
 
-### Gruppo B — informazioni e privacy (preferenze confermate)
-Proposta: tre classi operative pubblico, interno per risorsa, riservato per finalità;
-nessun livello numerico globale che sblocchi tutti i dati.
-Accesso proprio separato dai poteri di partito: perdere carica non nasconde il profilo proprio.
-Pubblico: dati organizzativi MEC-003, incarichi/storico e biografia divulgata MEC-002.
-L'iscrizione non apre automaticamente tutti i dati interni.
-Una carica politica non sblocca tratti, convinzioni private, patrimonio o seed NPC.
-I valori NPC effettivi usati dalla policy decisionale approvata MEC-003 sono input
-del modello interno del personaggio, non conoscenza onnisciente degli altri NPC.
+Tre contesti logici distinti, senza flag privilegiato inviato dalla UI:
 
-Definire destinatari degli eventi di offerta (candidato, proponente e autorità
-eventualmente legittimate), cambi di autorità e accesso agli archivi.
-Nessun successore acquisisce automaticamente la conoscenza privata del predecessore.
-La visibilità degli incarichi pubblici non rende pubbliche offerte rifiutate.
-Whitelist interna della reggenza ancora da enumerare; non inventare dossier o
-azioni per dare contenuto al potere di continuità amministrativa.
-
-
-#### Scelte del gruppo B — preferenze confermate, alternative conservate
-Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09:
-> confermo le 3 raccomandazioni e direi di occuparci anche di mec 002 no?
-
-Confermate B1a/B2a/B3a come presentate nel messaggio precedente.
-Non è approvazione formale della specifica completa; nessun consenso esteso a C/D.
-B1. Classificazione dell'informazione:
-- B1a, confermata: pubblico, interno e riservato come etichette descrittive;
-  ogni accesso non pubblico richiede una regola per risorsa, destinatari e ambito.
-  Dati propri restano un diritto distinto, non un livello superiore.
-- B1b: soli campi pubblici e permessi specifici senza etichette intermedie;
-  stessa precisione possibile, ma spiegazioni UI e revisione matrice meno immediate.
-Nessuna delle due consente accesso globale attraverso un generico livello di segretezza.
-
-B2. Accesso dell'iscritto ordinario:
-- B2a, confermata per la preview: dati pubblici, dati propri e comunicazioni
-  procedurali di cui è destinatario (es. una propria offerta). Nessun accesso
-  generale a finanze o documentazione interna per la sola membership.
-  Eventuali nuove categorie condivise con tutti gli iscritti richiedono una regola
-  esplicita nella matrice; non creare contenuti o archivi fittizi.
-- B2b: aggiungere già una categoria interna comune agli iscritti.
-  Occorre elencare subito dati reali, ambiti e destinatari: non basta il nome
-  «documentazione interna». Maggiore scope senza necessità dimostrata nella preview.
-Il perimetro pubblico e le comunicazioni alle parti rispettano MEC-002/003.
-
-B3. Presentazione di accessi negati in MEC-007:
-- B3a, confermata: per una sezione/risorsa già pubblicamente nota mostrare
-  «Riservato» e una motivazione autorizzata senza valori, conteggi o anteprime.
-  Risorse private la cui esistenza non è autorizzata non vengono enumerate.
-- B3b: nascondere sempre le sezioni non accessibili; interfaccia più breve,
-  ma minore comprensione dei poteri e della progressione negli incarichi.
-Esempio B3a: la sezione Finanze rimane riconoscibile all'iscritto senza saldo,
-mentre l'elenco di offerte altrui non viene mostrato con nomi o contatori.
-In entrambi i casi il motore filtra i dati prima della UI; la scelta è di presentazione.
-
-B1/B2/B3 confermate; B4/B5/B6 sottostanti precisano storico e continuità.
-Restano da enumerare matrice campi/destinatari e whitelist informativa della reggenza.
-Non si propone di trasferire conoscenza privata da un titolare al successore.
-
-
-#### Coordinamento con MEC-002 — vincoli approvati e punti ancora aperti
-Il responsabile ha chiarito di voler «Coordinare profili e permessi (consigliato)».
-Si analizza il contratto con MEC-002 senza riaprire la revisione 10 approvata
-e senza avviare implementazione delle parti mancanti.
-
-| Dati del profilo | Vincolo dalla MEC-002 approvata | Responsabilità MEC-004 |
+| Contesto | Origine e autorità | Limiti |
 |---|---|---|
-| Identità pubblica, età e incarichi | Consultabili pubblicamente; storico incarichi pubblico | Proiezione dei soli campi pubblici |
-| Biografia altrui | Solo parti pubblicate; date/ore se dichiarate | Filtro delle evidenze prima del calcolo e della presentazione |
-| Competenze proprie | Valori effettivi e origine consultabili | Accesso proprio, indipendente dalla carica |
-| Competenze altrui | Intervalli conservativi da evidenze divulgate; unknown senza pratica pertinente nota | Non passare valori reali, seed o contributi privati all'osservatore |
-| Personalità e convinzioni private altrui | Nessuna esposizione automatica | Nessuna nuova autorizzazione politica per questi campi nella preview |
-| Finanze personali proprie | Condizioni iniziali distinte da flussi operativi | Profilo proprio; nessuna confusione con fondi del partito |
-| Finanze personali altrui | Private, salvo divulgazione/obbligo effettivo previsto | Nessun accesso generale tramite tesoreria o segreteria |
+| Setup | Procedura di nuova partita con bozza/cataloghi validati | Prima dell'esistenza del personaggio controllato; crea un nuovo mondo atomicamente, non modifica cariche/statuto del mondo attivo |
+| Personaggio | characterId esistente nel mondo corrente | Percorso UI vincolato a controlledCharacterId; AI al personaggio effettivamente elaborato dal motore, stessi requisiti oggettivi |
+| Sistema | Causa effettiva di inizializzazione/calendario/statuto verificata dal motore | Solo transizioni previste, non un personaggio amministratore né bypass alle regole |
 
-I flag published della biografia sono metadati interni: non autorizzano a inviare
-alla UI un record completo con parti private. Il validatore cronologico/professionale
-esistente non è un autorizzatore. Competenze, biografia e seed completi restano dati
-interni; la policy NPC può usare i propri dati senza renderli conoscenza di altri.
-A parità di informazioni pubbliche, cambiare seed o skill private del soggetto
-non cambia la stima mostrata, secondo i criteri già approvati MEC-002.
+Il motore forma e controlla il contesto dal proprio stato e dalle procedure
+ammesse. actorCharacterId arbitrario, ruolo, partyId autorizzante, data passata,
+statuto, flag system o contesto dichiarato dall'interfaccia non concedono autorità.
+La consultazione di un profilo non cambia il personaggio controllato.
+L'AI può usare i propri dati interni, non i segreti altrui come osservatore.
 
-Punti di completamento proposti per la matrice finale, non nuove scelte confermate:
-- Proiezioni distinte per sé/altri, con provenienza delle evidenze e significato
-  esplicito di effettivo/stima/sconosciuto/riservato; separare dati tecnici dal profilo.
-- Definire esattamente il sottoinsieme divulgato nel payload, senza usare i dati
-  privati per completare date/ore mancanti o rendere artificialmente precisa una stima.
-- Dopo perdita carica, rimuovere soltanto gli accessi derivati dal mandato;
-  profilo proprio e dati pubblici restano consultabili secondo le regole valide.
-- Verificare insieme a MEC-007 payload, cache, errori, accessibilità e dettagli,
-  non solo la visibilità grafica dei campi.
+Richieste con actionId da catalogo finito, riferimento di risorsa tipizzato
+(personaggio, partito, unità, posto, mandato, offerta, catalogo/bozza, calendario)
+e soli input pertinenti. Data e appartenenze autorizzanti dal mondo corrente.
+Non accettare script/regole libere o campi estranei per attribuire poteri.
 
-Accessi agli archivi e passaggio di consegne seguono B4/B5/B6: la matrice concreta
-è ancora da completare. La tabella non rende pubbliche informazioni personali.
-Economia iniziale, generatore NPC e integrazione app ancora mancanti in MEC-002
-non vengono implementati o dichiarati completati da questo coordinamento.
+Setup distingue bozza dalla conferma: modificare input non muta il mondo;
+la conferma valida identità/biografia/economia iniziale/scenario e disponibilità
+del posto con MEC-002/003, genera ID/NPC secondo quelle specifiche e crea
+il mondo interamente o non lo crea. Nessuna correzione silenziosa dei dati espliciti.
+Inizializzazione scenario_initial/founding_selection distinta da nomina in gioco.
+Seed, ID, conteggi e cariche vacanti preservati secondo le fonti approvate.
+Nessun bottone editor permette di riapplicare setup al mondo attivo.
 
+### T02 — valutazione, proiezione ed esecuzione
 
-#### B4/B5/B6 — storico, passaggio di consegne e reggenza: preferenze confermate
-Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09
-«ok confermo», in risposta alla tabella con questi tre punti. La precedente
-richiesta «allora direi di chiudere prima i tre punti sull'accesso alle informazioni»
-delimita l'ambito: non conferma la proposta di cambio fra incarichi incompatibili.
+Il contratto logico è vincolante; i nomi delle funzioni possono seguire le convenzioni
+del repository senza cambiare regole:
+1. Valutare capacità da stato/attore/azione/risorsa: risultato e motivo consentito,
+   nessuna mutazione.
+2. Proiettare una risorsa per un osservatore: nuovo oggetto con soli campi consentiti.
+3. Eseguire comando: nuova verifica completa sullo stato corrente e transizione
+   atomica, oppure stato invariato.
 
-B4. Storico personale delle offerte: candidato e proponente conservano accesso
-alle offerte a cui hanno partecipato, anche dopo la perdita dell'incarico.
-Solo contenuti ed esiti legittimamente comunicati; nessun potere operativo residuo
-o accesso alle offerte successive. L'accesso personale allo storico non deriva
-da una carica cessata e non consente lettura di motivazioni private o score NPC.
-Esempio: ex segretario rilegge il rifiuto ricevuto a una propria proposta.
+Il dominio rimane puro, senza React Native, clock reale, I/O o dipendenze aggiuntive.
+Lo stato interno può essere restituito al coordinatore di dominio/persistenza;
+il confine delle viste UI riceve soltanto proiezioni e risultati consentiti,
+non il mondo grezzo né tutti gli eventi privati.
 
-B5. Passaggio di consegne: nuovo titolare può consultare documenti e storico
-procedurale pertinenti alla carica tramite un permesso esplicito, non perché
-eredita la persona del predecessore. Non acquisisce conoscenze personali,
-motivazioni private o punteggi decisionali di quest'ultimo.
-Esempio: accesso all'esito registrato di un'offerta solo se la matrice autorizza
-l'archivio della carica, non al calcolo privato NPC. Campi, risorse e destinatari
-della matrice vanno ancora enumerati prima dell'approvazione completa.
+Esito visibile della valutazione:
+- status: allowed, denied, unavailable o invalid;
+- reasonCode: uno dei codici T05 quando non allowed, assente quando allowed;
+- dettagli pubblici ammessi dal codice e dalla proiezione, mai prova interna grezza.
+Testo UI localizzabile dal codice, senza interpretare stringhe UI come permessi.
 
-B6. Informazioni del reggente: riepilogo organizzativo e documenti interni
-necessari alla continuità, da elencare nella matrice dei permessi.
-La sola reggenza non apre finanze, nomine o revoche; restano validi i diritti
-derivanti da altri incarichi. Non equivale alla segreteria ordinaria.
-La lista concreta dei documenti rimane da completare con risorse realmente
-presenti nella versione, senza inventare dossier o funzioni.
+Esito del comando applicato: conferma e riferimenti/eventi proiettati consentiti.
+Esito non applicato: status/reasonCode senza effetti nel mondo. Può attivare
+pulizia della bozza/vista lato presentazione, non un evento politico.
+L'evidenza interna della fonte (mandato/statuto/ambito o trigger) è distinta
+dall'esito visibile e conservata nell'evento riuscito pertinente.
+Una capacità ottenuta in precedenza non è un token che autorizzi un commit futuro.
 
-Alternative già discusse: perdita di ogni storico personale con la carica;
-archivi limitati ai partecipanti originari senza continuità per il successore.
-Non selezionate. Equiparare il reggente al segretario ordinario contrasterebbe
-con i limiti già approvati MEC-003 e non è una proposta adottata.
-Queste conferme chiudono le tre direzioni, non la matrice completa né il gate.
+### Validità delle fonti e cumulabilità
 
-#### Caso separato — passaggio fra incarichi incompatibili: direzione C1 confermata
-Il responsabile ha confermato il passaggio unico proposto nel gruppo C:
-offerta per incarico incompatibile e operazione «Lascia gli incarichi incompatibili
-e accetta». Se un controllo fallisce, conservare gli incarichi precedenti.
-Questa è una preferenza progettuale, non approvazione della revisione completa.
-MEC-003 attuale richiede compatibilità nei comandi e all'accettazione:
-la nuova procedura non è autorizzata dallo snapshot approvato. Preparare una
-revisione tracciata separata di MEC-003 e la policy equivalente per NPC.
-Non modificare qui snapshot, hash o stato di approvazione MEC-003.
-La precedente scelta di chiudere prima B4/B5/B6 resta nella storia;
-la conferma successiva di C1 seleziona ora la direzione, senza approvazione retroattiva.
+Un mandato concede diritti solo se esistente, riferito a un posto previsto/attivo,
+temporalmente attivo e coerente con appartenenza, partito e statuto applicabili.
+Data ISO YYYY-MM-DD e intervalli [start,end); fine effettiva dalla prima cessazione
+applicabile fra scadenza prevista e cessazione reale, come MEC-003.
+La validità si valuta alla data del mondo, anche se la UI non ha ancora aggiornato
+l'etichetta della carica. Stato organizzativo incoerente non concede permessi.
 
-### Gruppo C — procedure e risorse (sei preferenze confermate)
-Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione
-statutaria effettiva. Accettare/rifiutare spetta al candidato; dimissioni al titolare;
-ritiro e invalidazione seguono l'autorità specifica dell'offerta.
-Nessuna auto-nomina ordinaria, revoca diretta elettivi, finta deliberazione o
-nuova proposta autonoma NPC fuori dalla policy MEC-003.
-Reggenza: nessuna nomina/revoca, modifica politica/statutaria, finanze o sedi dalla
-sola reggenza; conserva diritti validi del mandato originario.
+Cumulare significa unire fonti complete valide. Non combinare il permesso
+finanziario di un incarico con territorio o livello di un altro.
+Perdita di una fonte rimuove subito i suoi diritti; altre fonti complete valide,
+dati propri e informazioni pubbliche restano accessibili.
+Gerarchia nazionale/territoriale o geografica non attribuisce permessi implicitamente.
+Per ogni azione operativa serve stesso partito e ambito esplicito, non unità
+sorelle/antenate o altri partiti. La lettura pubblica può riguardare altri partiti.
 
-Finanze: preservare lettura nazionale segretario/tesoriere v0.0.2, separare lettura
-e spesa. Non esiste oggi un'autorizzazione di spesa dimostrata da canViewFinances.
-Matrice finanziaria territoriale, limiti monetari, doppie firme e gestione sedi
-restano da progettare con MEC-001/005; non introdurre budget territoriali fittizi.
-Consentire non implica risorse sufficienti: permesso e fattibilità sono entrambi
-necessari. Un'offerta non è un incarico e non conferisce alcun potere.
+### T03 — schema delle proiezioni
 
+I nomi dei campi sono etichette logiche; unità, contenuto, whitelist e significato
+non possono essere ampliati da una scelta tecnica d'implementazione.
 
-#### C1/C2/C3 — scelte confermate il 2026-12-09
-Fonte: continuazione di 01 Game_Design, messaggio del responsabile:
-> confermo
+| Proiezione | Contenuto ammesso | Contenuto escluso |
+|---|---|---|
+| PublicCharacter | ID stabile, nome pubblico, età compiuta, incarichi/storico pubblici, dati biografici divulgati | Data di nascita completa/luoghi se non previsti fra dati divulgati, periodi o ore nascosti, seed, skill effettive, tratti/convinzioni/finanze private |
+| SkillEstimate | stato estimated/unknown; se estimated estremi lower/upper, data di riferimento e sole evidenze divulgate pertinenti | Valore effettivo, delta/seed, precisione ottenuta da campi nascosti o probabilità inventata |
+| OwnCharacter | dati personali MEC-002, biografia completa, skill e origini effettive, tratti/ideologia propri, condizioni economiche iniziali | Dati privati di terzi referenziati e campi tecnici inutili per il profilo |
+| PublicOrganization | ID unità/posto/mandato, ruolo/ambito/titolare pubblico, date e motivi pubblici, conteggi e reggenza separata | Offerte private altrui, elenchi privati di iscritti, score NPC |
+| PublicStatute | versione/regole/composizione degli organi previste dalla MEC-003 | Documenti/verbali interni o membri privati pubblicati per semplice appartenenza |
+| NationalFinances | saldo/arretrati/cumulativi esistenti, unità/periodo, qualità illustrativa dichiarata | Finanze di altri partiti o personali NPC; ledger, conti o storici non esistenti |
+| OwnRegencyOffer | ID offerta/posto, date/scadenza, stato e risultato/motivo comunicato, causa statutaria | Concorrenti/offerte altrui, score, fattori privati; proponente fittizio |
+| VisibleEvent | ID, data/sequence e sintesi; dettagli autorizzati attore/trigger, fonte, risorsa, risultato/cause | Dati privati dell'evento non autorizzati o effetti/costi inesistenti |
 
-Risposta alle tre raccomandazioni esplicite C1/C2/C3 e al modulo selezionabile.
-Non attribuire conferma a finanze, sedi, policy NPC dettagliata o scelte D non presentate.
+Ogni valore distingue effettivo (anche zero), stimato, unknown, denied e unavailable
+quando pertinente; non trasformare dato nascosto o mancante in zero.
+Per campi segreti non conoscibili omettere il contenuto e qualsiasi ID/anteprima
+che ne riveli l'esistenza. Liste e conteggi derivano solo da record autorizzati.
+I metadati generici di stato non devono enumerare categorie segrete sconosciute.
+Non trasmettere record completo per poi cancellare campi nella componente.
 
-C1 — Passaggio fra incarichi incompatibili:
-- Confermato passaggio unico: lasciare gli incarichi incompatibili e accettare
-  il nuovo soltanto se l'intera operazione riesce. Un controllo fallito conserva
-  gli incarichi precedenti. Nessuna sovrapposizione di poteri incompatibili.
-- Alternativa non selezionata: mantenere la regola attuale, con dimissioni
-  precedenti e successiva nuova offerta valida.
-- Serve revisione separata MEC-003: distinguere proposta condizionata e assunzione
-  dell'incarico, enumerare i controlli al momento dell'accettazione e definire
-  comportamento equivalente NPC. Non approvata né implementata da questa conferma.
-  Effetti su offerte pendenti, ordine eventi e policy di scelta NPC ancora da completare.
+Skill altrui: usare esclusivamente la formula conservativa e le evidenze divulgate
+MEC-002. Se Eknown=0, unknown; non usare dati privati per completare date/ore mancanti.
+A parità di biografia pubblicata, cambiando skill/seed privati l'intervallo
+visibile rimane identico. Nessuna nuova esperienza o osservazione inventata.
+Provenienza, riferimento temporale e unità/100 consultabili quando ammessi.
+Nessuna stima di personalità privata introdotta senza una formula/meccanica approvata.
 
-C2 — Perimetro della prima preview APK:
-- Confermata preview concentrata su creazione, profili e organigramma consultabile,
-  con nuova UI e accessi reali secondo le dipendenze pertinenti.
-- Nomine dirette, revoche e dimissioni manuali previste dallo statuto in un
-  successivo incremento della stessa v0.0.3; non eliminate dalla milestone completa.
-- Alternativa non selezionata: includerle già nella prima preview, ampliando il lavoro.
-  Nessun pulsante operativo di carriera attivo prima del relativo incremento.
-  Questa scelta non modifica da sola calendario, tick o transizioni automatiche:
-  integrazione e perimetro di tali processi vanno esplicitati nella specifica finale.
+Mantenere dati e unità delle finanze del runtime attuale: nessuna migrazione
+silenziosa euro/centesimi, ledger o trasferimento monetario introdotti qui.
+Finanze proprie di MEC-002 sono condizioni iniziali, non flussi dinamici in partita.
 
-C3 — Elenco candidati nella futura UI di nomina:
-- Confermati candidati nominabili per primi, con opzione per vedere anche gli
-  esclusi e il motivo consentito. Mai motivi che rivelino dati privati.
-- Alternativa non selezionata: tutti i candidati insieme, esclusi disabilitati.
-- Autorità, idoneità e compatibilità vengono dal motore, non dal filtro UI.
-  Nessun ordinamento tramite punteggio NPC privato; motivazione ed elenco rispettano
-  proiezioni autorizzate. Nessuna selezione UI garantisce l'esito al commit.
+### T04 — calendario, scadenze e reggenza
 
-C1/C2/C3 sono preferenze, non approvazione completa. C4/C5/C6 sottostanti
-consolidano la direzione su risorse; restano matrice concreta,
-revisione MEC-003 pertinente e gruppo D.
+Il comando calendario di sessione controlla il tempo secondo il gioco: non è
+un potere della carica e non autorizza azioni politiche di altri personaggi.
+Conservare +1/+7 giorni e il tick finanziario esistente di tutti i partiti,
+coordinando i conteggi persistenti con i vincoli MEC-002/003.
+Non eliminare individui per adattarli a un aggregato: vincoli/floor dello scenario
+e della membership secondo MEC-003, senza nuove formule economiche.
 
+Ogni giorno simulato applica l'ordine approvato MEC-003:
+scadenze mandati/offerte, invalidazioni, creazione offerte di successione,
+risposte NPC a offerte create prima del giorno corrente, rivalidazione atomica.
+Conservare ordinamenti deterministici per candidati/offerte, score/pesi/soglia
+e policy di disponibilità della revisione approvata; nessun nuovo valore candidato.
 
+La successione di sistema verifica vacancy, regola statutaria abilitata,
+snapshot finito dei candidati e validità del mandato originario.
+Default e override, durata 90 giorni entro 30–180, offerte di 14 giorni,
+ordine organizzatore poi tesoriere, un tentativo per persona e un ciclo per
+episodio, consenso, cause di cessazione e nessun rinnovo automatico:
+tutti secondo MEC-003. Non inventare titolari quando la sequenza si esaurisce.
 
-#### C4/C5/C6 — finanze e sedi: preferenze confermate il 2026-12-09
-Fonte: continuazione di 01 Game_Design, dopo riproposizione in chat delle
-alternative A/B (i riquadri selezionabili non risultavano visibili), il responsabile:
-> confermo consigliate
+Offerta creata 1 gennaio con expiresAt 15 gennaio: accettabile fino al 14
+se gli altri requisiti sono validi; il 15 non accettabile.
+Nuova offerta creata durante tick: NPC risponde non prima del giorno successivo.
+Giocatore: propria scelta accetta/rifiuta/ignora; niente score minimo imposto.
+Ignorare resta pending fino a scadenza, poi expired, non declined.
+Accettazione rivalida mandato originario, membership, vacancy, statuto e requisiti;
+crea reggenza solo se tutti validi. Nessun potere dalla sola proposta.
 
-Selezionate C4 A, C5 A, C6 A. La conferma riguarda questi tre punti,
-non costi, soglie monetarie, budget territoriali, supplenze o altre regole non presentate.
-Operazioni successive alla prima preview consultabile, come C2.
+Dopo reggenza accettata, nessun nuovo ciclo nello stesso episodio anche se termina
+anticipatamente. Vacancy ordinaria resta tale; reggente non conta come titolare
+della segreteria ordinaria né membro ex officio per la sola reggenza.
+Reggenza non aggiunge finanze, sedi, nomine/revoche o riforme.
+Se il reggente è anche tesoriere nazionale, i diritti finanziari derivano soltanto
+dal mandato tesoriere ancora valido.
 
-C4 — Spese ordinarie:
-- Il tesoriere autorizza entro finalità e limiti esplicitamente autorizzati.
-  Non è un permesso generale di spendere: risorsa, ambito e limiti devono essere
-  definiti e validati nella matrice statutaria/procedurale e da MEC-005.
-- Alternativa non selezionata: approvazione politica e del tesoriere per ogni
-  nuova spesa ordinaria. Non si introduce doppia approvazione universale.
-- Lettura delle finanze e autorizzazione di spesa restano permessi distinti.
-  Fondi sufficienti sono condizione di fattibilità, non fonte di autorità.
-  Nessun nuovo diritto sul patrimonio personale altrui o su fondi di altri ambiti.
++7 giorni deve equivalere a sette passi +1 con stessi input e risposte manuali.
+Stato, mandati/offerte, ordine degli eventi e fonti finali devono coincidere.
+Decisioni manuali diverse fra i percorsi non sono un confronto equivalente.
+Nessuna autorità storica riattivata da filtri di data o caricamento.
 
-C5 — Apertura e chiusura sedi:
-- Organizzatore propone; autorità politica competente prevista dallo statuto
-  approva; tesoreria autorizza gli impegni finanziari.
-- Alternativa non selezionata: organizzatore decide entro autorizzazione
-  preventiva esplicita, con solo controllo finanziario della tesoreria.
-- Non attribuire automaticamente l'approvazione politica al segretario in ogni
-  preset: se spetta a un organo collegiale con procedura futura, non simularne
-  l'approvazione tramite un singolo personaggio.
-- Non conferire impegni di spesa al solo organizzatore. Costi di apertura,
-  mantenimento/chiusura ed effetti operativi richiedono MEC-001/005 complete.
-  Questa direzione non decide costi, tempi, soglie o budget territoriali.
+### T05 — errori, doppia conferma, bozza e cache
 
-C6 — Vacanza di una carica autorizzante:
-- Nuove operazioni bloccate salvo altra fonte di autorità già esplicitamente
-  valida. Nessun sostituto automatico per gerarchia, appartenenza o vacanza.
-- Alternativa non selezionata: progettare una supplenza statutaria esplicita.
-  Nessun potere aggiuntivo al reggente oltre B6 e limiti MEC-003.
-- Gli obblighi già assunti continuano secondo le regole contabili pertinenti.
-  Non cancellare costi o fermare il tick contabile per la sola vacanza.
-  Non introdurre qui nuove regole di pagamento, insolvenza o annullamento contratti.
+F1: un comando respinto non muove denaro, crea/chiude cariche o offerte, genera
+eventi/memorie politiche o reazioni NPC. Nessuno storico personale del tentativo.
+La diagnostica tecnica eventuale resta fuori dalla simulazione, senza dati privati.
+Una transizione automatica reale di scadenza/invalidazione è invece un evento
+MEC-003, prodotto dal processo di sistema, non effetto politico del comando respinto.
 
-Restano da precisare nelle specifiche pertinenti: catalogo delle spese ordinarie,
-limiti e origine delle autorizzazioni, risorse finanziarie reali, ambiti territoriali,
-matrice dei quattro preset, effetti e lifecycle delle approvazioni per sedi.
-La distinzione tra funzioni non impone qui tre persone distinte: applicazione dei
-cumuli compatibili, fonti di autorità e possibili vincoli procedurali da esplicitare
-nella matrice finale, senza inventare approvazioni o un nuovo vincolo di separazione.
-Nessuna nuova regola dettagliata MEC-001/005 o modifica MEC-003 viene approvata
-implicitamente. MEC-004 rimane proposed/approval null.
+Ordine di validazione:
+1. Struttura/tipi/campi ammessi e contesto effettivo. Azione sconosciuta o input
+   malformato: invalid/INVALID_INPUT, senza echo di campi privati.
+2. Perimetro conoscibile della risorsa per osservatore. Offerta privata inesistente
+   o non autorizzata: stesso denied/RESOURCE_INACCESSIBLE, nessun contatore.
+   Ricerche in cataloghi pubblici possono invece usare PUBLIC_NOT_FOUND.
+3. Operazione abilitata nel catalogo preview. Operazione nota ma rinviata:
+   unavailable/NOT_AVAILABLE, senza interrogare segreti per spiegare il rinvio.
+4. Fonte di autorità attuale, condizioni e fattibilità. Motivo specifico soltanto
+   se il fatto è divulgabile; altrimenti motivo generale senza dati nascosti.
+5. Nuova verifica immediata prima degli effetti; applicare tutto o niente.
 
-### Gruppo D — tempo, deleghe e tracciabilità (tre preferenze confermate)
-Proposta: nessuna memorizzazione di permessi come verità persistente; derivarli
-dallo stato corrente. Rivalidare ogni comando al commit, anche dopo anteprima UI.
-Revoca/scadenza/dimissioni rimuovono subito la fonte, senza cancellare storico.
-Load non ripristina capacità obsolete; migrazioni coordinate con MEC-006.
+| reasonCode | status | Significato e dettagli ammessi |
+|---|---|---|
+| INVALID_INPUT | invalid | Tipi/date/formato/campi non validi, riferimento al proprio campo consentito; nessun input sensibile ripetuto |
+| RESOURCE_INACCESSIBLE | denied | Risorsa privata non conoscibile: esito indistinguibile da inesistenza |
+| PUBLIC_NOT_FOUND | denied | Risorsa cercata in un insieme effettivamente pubblico non trovata |
+| NOT_AVAILABLE | unavailable | Azione pubblicamente nota ma esclusa dal catalogo preview/non implementata |
+| ACCESS_DENIED | denied | Autorità mancante per operazione/risorsa conoscibile; nessuna fonte segreta divulgata |
+| CONTEXT_CHANGED | denied | Cambiamento verificato e divulgabile rispetto al contesto della bozza/vista: non un permesso ricavato dai dati del chiamante |
+| PRECONDITION_FAILED | denied | Condizione non soddisfatta e conoscibile, es. offerta già risolta/posto pubblico non più vacante |
+| INSUFFICIENT_RESOURCES | denied | Fattibilità insufficiente solo in operazioni/risorse autorizzate; importi non visibili omessi. Nessun handler di nuova spesa abilitato dalla sola presenza del codice |
 
-Per v0.0.4 studiare delega esplicita con delegante/delegato, fonte, azione, risorsa,
-ambito, inizio/fine e revoca: mai più ampia della fonte e mai oltre la sua validità.
-Subdelega, concorso di deleghe e vincoli non delegabili ancora aperti. Questi sono
-punti di studio, non regole approvate né deleghe operative v0.0.3.
+Per più errori applicare il primo controllo fallito nell'ordine sopra.
+Un cambio confermato di condizione della bozza divulgabile può essere comunicato
+come CONTEXT_CHANGED al punto 4/5; in assenza di confronto verificabile usare
+ACCESS_DENIED o PRECONDITION_FAILED, non inventare un cambiamento.
+Eventuali riferimenti al contesto precedente sono indizi non autorizzanti:
+il motore verifica il cambiamento e non crede a date/ruoli/fonti dichiarati.
 
+Doppio tocco o risposta su offerta non pending: nessuna nuova assegnazione,
+accettazione o evento duplicato. Se la propria offerta è leggibile, restituire
+PRECONDITION_FAILED con spiegazione consentita che è già risolta; il suo esito
+resta nella proiezione storica consentita. Nessun retry automatico.
+Un'offerta scaduta non è accettabile anche se una vista precedente dice pending.
+Il rifiuto del comando non esegue silenziosamente un tick per cambiare altri stati.
 
-#### D1/D2/D3 — preferenze confermate il 2026-12-09
-Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative
-D1/D2/D3 A/B presentate direttamente in chat:
-> tutte scelte consigliati
+F3: condizioni cambiate prima della conferma fermano l'operazione.
+Conservare in sessione solo input/dati ancora consentiti, ripulire dettagli,
+cache/anteprime e risultati derivati prima di mostrarli.
+Una nuova conferma ricalcola tutte le condizioni; nessun potere dalla bozza.
+Date avanzate senza perdita di requisiti non attribuiscono nuovi poteri né
+obbligano a inventare un errore: valutare la validità effettiva.
+Nessuna promessa di bozza persistente su riavvio/offline prima di MEC-006.
 
-Confermate tutte A. La cessazione immediata dei poteri era già un vincolo;
-queste scelte completano direzioni su autorizzazioni pendenti e deleghe future.
+### T06 — eventi, inizializzazione e round-trip
 
-D1 — Autorizzazioni ancora da eseguire:
-- Se l'autorizzazione dipendeva dal mandato specifico cessato, serve conferma
-  della nuova autorità competente prima di eseguire l'operazione.
-- Alternativa non selezionata: sopravvivenza come decisione dell'organizzazione
-  salvo revoca e verifica delle condizioni.
-- Ambito: autorizzazioni pendenti e non ancora tradotte in obblighi assunti.
-  Esempio: apertura sede approvata, contratto non ancora stipulato.
-  Obblighi già assunti continuano secondo MEC-001/005 pertinenti; non annullati qui.
-- Non deroga alle offerte MEC-003: perdita della fonte specifica invalida l'offerta,
-  non trasferisce la proposta al successore. Neppure una riconferma riattiva
-  silenziosamente quell'offerta: valgono le procedure approvate.
-- Stati, eventi di riconferma, esatta frontiera dell'impegno e gestione delle
-  approvazioni politiche/finanziarie multiple da specificare con MEC-001/005.
-  La nuova autorità deve essere effettivamente competente, non un successore automatico.
+Evento di transizione riuscita con eventId stabile, gameDate e sequence ordinata,
+entità coinvolte, actorRef o trigger statutario, causeCode/outcome e visibilità.
+Mandato/statuto autorizzanti riferiti quando pertinenti, senza proponente fittizio
+per successione statutaria. Campi personali/score interni non nel motivo comunicato.
 
-D2 — Subdelega:
-- Nessuna subdelega nella prima versione del futuro sistema; solo titolare
-  originario può attribuire le deleghe nei limiti del suo potere delegabile.
-- Alternativa non selezionata: catene di subdelega esplicitamente autorizzate.
-- Preferenza per v0.0.4, non funzionalità della preview o della v0.0.3.
-  Non crea diritti delegabili oggi; catalogo e vincoli da approvare separatamente.
+F2: riepilogo breve dello storico e dettaglio a richiesta con soli campi autorizzati.
+Stessa transizione/evento, non un secondo registro duplicato per l'interfaccia.
+Una singola accettazione produce una sola transizione accepted e il relativo
+nuovo mandato; doppio comando non crea un secondo evento di accettazione.
+Storico incarichi pubblico dai registri dei mandati; non rendere pubblica per
+questo la corrispondente offerta privata o le sue motivazioni.
+Evento di offerta statutaria riservato al candidato per quanto comunicato;
+lo storico personale già comunicato rimane leggibile senza il mandato cessato.
+Nessun accesso all'archivio privato di altri titolari introdotto dalla preview.
 
-D3 — Durata delle deleghe:
-- Ogni delega ha scadenza esplicita, è revocabile e termina comunque se viene
-  meno l'autorità da cui deriva. Nessun rinnovo automatico.
-- Alternativa non selezionata: deleghe senza scadenza propria fino a revoca
-  o cessazione della fonte.
-- Preferenza futura v0.0.4 come D2; durata massima, rinnovo esplicito, schema,
-  azioni delegabili e comandi restano da definire prima di implementare.
-  Non attribuisce ulteriori poteri al reggente statutario MEC-003.
+Inizializzazione conserva scenario_initial/founding_selection come cause reali,
+nessuna elezione simulata o storia precedente inventata. Serie/statistiche partono
+dai dati iniziali dichiarati e dagli eventi successivi effettivi.
+Nessun costo sede/ledger o effetto futuro inventato nel dettaglio.
 
-Confermate le direzioni A/B/C/D presentate, non una specifica completa approvabile.
-Nessuna nuova regola dettagliata per risorse o deleghe viene dedotta dalle conferme.
-
-#### Punti da completare prima della revisione formale
-1. Matrice azioni/risorse/ruoli/preset/territori: pubblica lettura, profilo proprio,
-   offerta privata/storico personale, archivio della carica, whitelist reggenza.
-2. Catalogo reasonCode pubblici, dati negli errori e condizioni del risultato;
-   comando negato senza mutazione e tracciabilità delle operazioni riuscite.
-   F1: nessuno storico simulato del tentativo negato; nomi codici e schema errori ancora candidati.
-3. Eventi con fonte autorizzante e visibilità; rivalidazione al commit, tick/load,
-   invalidazione cache e contratto MEC-007; fixture e test normali/limite.
-4. Revisione separata MEC-003 per C1, con offerte condizionate, cambio atomico
-   e policy NPC equivalente. Snapshot attuale resta approvato e invariato.
-5. Contratti MEC-001/005: costi/risorse, finalità/limiti di spesa, ambiti finanziari,
-   catena approvazioni, riconferma D1 e obblighi già assunti. Nessun parametro scelto.
-6. Separare esplicitamente criteri preview, completamento v0.0.3 e direzioni future
-   v0.0.4; nessuna delega operativa nella v0.0.3.
-
-Queste sono attività di completamento, non decisioni già prese. Se richiedono
-nuove regole, presentarle come proposte e ottenerne il consenso prima di congelare
-la revisione completa da sottoporre ad approvazione formale con hash.
-
-
-## Matrice dei permessi — proposta allegata r3
-[Matrice leggibile](../design/MEC-004-permission-matrix.md), allegato integrante
-di questa revisione di lavoro 11, non approvato formalmente.
-Distingue V vincoli già approvati, C preferenze confermate, P precisazioni candidate
-e punti aperti. Identificatori di riga/permesso sono etichette proposte, non API.
-
-- Preview: P01–P19, creazione/inizializzazione, proiezioni proprie e pubbliche,
-  finanze nazionali esistenti, organigramma, calendario e confini UI.
-- Carriera: O01–O11 procedure e storico (O06 automatico già nella preview); R01–R08 spese e sedi nei successivi incrementi v0.0.3;
-  nessuna procedura futura o risorsa inesistente viene autorizzata.
-- Direzioni v0.0.4: F01–F03 deleghe senza implementazione nella v0.0.3.
-- Fixture di progetto e lacune Q1–Q11 esplicitano contratti e scelte ancora aperti.
-
-Nuove precisazioni P non dedotte come consenso dal responsabile: contesto setup
-prima dell'esistenza dell'attore, statuto pubblico candidato, schema proiezioni,
-whitelist reggenza e processi automatici della preview ora precisati da E1/E2/E3;
-contesto setup e schema proiezioni restano da completare.
-Mandati sempre valutati alla data corrente; nessun potere scaduto conservato
-perché i comandi manuali di carriera sono rinviati.
-L'allegato cambia con la proposta e deve essere congelato insieme alla revisione
-completa per l'approvazione formale. Non usare approvazione/hash della sola scheda
-per autorizzare modifiche successive a regole normative nell'allegato.
-La scelta di come includere integralmente la matrice nello snapshot/hash
-della futura revisione formale resta da chiudere senza cambiare il checker.
-
-
-## E1/E2/E3 — precisazioni preview confermate il 2026-12-09
-Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative E1/E2/E3:
-> tutte A
-
-- E1 A: statuto e regole degli organi pubblici, anche per osservatori di altri partiti;
-  nessuna pubblicazione implicita di archivi interni o dati degli iscritti.
-- E2 A: il reggente nella prima preview usa viste organizzative pubbliche già previste;
-  nessun documento interno aggiuntivo inventato. Accessi futuri B6 solo insieme a
-  risorse esplicitamente definite; nessun riepilogo riservato delle offerte altrui.
-- E3 A: includere scadenze dei mandati e successione/reggenza automatiche MEC-003,
-  oltre al calendario/tick contabile esistenti. Nomine, revoche e dimissioni
-  manuali restano nell'incremento successivo.
-
-Conseguenza del consenso obbligatorio MEC-003: le offerte statutarie di reggenza
-devono poter essere consultate e accettate/rifiutate dal candidato controllato;
-gli NPC rispondono con la policy approvata, senza score privato esposto.
-Questo è il raccordo necessario con E3, non un comando per nominare liberamente
-un reggente o una riapertura di tutte le azioni manuali rinviate da C2.
-La procedura non impone un incarico al giocatore. Nessun potere dalla sola offerta.
-Nella matrice P18/P19 coprono il caso; O06 è un processo previsto già nella preview.
-
-Applicare durata, priorità di successione, unicità del ciclo per episodio,
-scadenza offerte, controllo mandato originario, consenso e limiti della reggenza
-dalla revisione MEC-003 approvata; nessun automatismo di nomina ordinaria.
-Scadenze e cessazioni aggiornano subito fonti di autorità, accessi e proiezioni.
-Le nuove precisazioni E non approvano la specifica MEC-004 completa.
-
-
-## F1/F2/F3 — errori, storico e interruzioni: preferenze confermate il 2026-12-09
-Fonte: continuazione di 01 Game_Design, risposta del responsabile alle alternative F1/F2/F3:
-> tutte A
-
-F1 A — Azione non autorizzata: bloccare, spiegare il motivo consentito e non
-produrre conseguenze nel mondo. Nessun movimento di denaro, incarico, evento
-politico, memoria/reazione NPC o storico personale del tentativo.
-Alternativa non selezionata: registrare il tentativo in uno storico personale privato.
-Diagnostica tecnica eventuale resta distinta dalla simulazione, senza payload
-privati o effetti politici; non introdotta come nuova funzionalità di gioco.
-Esempio: organizzatore tenta spesa riservata al tesoriere, riceve spiegazione
-consentita; niente spesa e nessun NPC reagisce al solo tentativo.
-
-F2 A — Operazione riuscita: riepilogo breve nello storico, dettaglio a richiesta
-con attore, incarico/fonte, data e risorsa nei limiti del permesso corrente.
-Alternativa non selezionata: tutti i dettagli già nell'elenco principale.
-Il dettaglio è proiezione dell'evento effettivo, non nuovo evento duplicato:
-non genera falso storico, movimenti assenti o conoscenze private.
-Esempio futuro MEC-001/005: «Sede aperta a Torino», con responsabili,
-autorizzazioni e costo effettivo nel dettaglio solo quando operazione/dati esistono
-e sono visibili. Nella preview mostrare solo eventi realmente prodotti dai moduli integrati.
-
-F3 A — Condizione cambiata prima della conferma: fermare l'operazione,
-conservare bozza ripulita dai dati non più accessibili e spiegare cosa aggiornare.
-Serve nuova conferma; nessuna esecuzione o ripetizione automatica.
-Alternativa non selezionata: chiudere la bozza e ricominciare.
-Rivalidazione finale era già vincolo: questa scelta definisce gestione dell'interruzione.
-Conservazione in sessione, senza promettere persistenza dopo riavvio MEC-006.
-Esempio: mandato tesoriere terminato prima della conferma; niente spesa,
-input ancora consentiti leggibili, dati riservati decaduti rimossi dalla bozza,
-dettagli e cache. Bozza conservata non concede nuovi poteri.
-
-Queste tre preferenze chiudono comportamento visibile e assenza di audit
-simulato del tentativo, non i nomi tecnici dei codici, lo schema completo degli
-errori o l'intera specifica. Proposte tecniche nella matrice r3 da congelare
-con acceptance criteria e piano test prima dell'approvazione formale.
-
-
-## Contratti tecnici e casi limite — proposta allegata r1
-[Contratti preview e casi limite](../design/MEC-004-contracts-preview.md):
-sei contratti candidati T01–T06 (contesto/attore, valutazione-lettura-comando,
-proiezioni, date/tick, errori/doppie conferme/bozze, eventi/round-trip) e 30 casi K01–K30.
-Sono precisazioni proposte da revisionare con lo snapshot, non codice o
-test del risolutore già eseguiti. Nessun consenso nuovo attribuito al responsabile.
-
-G1 da decidere: prima revisione formale completa limitata all'incremento preview
-(raccomandazione candidata), oppure completare prima tutte le dipendenze operative
-della MEC-004 v0.0.3. La richiesta di consolidamento non approva un cambio di perimetro.
-Entrambe le opzioni conservano direzioni successive e snapshot approvati.
-Per la futura approvazione integrare testo normativo di matrice e contratti
-nello snapshot MEC-004 coperto da hash; non affidarsi a regole aggiuntive in
-allegati modificabili e non cambiare il checker.
+Round-trip JSON dello stato interno conserva identità/seed/ID, biografie,
+membership/mandati, ciclo di vacancy, offerte ed eventi; nessuna funzione,
+rigenerazione di NPC o riavvio successione da cache.
+Capacità non salvate come autorità: ricalcolare da fonte/data correnti.
+Questo è un requisito di serializzabilità/determinismo, non il salvataggio su
+dispositivo. Quando MEC-006 lo implementerà, serviranno approvazione/migrazioni/test
+pertinenti senza alterare la semantica qui definita.
 
 ## Permissions
-Contratto candidato: richiesta con actorCharacterId, actionId, resourceRef,
-data di gioco ricavata dallo stato e contesto effettivo. Il chiamante non può
-attribuirsi ruolo, ambito o data storica per autorizzare azioni correnti.
-Identità pubbliche consultabili anche per osservatore senza carica.
 
-Risultato candidato: allowed e reasonCode pubblico; fonti autorizzanti e dettagli
-solo nella misura visibile all'osservatore. Distinguere accesso negato, procedura
-non implementata, precondizione mancante e risorsa inesistente senza rivelare
-esistenza o contenuti di risorse private. Ordine dei controlli e catalogo codici
-da chiudere nei gruppi B/D.
+### Catalogo chiuso della preview
 
-Proiezioni costruite nel motore con whitelist dei campi; mai stato completo
-passato alla UI per nasconderne alcuni. Capacità visualizzate non sostituiscono
-validazione atomica. Alla perdita autorità invalidare dati e capacità in cache,
-dettagli aperti e risultati derivati. Nessun numero privato in errori, log UI,
-accessibilità, conteggi o spiegazioni NPC.
-Trigger statutari di sistema verificati e limitati (es. successione MEC-003),
-non un personaggio amministratore né bypass per AI.
-Deny by default per azioni non definite. Nessuna autorizzazione dal nome del ruolo UI.
+Gli ID seguenti sono riferimenti normativi di riga; i nomi di funzione potranno
+essere adattati senza cambiare attori, campi, ambiti o condizioni.
+I divieti e i controlli di presentazione sono inclusi per rendere esplicito il confine;
+non sono concessioni operative. Alla data di questa proposta nessun handler è implementato qui.
+
+| ID | Azione/dato | Attore o fonte | Ambito e risultato |
+|---|---|---|---|
+| P01 | Cataloghi/bozza creazione | Setup | Propria bozza; validazione MEC-002/003, nessuna mutazione del mondo attivo |
+| P02 | Conferma creazione/ingresso | Sistema di inizializzazione con scelta giocatore validata | Nuovo mondo atomico; solo disponibilità/regole iniziali, non auto-nomina in partita |
+| P03 | Generazione NPC iniziali | Sistema di inizializzazione | Scenario approvato, ID/seed stabili e conteggi MEC-002/003; nessun NPC per riempire vacancy |
+| P04 | Unità/posti/titolari/mandati/storico | Pubblico | Tutti i partiti/unità rappresentati, PublicOrganization; offerte private escluse |
+| P05 | Conteggi e copertura | Pubblico | Formula MEC-003, N/D se zero posti, titolari distinti/mandati/reggenze distinti, nessun falso storico |
+| P06 | Profilo pubblico altrui | Pubblico | PublicCharacter, sole informazioni divulgate; nessuna lettura privata dalla carica |
+| P07 | Stime skill altrui | Evidenze divulgate consentite | SkillEstimate secondo MEC-002, unknown se nessuna evidenza pertinente, nessuna fuga da valori reali |
+| P08 | Profilo proprio | Proprietario | OwnCharacter, senza requisito di carica, fondi personali distinti da partito |
+| P09 | Finanze nazionali proprie | Segretario nazionale ordinary o tesoriere nazionale ordinary, attivi | Stesso partito con membership valida; NationalFinances attuali. Nessun mandato territoriale o regency abilita questa lettura dalla sola etichetta secretary/treasurer |
+| P10 | Sezione Finanze senza P09 | Nessun accesso ai valori | Sezione nota con Riservato/motivo consentito, nessuna cifra/anteprima o conteggio privato |
+| P11 | Statuto/regole organi | Pubblico | PublicStatute anche per altri partiti, senza archivi interni o elenco privato iscritti |
+| P12 | Consultazione reggente | Diritti pubblici P04/P05/P11 | Nessun documento interno aggiuntivo preview; dati propri e altre fonti indipendenti conservati |
+| P13 | Tab/profili/filtri | Contesto UI sulle proiezioni | Nessun tick, cambio personaggio controllato o potere politico |
+| P14 | Calendario +1/+7 | Controllo della simulazione | Tempo del mondo e processi previsti, non autorità politica su altri personaggi |
+| P15 | Segreti di altri personaggi | Non concessi dalla preview | Tratti/convinzioni private, patrimonio, seed, score e valori effettivi esclusi dal payload osservatore |
+| P16 | Editor dopo avvio/statuto in partita | Nessuna autorizzazione | Setup non riutilizzabile per modificare personaggio/carica/statuto nel mondo attivo |
+| P17 | Indicatori Stato già presenti | Consultazione esistente preservata | Dati macro dichiarati dimostrativi, unità/periodo effettivi; niente nuova simulazione o serie |
+| P18 | Propria offerta statutaria di reggenza e storico comunicato | Candidato identificato | OwnRegencyOffer; attuale o risolta, niente offerte di altri candidati/score |
+| P19 | Accetta/rifiuta propria offerta reggenza | Candidato identificato, NPC o controllato | Pending entro scadenza e requisiti MEC-003 rivalidati; scelta libera giocatore/policy NPC |
+| O06 | Scadenze/invalidazioni/successione/reggenza | Sistema con causa verificata | Ordine, consenso, durata e singolo ciclo statutari MEC-003, eventi reali e nessuna nomina ordinaria autonoma |
+
+Un personaggio può leggere dati pubblici di un altro partito ma non acquisisce
+diritti su sue risorse private o operazioni. Nessun numero di conto territoriale
+o permesso finanziario territoriale viene inventato per un posto territoriale.
+
+Per P09 occorre seguire ID mandato->posto->unità nazionale->partito,
+roleTypeId e kind ordinary, stato attivo e appartenenza valida. Non usare il nome
+visualizzato o world.role storico della v0.0.2 per attribuire accesso.
+Reggenza con roleTypeId secretary ma kind regency non equivale a segretario ordinario.
+
+Per P18/P19 il posto temporaneo è una reggenza effettiva prevista dallo statuto;
+la sola richiesta candidateId/offerId non autorizza la lettura. Per identità
+inesistente/offerta altrui privata usare le regole di indistinguibilità T05.
+Il proponente della successione è il sistema statutario, non il giocatore o un NPC.
+Per le offerte ordinarie rinviate nessun nuovo archivio/comando è abilitato qui.
+
+### Operazioni deliberatamente non disponibili
+
+Nessuna autorizzazione implicita per spesa, sede, delega, nomina/revoca/dimissione
+manuale (anche del reggente), voto/elezione, cambio C1 o riforma statuto.
+L'offerta di reggenza al giocatore dichiara prima della conferma che in questa
+preview l'uscita manuale dall'incarico non è ancora operativa: può rifiutare o
+ignorare l'offerta, mentre dopo l'accettazione valgono le cessazioni automatiche
+approvate e i comandi manuali arriveranno nell'incremento successivo.
+Le azioni note possono essere assenti o disabilitate con motivo pubblico; una
+richiesta diretta al dispatcher preview resta NOT_AVAILABLE, anche fuori dalla UI,
+dopo i controlli di privacy/struttura. Non spostare logica di gioco in componenti,
+test/script o percorsi esclusi per aggirare il gate.
+
+Le preferenze C4–C6 sulle risorse, D1 sulle approvazioni non vincolanti, D2/D3 sulle
+deleghe v0.0.4 e B5 sugli archivi dei successori restano documentate come direzioni
+future in DECISIONS e negli allegati storici. Non costituiscono qui nuovi handler,
+budget, supplenze o diritti di archivio.
+C1 richiede revisione separata MEC-003; l'approvazione di questa preview non la sostituisce.
 
 ## Systemic effects
-MEC-004 non crea denaro, iscritti, incarichi o bonus. Governa accessi e ammissibilità;
-effetti delle operazioni appartengono alle meccaniche corrispondenti.
-Proposta: comando respinto senza mutazione del mondo e senza penalità automatica.
-F1 esclude uno storico simulato dei tentativi non autorizzati e conseguenze politiche.
-Eventuale diagnostica tecnica resta separata dagli eventi di simulazione,
-senza dati privati o nuovo sistema reputazionale.
-Transizione reale di un'offerta già esistente può invece produrre evento MEC-003.
 
-Operazioni riuscite conservano evento causale, data/sequence, attore o trigger,
-risorsa, mandato autorizzante e versione statutaria quando pertinenti, visibilità
-filtrata. Non duplicare eventi MEC-003 né ricostruire decisioni mai avvenute.
+Il risolutore autorizzativo non crea denaro/iscritti/competenze né bonus astratti.
+Lettura, filtro o cambio tab non fanno avanzare il tempo o mutano entità.
+Transizioni di inizializzazione/calendario/reggenza hanno soltanto gli effetti
+previsti da MEC-002/003 e dal runtime contabile preservato.
+Una vacancy impedisce le azioni che richiedono un titolare effettivo, senza malus
+arbitrari né cancellazione di obblighi/tick. Stallo dichiarato, nessun game over.
+Nomina a reggente non crea membri, patrimonio, stipendio o abilità.
+
+F1–F3: rifiuto di comando senza conseguenze, storico causale di eventi riusciti,
+bozza ripulita e nuova conferma. Nessuna reputazione, sanzione o memoria relazionale
+per tentativi, rifiuti o scadenze. Motivo generico veritiero NPC senza score privato.
+Eventi pubblici e privati separati dalla proiezione: conoscere una carica
+non dà diritto a tutte le informazioni che hanno preceduto l'assegnazione.
 
 ## Dependencies
-MEC-002 rev.10 rettificata e MEC-003 rev.6 approvate sul base, registry implementing:
-realizzazione ancora parziale. activeAppointments e positionVacancy esistono;
-resolveProcedure, eligibleCandidate, activeBodyMembers sono contratti previsti,
-non funzioni già implementate. Il validatore organizzativo presente è strutturale.
-Runtime v0.0.2 ancora separato dai nuovi registri.
 
-MEC-007 proposed nella PR #9: utile contratto proiezioni/capacità/cache, non fonte
-di nuovi poteri. Non modificata qui. MEC-001/005/006 proposed: sedi/ledger/save
-richiedono rispettive approvazioni e integrazioni. MEC-008 non introduce penalità
-o conoscenza automatica. Roadmap deleghe v0.0.4 mantenuta.
-Fonti: AGENTS, DESIGN_PRINCIPLES, DECISIONS, PROJECT_STATE, ROADMAP,
-DEVELOPMENT_WORKFLOW, mechanics/README, GAMEPLAY_SYSTEMS e UI_UX_GUIDELINES.
+**Già approvate e immutate:** MEC-002 rev.10 rettificata e MEC-003 rev.6 con digest
+riportati in Rules. Implementazione ancora parziale al base: non dichiarare
+biografie/economia iniziale/NPC/statuti/procedure già integrati nell'app.
+Le funzioni organizzative attuali sono validazione strutturale e query
+activeAppointments, positionVacancy, organizationStatistics, non un autorizzatore completo.
+API di procedura/idoneità/organi previste da MEC-003 devono essere realizzate
+secondo quella revisione prima di usarle per eventi reali.
+
+**MEC-007 ancora proposed:** contratto proiezioni/capacità/cache di questa specifica
+non approva nuova navigazione o layout. Integrazione UI richiede sua approvazione
+sul base e implementazione pertinente. La dipendenza non impedisce di sviluppare
+separatamente il motore dopo approvazione MEC-004.
+**MEC-006 ancora proposed:** round-trip non autorizza salvataggi/caricamento dispositivo;
+nessuna promessa di ripristino dopo chiusura. Futuri formati versionati/migrazioni
+richiedono specifica e test pertinenti; non rompere stati validati senza piano.
+**MEC-001/005 ancora proposed:** sedi/ledger fuori perimetro operativo, nessun parametro
+economico nuovo. Contabilità v0.0.2 preservata e dichiarata illustrativa.
+**MEC-008 e altri sistemi futuri:** nessuna memoria/reazione o conoscenza automatica.
+
+Non modificare stack, dipendenze, servizi o costi. Prima di ogni implementazione
+verificare questa revisione esatta approvata già sul base; PR runtime distinta con
+manifest .design/change.json, test e documentazione, più ID pertinenti dove richiesti.
+MEC-004 non conferisce approvazione a codice che implementa altre meccaniche proposed.
 
 ## Statistics
-Nessun indicatore astratto di potere. Eventuali capacità sono esiti della valutazione
-alla data di gioco, con fonte di autorità e ambito quando divulgabili.
-Statistiche organizzative e storici mantengono formule MEC-003.
-Importi in EUR/centesimi, ambito e periodo dai dati contabili effettivi; lettura non
-genera transazioni. Distinguere zero, sconosciuto, riservato e non disponibile.
+
+- Età: anni compiuti da data corrente/nascita MEC-002; non esposizione automatica
+  della data di nascita completa se il campo non è divulgato.
+- Skill proprie: /100 effettive; skill altrui: intervallo conservativo /100 o unknown,
+  con sole evidenze e formula approvate, nessuna probabilità o valore reale nascosto.
+- Organigramma: posti attivi, occupati, vacanti, titolari distinti e reggenti
+  secondo MEC-003; copertura occupati/posti ×100, N/D se zero. Non colmare vacancy
+  ordinaria con reggenza.
+- Finanze: EUR e periodo/cumulativi del modello esistente, importi illustrativi
+  etichettati; fondi personali iniziali separati e nessun ledger simulato.
+- Storico: date/sequence/eventi reali, origine/cause e visibilità consultabili.
+  Nessuna osservazione passata inventata; conteggi nascosti non ricostruibili da filtri.
 
 ## Design principles
-DP-01/07 incarichi e accessi; DP-06 stessa risoluzione AI/giocatore; DP-02 effetti
-solo dalle operazioni reali; DP-03 capacità motivate, nessun controllo finto;
-DP-04/05 fonte e storico; DP-08/09 nessuna penalità astratta o fine partita;
-DP-10 policy tipizzate e incremento preview circoscritto.
+
+DP-01/07: personaggio e incarichi effettivi, permessi nel motore.
+DP-02/06: stesse regole NPC/giocatore ed effetti reali senza privilegi.
+DP-03: azioni disponibili funzionanti, altre assenti/disabilitate con motivo.
+DP-04/05: unità/provenienza e storico causale senza inventare dati.
+DP-08/09: niente XP/energia, penalità arbitrarie o fine partita per perdita carica.
+DP-10: contesti finiti, catalogo chiuso preview, dettaglio progressivo e
+separazione esplicita degli incrementi futuri.
 
 ## Acceptance criteria
-Candidati, da completare con matrici B/C/D:
-1. Nessuna carica: consultazione pubblica sì, operazioni riservate no.
-2. Stessa richiesta/stato per NPC e giocatore: stesso risultato autorizzativo.
-3. Mandato non iniziato, scaduto, revocato: nessun potere da quella fonte.
-4. Cumulo valido: nessuna combinazione artificiale di permesso/territorio.
-5. Gerarchia sparsa: no poteri su fratelli, antenati o altri partiti impliciti.
-6. Reggenza senza nuovi poteri esclusi; diritti originari validi conservati.
-7. Procedura collegiale/elettiva futura non sostituita da comando individuale.
-8. DTO, errori, cache e dettagli non rivelano dati privati; stime MEC-002 invariate
-   a parità di informazioni pubbliche anche cambiando segreti.
-9. Autorità cessata fra apertura vista e conferma: comando negato atomicamente.
-10. Creazione iniziale non può essere richiamata come scorciatoia in partita.
-11. Regressione lettura finanziaria nazionale v0.0.2 e calendario preservati.
-12. Criteri preview separati dai criteri v0.0.3 completa, nessun completamento implicito.
+
+I criteri seguenti definiscono la verifica dell'intero incremento; questa
+revisione è soltanto candidata e non ne attesta l'esito. implemented significa
+codice presente, non test riusciti; tested richiede prove automatiche e di
+integrazione pertinenti realmente eseguite, validated anche playtest Android e
+conferma umana. Documentare separatamente incrementi parziali senza promuovere
+lo stato globale della meccanica per un sottoinsieme dei requisiti.
+
+| ID | Criterio verificabile | Casi minimi |
+|---|---|---|
+| AC01 | Setup/attore/sistema non falsificabili tramite campi UI; inizializzazione atomica e non richiamabile come modifica mondo attivo | K01–K03 |
+| AC02 | Catalogo P01–P19/O06 chiuso; azioni rinviate respinte anche fuori UI | K29 e test catalogo |
+| AC03 | Date, cessazione effettiva, stesso partito/ambito, cumuli completi, regency distinta da ordinary; nessun residuo da fonte cessata | K04–K09 |
+| AC04 | Proiezioni proprie/pubbliche/riservate corrette, stime invarianti ai segreti e valori mancanti distinti da zero | K10–K15 |
+| AC05 | Cache/bozze/anteprime ripulite alla perdita accesso, nuova conferma e stato immutato al rifiuto | K16–K17 |
+| AC06 | Storico unico per evento, dettaglio filtrato e nessuna fuga da errori/conteggi/accessibilità | K13/K18/K30 |
+| AC07 | Offerte/reggenza con deadline esclusiva, fonte originaria e requisiti rivalidati; consenso obbligatorio | K19–K23 |
+| AC08 | Sequenza di successione finita, niente rinnovo/ciclo su load, stallo reale senza sostituto inventato | K24–K25 |
+| AC09 | +7 equivale a sette +1 con stesse decisioni e ordinamento, tutti i partiti avanzano; tick contabile non richiede titolare | K26/K28 |
+| AC10 | Stato JSON conserva ID/seed/mandati/offerte/eventi/ciclo, nessuna rigenerazione o capacità obsoleta come verità | K27 |
+| AC11 | Nessun mandato/offerta duplicato per doppia conferma, nessun parziale in transizione fallita | K22 e test atomici |
+| AC12 | Regressioni v0.0.2 e MEC-002/003 pertinenti preservate; snapshot/hash approvati immutati, npm test e gate reali riusciti | Suite completa e check Git |
+| AC13 | UI autorizzata solo dopo MEC-007 approvata, profili/tab/calendario/finanze/reggenza con dati filtrati ed errori veritieri | Playtest e test integrazione |
+| AC14 | Nessun save/ledger/sede/nuova spesa/delega/carriera manuale dichiarati operativi per effetto di questa approvazione | Verifica scope e playtest |
+
+### Casi limite normativi — fixture di progetto, non test già eseguiti
+
+Le etichette di fonte V/C indicano regole approvate/confermate in origine;
+tutte le precisazioni tecniche qui incluse sono candidate all'approvazione
+integrale di questa revisione. Fixture coerenti con statuto e dati minimi reali.
+Per K29 il catalogo è quello preview, non l'API di una meccanica futura.
+
+| Caso | Situazione semplice | Risultato verificabile | Fonte |
+|---|---|---|---|
+| K01 | Riutilizzare l'editor dopo l'avvio | Nessun cambio carica/statuto del mondo attivo attraverso setup | § Rules / T01 |
+| K02 | UI cambia actorCharacterId a un NPC | Nessuna impersonificazione nel percorso del personaggio controllato | § Rules / T01 |
+| K03 | UI invia flag system o ruolo segretario | Nessun bypass, fonte ricalcolata dallo stato | § Rules / T01 |
+| K04 | Iscritto di A legge organigramma B | Dati pubblici sì, nessun comando o finanza privata B | V/C |
+| K05 | Mandato [1 gennaio,15 gennaio), lettura il 14 e il 15 | Consentita il 14 dalla fonte valida; negata il 15 senza fonte alternativa | V |
+| K06 | Scadenza prevista nel futuro, endedAt già passato | Nessun potere residuo | V |
+| K07 | Organizzatore nazionale e tesoriere regionale compatibili | Nessun potere finanziario nazionale ricavato dal cumulo | C A2 |
+| K08 | Tesoriere ordinario diventa anche reggente | Poteri tesoriere dalla fonte propria, non duplicati dalla reggenza | V/C B6 |
+| K09 | Perdita una fonte con altra fonte completa valida | Conservare soltanto accessi realmente concessi dall'altra fonte | V/C A2 |
+| K10 | NPC con biografia pubblica identica, seed/skill privati diversi | Stesse stime visibili; nessun valore reale nel payload | V |
+| K11 | Nessuna evidenza pertinente divulgata | Sconosciuto, non zero o skill reale | V |
+| K12 | Titolo/ore parzialmente divulgati | Non completare evidenze con campi privati per calcolare stima | V |
+| K13 | Risorsa privata altrui inesistente oppure esistente | Esito esterno indistinguibile, nessun conteggio/ID/anteprima segreto | T05 |
+| K14 | Statuto altro partito e suo elenco privato iscritti | Statuto pubblico, nessuna pubblicazione implicita dell'elenco | C E1 |
+| K15 | Reggente chiede documento interno non definito | Nessuna autorizzazione aggiuntiva preview | C E2 |
+| K16 | Fonte tesoriere termina con dettaglio Finanze aperto | Cache/vista/bozza ripulite, niente commit, dati propri/pubblici conservati | C F3 |
+| K17 | Tentativo di spesa di organizzatore senza fonte finanziaria | Mondo identico prima/dopo, nessun evento/reazione personale del tentativo | C F1 |
+| K18 | Storico riuscito letto con accessi diversi | Stesso evento, proiezioni differenti senza campi vietati | C F2 |
+| K19 | Offerta reggenza creata 1 gennaio, risposta 14/15 gennaio | Il 14 valutabile se valida, il 15 scaduta; nessuna nuova assegnazione | V |
+| K20 | Mandato originario perso prima dell'accettazione reggenza | Nessuna assegnazione; invalidazione secondo procedura statutaria | V |
+| K21 | Offerta creata nel tick corrente per NPC | Nessuna risposta nello stesso giorno; risposta al tick previsto successivo | V |
+| K22 | Doppio tocco Accetta sulla stessa offerta | Un solo esito di accettazione e mandato, nessun evento duplicato; seconda richiesta senza mutazione | T05 |
+| K23 | Giocatore non risponde alla propria offerta | Nessuna accettazione forzata; pending fino alla scadenza, poi expired | V |
+| K24 | Nessun candidato accetta nella sequenza di reggenza | Stallo reale; nessun ciclo infinito o successore inventato | V |
+| K25 | Reggenza accettata e cessata, stesso episodio di vacancy | Nessun nuovo ciclo automatico | V |
+| K26 | +7 giorni contro sette +1, stessi input e decisioni | Stesso stato, ordine eventi e fonti di autorità a fine percorso | V |
+| K27 | Round-trip JSON stato completo di dominio | ID/seed/offerte/eventi conservati, nessuna rigenerazione o capacità persistita come verità | T06 |
+| K28 | Carica richiesta vacante, tick contabile dovuto | Tick esistente continua; nuova operazione senza fonte bloccata | V/C C6 |
+| K29 | Comando manuale di carriera rinviato, chiamato fuori UI | Nessuna esecuzione se non disponibile nel catalogo preview | C2 / T02 |
+| K30 | Motivo di rifiuto NPC nello storico di propria offerta | Solo motivo comunicato consentito, nessuno score o fattore privato | V/C |
+
+
+Per K05: accesso il 15 negato da quella fonte; se esiste un'altra fonte completa
+valida, valutare quest'ultima senza mescolarne i poteri.
+Per K09: usare fonti realmente compatibili e un permesso realmente comune,
+non inventare una seconda concessione finanziaria nel catalogo preview.
+Per K17: spesa nuova resta non disponibile nel catalogo preview e nessun controllo
+di autorità può trasformarla in operazione attiva; sempre nessun effetto.
+Per K22: un solo evento di accettazione/offerta e mandato, nessuna duplicazione;
+eventuali altri eventi di sistema hanno cause distinte e non derivano dal doppio tocco.
+Per K27: round-trip interno, non prova del salvataggio sul telefono.
+Il passaggio C1 tutto-o-niente è fuori perimetro e non viene testato come handler qui.
 
 ## Test plan
-Piano futuro: unit test del risolutore puro con matrice ruolo/preset/risorsa/ambito,
-date limite, multi-incarico, reggenza, offerta pendente, autorità persa, unità sparse,
-input contraffatto, inesistenza privata, errori senza mutazione, trigger ammessi,
-tick 7 vs sette tick 1 e caricamento con permessi ricalcolati.
-Test d'integrazione proiezioni/UI e cache; regressioni v0.0.2; playtest Android
-consultazione da iscritto e titolare, perdita autorità con dettaglio aperto.
-Nessun test di MEC-004 o APK eseguito: esiste soltanto questa proposta.
-npm test e controllo del diff documentale riportati nel verbale con esiti reali.
 
-## Percorso di revisione
-Ordine proposto A: fonti/cumulo/territorio; B: informazioni; C: procedure/risorse;
-D: cessazione/deleghe/audit; infine matrice completa e revisione formale.
-Le selezioni dei singoli gruppi saranno preferenze di design, non approvazione
-dell'intera specifica. Solo approvazione esplicita di una revisione completa con
-evidenza/hash, salvata e integrata sul base, consentirà PR separata di implementazione.
+### Verifiche automatiche durante l'implementazione
+- Unit test del risolutore e proiezioni: K01–K18, K29–K30, input congelati,
+  errori atomici, whitelist, tipi/campi extra, ruolo/data/scope falsificati,
+  stessi risultati di autorizzazione per attori giocatore/NPC in stato equivalente.
+- Test di transizione e tempo MEC-003 pertinenti: K19–K28, offerte reggenza
+  automatiche, risposta manuale/AI, fonte cessata, scadenze esatte e fine ciclo.
+- Fixture matematiche di skill/stime MEC-002 e date bisestili approvate, controlli
+  che cambiare segreti NPC non cambi proiezione pubblica o motivo di errore.
+- Prove privacy su schema serializzato DTO, errori, dettagli, filtri/conteggi,
+  cache invalidata e bozze conservate; non solo proprietà nascoste graficamente.
+- Test catalogo chiuso e regressione finanze: P09 solo mandato nazionale ordinary
+  valido nello stesso partito, non kind regency o stringa UI; lettura non spesa.
+- Test eventi: cause/ID/sequence coerenti, pubblico incarichi separato da offerta
+  privata, niente evento o mutazione per comando negato/duplicato.
+- Round-trip JSON e replay; esplicitare non copertura dispositivo finché MEC-006 assente.
+- npm test completo e design-check sul diff Git contro base aggiornata,
+  con manifest/test/docs nella distinta PR runtime e CI reale riuscita.
+
+### Integrazione UI e playtest Android
+Dopo approvazione/implementazione MEC-007 pertinente: nuovo personaggio e NPC
+senza rigenerazione, organigramma anche altro partito, statuto pubblico,
+profilo proprio/NPC e stime/sconosciuti, Finanze per iscritto/organizzatore/
+tesoriere/segretario/reggente, perdita accesso con dettaglio aperto,
+bozza ripulita, errori leggibili e nessuna cifra privata nel lettore schermo.
+Offerta reggenza al giocatore accettata/rifiutata/ignorata; doppio tocco,
+scadenza e perdita del mandato originario; NPC secondo policy, nessun punteggio esposto.
+Calendario +1/+7 con stessi input, stallo dichiarato, ritorno tra viste senza tick.
+Nomi omonimi/lunghi, stato zero/unknown/denied/unavailable, orientamento/testo accessibile
+secondo requisiti MEC-007 approvati, nessun controllo attivo finto.
+Registrare data/build/scenario/esiti e problemi; build riuscita non equivale a playtest.
+
+### Evidenze e gate
+La suite esistente va eseguita per la proposta documentale e riportata realmente
+nel verbale; non prova il futuro risolutore o tutti i casi K.
+Questa revisione resta proposed finché il responsabile non approva esplicitamente
+revisione, commit e hash integrale con evidenza recuperabile.
+Solo allora registrare autore/data/fonte/citazione reale/digest, salvare su GitHub
+e verificare approvazione integrata sul base attraverso PR design e controlli richiesti.
+Non implementare, promuovere stati o modificare checker/snapshot approvati per anticipare.
+La presente firma futura riguarderà solo il perimetro preview qui completo;
+moduli rinviati e dipendenze proposed non ricevono approvazione implicita.

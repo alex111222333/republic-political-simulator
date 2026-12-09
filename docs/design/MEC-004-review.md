@@ -248,3 +248,25 @@ Hash LF matrice r3 aggiornata: 7f1d82f39687c0b11ae72163b20800d927d25e93b9e1564d9
 Hash LF contratti r1: 5471a7ee3a01c3a6c5369805ac4f579d661e23e9cba2932bc9b515fd2cb6dd44.
 Hash di proposte, non evidenze di approvazione. Nessun test motore MEC-004,
 nuova UI, APK o playtest effettuati.
+
+## Avanzamento r12 — candidata alla revisione formale preview, 9 dicembre 2026
+G1 A selezionata con la citazione reale in DECISIONS.
+Riscritta scheda come snapshot unico completo del solo incremento preview,
+senza regole normative aggiuntive in allegati fuori hash. Allegati marcati storici.
+Incluse 20 righe P01–P19/O06, sei contratti, otto reasonCode, 14 criteri e 30 casi.
+Parametri/score/statuti MEC-002/003 approvati riferiti a revisioni/digest immutabili.
+Rilette specifiche e codice characters/organization/world sul main 6d707a1.
+Nessun handler futuro per sedi/spesa/carriera manuale/deleghe; C1 rimane separato.
+Chiarito limite dimissioni manuali della preview anche per il reggente e avviso
+prima dell'accettazione; consenso obbligatorio e cause automatiche preservati.
+Riepilogo umano in docs/design/MEC-004-formal-review.md; candidata non approvata.
+Branch e PR #11 riutilizzati, aggiornati rispetto al main 6d707a1.
+Nessun runtime, registro, manifest, checker o snapshot approvato modificato.
+
+Verifica locale r12: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo di nove documenti senza errori. Snapshot: 20 righe P01–P19/O06,
+14 criteri AC e 30 casi K con ID unici/sequenze complete; sei contratti presenti,
+nessun marcatore normativo irrisolto, registry proposed/approval null invariato.
+Hash LF candidata r12: adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+Non sono esecuzioni dei 30 casi sul futuro autorizzatore. Nessun test motore
+MEC-004, nuova UI, APK o playtest effettuati. Hash non costituisce approvazione.

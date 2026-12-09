@@ -56,3 +56,11 @@ nuovi documenti interni. Già nella preview scadenze e successione/reggenza auto
 MEC-003 con consenso obbligatorio (risposta propria offerta per giocatore, policy NPC).
 Nomine, revoche e dimissioni manuali ordinarie nell'incremento successivo v0.0.3.
 Direzione MEC-004, non approvazione completa, implementazione o milestone validata.
+
+## Prima revisione formale MEC-004 — scelta G1 A, 2026-12-09
+Preparare la revisione completa limitata alla preview: autorizzatore, creazione,
+profili/organigramma/statuto, lettura finanziaria nazionale esistente, calendario,
+scadenze e reggenza con consenso. La candidata r12 non è ancora approvata.
+Comandi manuali di carriera, C1, sedi/spese/ledger, archivi successori e deleghe
+restano negli incrementi futuri con specifiche/revisioni approvate pertinenti.
+La scelta non dichiara completa la milestone v0.0.3 né rimuove i requisiti finali.

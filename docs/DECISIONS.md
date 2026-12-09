@@ -257,3 +257,19 @@ alternativa G1 B: prima completare tutte le dipendenze MEC-004 v0.0.3.
 Nessuna scelta G1 attribuita alla richiesta. Non approvata un'implementazione
 parziale o una riduzione tacita dello scope. Registro proposed/approval null.
 Normativa matrice/contratti da integrare nello snapshot con hash prima del gate.
+
+## MEC-004 — revisione 12 candidata, G1 A selezionata — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile a G1:
+> Direi assolutamente di completare comunque la parte A consigliata.
+
+Confermato preparare prima la specifica completa limitata all'incremento preview.
+Consolidati in MEC-004 r12 matrice P01–P19/O06, T01–T06, 14 acceptance criteria,
+30 casi limite e piano test. Allegati precedenti marcati come materiale di
+lettura/storico senza normativa oltre lo snapshot.
+Preparato riepilogo di revisione formale con limiti, dipendenze e percorso gate.
+G1 non è approvazione formale della revisione 12. Registry proposed/approval null.
+Nessuna implementazione o promozione, nessuna modifica a snapshot MEC-002/003.
+Le estensioni future rimangono pianificate, richiederanno approvazioni pertinenti.
+Limite di preview reso esplicito: anche le dimissioni manuali del reggente sono
+rinviate; prima dell'accettazione avviso, scelta libera e cessazioni automatiche
+MEC-003 conservate. Nessun comando di dimissioni introdotto fuori dal catalogo.

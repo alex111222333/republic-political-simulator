@@ -1,3 +1,11 @@
+> **Stato di lettura — revisione 12 candidata preview:** il perimetro G1 A è stato
+> confermato. La fonte normativa da sottoporre ad approvazione è ora
+> [MEC-004 revisione 12](../mechanics/MEC-004-permissions.md), che include integralmente
+> matrice, contratti, criteri e test della preview. Le righe di questo allegato
+> su incrementi successivi/futuro e le precedenti lacune restano materiale
+> progettuale/storico; non conferiscono permessi oltre allo snapshot.
+> Nessuna approvazione formale o implementazione ancora attribuita.
+
 # MEC-004 — Matrice dei permessi r3
 
 Data: 2026-12-09. Allegato alla specifica MEC-004 revisione di lavoro 10.

@@ -88,3 +88,10 @@ MEC-004 r11: [contratti e casi limite candidati](design/MEC-004-contracts-previe
 sei contratti T01–T06 e trenta casi K01–K30. Non test del risolutore eseguiti.
 G1 sul perimetro della revisione formale ancora da scegliere; nessuna riduzione
 tacita dello scope o nuova approvazione. Proposed/approval null invariato.
+
+MEC-004 r12 candidata alla revisione formale della preview: G1 A confermata,
+snapshot unico con matrice/contratti/criteri/test, allegati solo lettura/storico.
+[Riepilogo](design/MEC-004-formal-review.md). Nessuna approvazione formale ancora
+attribuita, proposed/approval null invariato. Incrementi futuri non operativi;
+un eventuale stato successivo MEC-004 dovrà riferirsi al perimetro effettivamente
+approvato e implementato, non all'intera futura v0.0.3. Nessun codice/APK nuovo.

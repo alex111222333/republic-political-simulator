@@ -66,3 +66,7 @@
 
 - MEC-004 r11: contratti preview candidati, trenta casi limite e percorso verso
   snapshot formale; G1 preview-first/completa ancora proposto. Nessun codice.
+
+- MEC-004 r12 candidata: G1 A selezionata, specifica completa dell'incremento
+  preview in un unico snapshot con 20 righe, sei contratti, 14 criteri e 30 casi.
+  Allegati storici e riepilogo di revisione; nessuna approvazione formale o codice.

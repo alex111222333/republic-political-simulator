@@ -1,3 +1,10 @@
+> **Stato di lettura — revisione 12 candidata preview:** G1 A selezionata dal
+> responsabile. Contratti e casi della preview sono stati consolidati nel testo
+> normativo [MEC-004 revisione 12](../mechanics/MEC-004-permissions.md).
+> Il presente allegato conserva la proposta precedente per confronto; formulazioni
+> candidate o alternative qui presenti non aggiungono regole allo snapshot.
+> Nessuna approvazione formale o implementazione ancora attribuita.
+
 # MEC-004 — Contratti e casi limite della preview, proposta r1
 
 Data: 2026-12-09. Allegato di lavoro alla MEC-004 revisione 11.

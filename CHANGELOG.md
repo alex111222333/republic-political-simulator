@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased — fondazioni v0.0.3
+- MEC-002 incremento 4: generazione dei profili NPC e del roster con validatori condivisi, 59 test locali superati. Roster ancora da collegare allo scenario organizzativo.
 - MEC-002 incremento 3: ricostruzione di redditi, abitazione, sostegni, prestiti e saldi personali iniziali nel motore puro. 55 test locali superati. Generatore NPC e integrazione applicativa ancora da sviluppare.
 - MEC-002 incremento 2: cataloghi approvati di 16 percorsi e 30 professioni, scuola di base, validazione cronologica/professionale e competenze da periodi validi. 47 test locali superati; finanze biografiche, generatore NPC e UI ancora mancanti. Specifiche/hash e runtime v0.0.2 invariati.
 - MEC-003 incremento 1: validazione strutturale di territori, unità, posti, membership e mandati; query attività, vacanze e copertura con reggenza distinta. 34 test locali superati. Non collegato all'app; statuti, procedure e scenario completo ancora mancanti.

@@ -31,3 +31,11 @@ MEC-002 Personaggi persistenti: design approvato (revisione 10 con rettifica for
 
 ## Design MEC-003 — 9 dicembre 2026
 Revisione 6 approvata esplicitamente; [specifica](mechanics/MEC-003-organization.md) e [registro](mechanics/registry.json). PR #5 di solo design, integrazione subordinata ai controlli obbligatori. 53 decisioni condivise, organigramma, statuti, mandati, nomine dirette, rifiuto e reggenza limitata. MEC-008 proposed per v0.0.4. Nessuna implementazione, test della meccanica o playtest attestati; versione 0.0.2 invariata.
+
+## Design MEC-004 — 9 dicembre 2026
+Avviata proposta r1 nel branch design/MEC-004-permissions dal main 6d707a1.
+[Specifica aperta](mechanics/MEC-004-permissions.md) e [analisi](design/MEC-004-review.md).
+Gruppi A poteri/ambiti, B dati, C procedure/risorse, D cessazione/audit/deleghe.
+Nessuna preferenza di dettaglio o approvazione attribuita al responsabile.
+MEC-004 resta proposed/approval null; preview APK intermedia candidata,
+non completamento della v0.0.3. Nessun codice, APK o playtest nuovo.

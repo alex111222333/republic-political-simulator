@@ -28,3 +28,8 @@
 ## 0.0.1
 - Prototipo Expo con menu, scelta partito e ruolo, dashboard statica e calendario.
 - Test manuale in Expo riuscito.
+
+## Design MEC-004 — 2026-12-09 — proposta
+- Revisione di lavoro 1: analisi vincoli MEC-002/003 e interfaccia candidata MEC-007,
+  alternative per fonti/cumulo/territorio, quattro gruppi di revisione e scope preview.
+- Registro proposed/approval null invariato. Nessun codice, approvazione o APK nuovo.

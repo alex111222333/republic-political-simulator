@@ -1,0 +1,69 @@
+# MEC-004 — verbale di avvio r1 — 9 dicembre 2026
+
+Stato: proposta di design, non approvazione o implementazione.
+Base ufficiale main: 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
+Verificati tutti i branch remoti (due pagine): main e design/MEC-007-navigation.
+PR #9 unica aperta, draft MEC-007; nessuna PR o branch MEC-004 preesistente.
+Creato design/MEC-004-permissions dal commit esatto sopra, senza riutilizzare rami estranei.
+
+## Fonti e codice
+Letti su GitHub AGENTS, DESIGN_PRINCIPLES, PROJECT_STATE, ROADMAP,
+DEVELOPMENT_WORKFLOW, DECISIONS, mechanics/README e registry, MEC-002/003/004/007,
+GAMEPLAY_SYSTEMS e UI_UX_GUIDELINES. Consultati anche proposta MEC-007 e verbale r2
+nel branch della PR #9: solo interfaccia candidata, non autorità normativa.
+Recuperata chat 01 Game_Design: il risultato disponibile contiene il solo avvio,
+nessuna decisione MEC-004 recuperata. Non ricostruite approvazioni mancanti.
+
+Codice reale: world.mjs usa ancora role e canViewFinances(role), senza autorizzatore
+centralizzato. organization.mjs contiene validatore strutturale, activeAppointments,
+positionVacancy e organizationStatistics; mancano risoluzione statuti/procedure,
+idoneità completa e membri organi. Non scambiare contratti approvati per API presenti.
+MEC-002/003 implementing nel registro; MEC-004/007 proposed con approval null.
+
+## Vincoli e conflitti
+- Skill, ruolo UI o gerarchia non attribuiscono autorità; statuto e mandato sono fonti.
+- Cumulo compatibile sì; non sommare permesso di un mandato e territorio di un altro.
+- Quattro preset: elezione e decisione collegiale non eseguibili nella v0.0.3,
+  non trasferibili automaticamente a segretario o membro dell'organo.
+- Reggenza non eredita segreteria ordinaria; conserva poteri indipendenti originari.
+- Dati pubblici MEC-003 e biografia divulgata MEC-002 non rendono pubblici offerte,
+  patrimonio, convinzioni, tratti, seed o punteggi NPC.
+- Preservare lettura finanze nazionale v0.0.2 senza dedurne spesa o fondi territoriali.
+- Deleghe dinamiche richieste fra temi di studio: roadmap v0.0.4 e fuori scope MEC-003.
+  Proposto rinvio operativo, non modifica tacita della pianificazione.
+- Preview APK intermedia più ristretta della milestone completa; non cancellare
+  sedi, contabilità, procedure o salvataggi dalla roadmap. Se la preview deve anche
+  salvare/caricare su dispositivo, serve MEC-006 approvata e implementata.
+- Nuova UI MEC-007 non conferisce diritti; payload già filtrati, capacità con motivo,
+  invalidazione cache e rivalidazione al commit da coordinare fra le due specifiche.
+
+## Gruppi proposti
+A — origine/cumulo/territorio: alternative e raccomandazioni nella scheda r1.
+B — visibilità pubblico/interno/riservato per risorsa; matrice campi e destinatari.
+C — nomine/revoche/offerte/reggenza e confine lettura/spesa/sedi.
+D — cessazione/scadenze, caricamento, audit e futuro modello deleghe.
+Dopo i quattro gruppi: matrice esaustiva, criteri, casi limite e revisione formale
+completa con hash. Nessuna approvazione viene richiesta per una bozza incompleta.
+
+## Scope preview candidato
+Creazione e ingresso iniziale; identità/NPC persistenti; consultazione organigramma,
+statuto e profili autorizzati; UI in cinque sezioni secondo futura approvazione MEC-007;
+calendario e consultazione finanziaria esistente preservati. La persistenza delle
+identità nello stato non equivale al salvataggio su dispositivo MEC-006.
+Nessuna nuova gestione finanziaria, sede o delega per rendere apparentemente attiva la UI.
+Comandi di carriera MEC-003 restano previsti nella v0.0.3 completa; eventuale inclusione
+nella preview richiede matrice C completa, dipendenze e realizzazione verificata.
+
+## Verifiche effettive
+Cartella principale locale senza Git. Checkout annidato republic: main pulito,
+HEAD identico al main remoto. Nessuna modifica al checkout; review isolata con
+git archive del medesimo commit in republic-mec004-review (non worktree).
+npm test: 47/47 superati, zero fallimenti. Verificano codice esistente e gate,
+non il risolutore MEC-004 ancora assente.
+Controllo strutturale checkDesign programmatico sui sei file documentali: nessun
+Errore. Snapshot approvati e registro verificati dal controllo; non è una prova CI.
+Hash LF della proposta r1: 9cb52e9881da2fb5d0bd250802f811c7a631b3dab473b19ced44f2d9305182e2.
+Questo hash identifica una proposta, non costituisce approvazione.
+Nessun APK, test UI, playtest Android o nuova verifica amministrativa della protezione.
+Registry, snapshot approvati, runtime, manifest e checker invariati.
+PR di solo design in bozza; nessun merge o implementazione autorizzati.

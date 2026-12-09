@@ -32,3 +32,12 @@ MEC-002 [Personaggi persistenti](mechanics/MEC-002-characters.md): approved, PR 
 - v0.0.4: [MEC-008](mechanics/MEC-008-political-interactions.md), memoria, motivazioni e reazioni relazionali contestuali, dipendenti da agenda e conoscenza; proposed.
 - v0.0.5: integrazione delle interazioni conosciute nelle future nomine, rivalità e candidature; specifiche da approvare.
 Pianificazione approvata, non implementazione né approvazione automatica di MEC-008. Nessuna penalità fissa per rifiuto.
+
+## Proposta preview intermedia — MEC-004 r1, 2026-12-09
+Da discutere, senza sostituire i criteri v0.0.3: creazione personaggio/NPC,
+organigramma e profili consultabili con permessi reali, nuova UI previa approvazione
+MEC-007, calendario e lettura finanziaria nazionale preservati.
+Nomine/revoche e altre procedure MEC-003 rimangono nello scope v0.0.3 completa;
+matrice di autorità da chiudere. Sedi/ledger/save richiedono MEC pertinenti.
+Deleghe dinamiche restano pianificate v0.0.4; reggenza statutaria distinta.
+[Proposta e dipendenze](mechanics/MEC-004-permissions.md). Nessuna milestone avanzata.

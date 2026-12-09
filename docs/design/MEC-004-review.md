@@ -110,3 +110,18 @@ Verifica locale r4: npm test 47/47 superati; controllo strutturale checkDesign
 programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
 nuova UI, APK o playtest. Hash LF proposta r4:
 d481aecc55a1742d94f319bd2e87be5db95f09344d6777564adbac4c82f9412e.
+
+## Avanzamento r5 — 9 dicembre 2026
+Confermate le tre raccomandazioni C1/C2/C3 con «confermo».
+C1 seleziona ora la direzione del cambio atomico fra incarichi incompatibili,
+non più proposta non selezionata: richiede revisione separata MEC-003 e policy NPC.
+Snapshot approvato MEC-003 invariato, nessuna autorizzazione di implementazione.
+C2 consolida preview consultabile e rinvio dei comandi manuali di carriera a
+incremento successivo v0.0.3; C3 nominabili per primi con esclusi consultabili
+senza motivi privati. Gruppo C su finanze/sedi e D ancora aperti.
+Branch e PR #11 riutilizzati, main 6d707a1 invariato alla verifica.
+
+Verifica locale r5: npm test 47/47 superati; controllo strutturale checkDesign
+programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
+nuova UI, APK o playtest. Hash LF proposta r5:
+45ecffc5a1dcdff1593fe7c3a1fba1ce31acc7a686e4286dc48afd02d4687521.

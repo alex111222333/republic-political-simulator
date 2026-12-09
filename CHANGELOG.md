@@ -42,3 +42,7 @@
 
 - MEC-004 r4: registrate le preferenze B4/B5/B6 confermate; proposta sul cambio
   fra incarichi incompatibili tenuta separata. Nessuna approvazione completa o codice.
+
+- MEC-004 r5: confermate C1/C2/C3 su passaggio unico fra incarichi incompatibili,
+  preview consultabile e lista candidati. C1 richiede revisione separata MEC-003;
+  nessuno snapshot approvato modificato, nessun codice o nuova approvazione completa.

@@ -1,8 +1,9 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 4 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 5 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppi A e B confermati come direzione progettuale dal responsabile; gruppi C/D aperti.
+Gruppi A/B e prime tre scelte C confermati come direzione progettuale.
+Gruppo C ancora da completare su risorse e gruppo D aperto.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
@@ -207,16 +208,19 @@ Non selezionate. Equiparare il reggente al segretario ordinario contrasterebbe
 con i limiti già approvati MEC-003 e non è una proposta adottata.
 Queste conferme chiudono le tre direzioni, non la matrice completa né il gate.
 
-#### Caso separato — passaggio fra incarichi incompatibili: proposta non confermata
-Il responsabile ha chiesto se si possa lasciare un incarico e poi accettarne uno
-incompatibile; prima ha scelto di chiudere B4/B5/B6. La proposta di consentire
-offerte a titolari incompatibili e di un comando atomico «Lascia gli incarichi
-incompatibili e accetta» resta da discutere. Non dedurre approvazione da «ok confermo».
+#### Caso separato — passaggio fra incarichi incompatibili: direzione C1 confermata
+Il responsabile ha confermato il passaggio unico proposto nel gruppo C:
+offerta per incarico incompatibile e operazione «Lascia gli incarichi incompatibili
+e accetta». Se un controllo fallisce, conservare gli incarichi precedenti.
+Questa è una preferenza progettuale, non approvazione della revisione completa.
 MEC-003 attuale richiede compatibilità nei comandi e all'accettazione:
-la nuova procedura richiederebbe una revisione tracciata e separatamente approvata
-della specifica pertinente, inclusa la policy NPC; nessuna modifica a quello snapshot.
+la nuova procedura non è autorizzata dallo snapshot approvato. Preparare una
+revisione tracciata separata di MEC-003 e la policy equivalente per NPC.
+Non modificare qui snapshot, hash o stato di approvazione MEC-003.
+La precedente scelta di chiudere prima B4/B5/B6 resta nella storia;
+la conferma successiva di C1 seleziona ora la direzione, senza approvazione retroattiva.
 
-### Gruppo C — procedure e risorse (da discutere)
+### Gruppo C — procedure e risorse (prime tre preferenze confermate)
 Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione
 statutaria effettiva. Accettare/rifiutare spetta al candidato; dimissioni al titolare;
 ritiro e invalidazione seguono l'autorità specifica dell'offerta.
@@ -231,6 +235,48 @@ Matrice finanziaria territoriale, limiti monetari, doppie firme e gestione sedi
 restano da progettare con MEC-001/005; non introdurre budget territoriali fittizi.
 Consentire non implica risorse sufficienti: permesso e fattibilità sono entrambi
 necessari. Un'offerta non è un incarico e non conferisce alcun potere.
+
+
+#### C1/C2/C3 — scelte confermate il 2026-12-09
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile:
+> confermo
+
+Risposta alle tre raccomandazioni esplicite C1/C2/C3 e al modulo selezionabile.
+Non attribuire conferma a finanze, sedi, policy NPC dettagliata o scelte D non presentate.
+
+C1 — Passaggio fra incarichi incompatibili:
+- Confermato passaggio unico: lasciare gli incarichi incompatibili e accettare
+  il nuovo soltanto se l'intera operazione riesce. Un controllo fallito conserva
+  gli incarichi precedenti. Nessuna sovrapposizione di poteri incompatibili.
+- Alternativa non selezionata: mantenere la regola attuale, con dimissioni
+  precedenti e successiva nuova offerta valida.
+- Serve revisione separata MEC-003: distinguere proposta condizionata e assunzione
+  dell'incarico, enumerare i controlli al momento dell'accettazione e definire
+  comportamento equivalente NPC. Non approvata né implementata da questa conferma.
+  Effetti su offerte pendenti, ordine eventi e policy di scelta NPC ancora da completare.
+
+C2 — Perimetro della prima preview APK:
+- Confermata preview concentrata su creazione, profili e organigramma consultabile,
+  con nuova UI e accessi reali secondo le dipendenze pertinenti.
+- Nomine dirette, revoche e dimissioni manuali previste dallo statuto in un
+  successivo incremento della stessa v0.0.3; non eliminate dalla milestone completa.
+- Alternativa non selezionata: includerle già nella prima preview, ampliando il lavoro.
+  Nessun pulsante operativo di carriera attivo prima del relativo incremento.
+  Questa scelta non modifica da sola calendario, tick o transizioni automatiche:
+  integrazione e perimetro di tali processi vanno esplicitati nella specifica finale.
+
+C3 — Elenco candidati nella futura UI di nomina:
+- Confermati candidati nominabili per primi, con opzione per vedere anche gli
+  esclusi e il motivo consentito. Mai motivi che rivelino dati privati.
+- Alternativa non selezionata: tutti i candidati insieme, esclusi disabilitati.
+- Autorità, idoneità e compatibilità vengono dal motore, non dal filtro UI.
+  Nessun ordinamento tramite punteggio NPC privato; motivazione ed elenco rispettano
+  proiezioni autorizzate. Nessuna selezione UI garantisce l'esito al commit.
+
+Queste tre scelte sono preferenze, non approvazione completa. Restano da chiudere
+matrice operazioni/ruoli/preset/risorse, autorizzazioni finanziarie e sedi,
+revisione MEC-003 pertinente e gruppo D.
+
 
 ### Gruppo D — tempo, deleghe e tracciabilità (da discutere)
 Proposta: nessuna memorizzazione di permessi come verità persistente; derivarli

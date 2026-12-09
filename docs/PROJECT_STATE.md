@@ -52,3 +52,9 @@ MEC-004 r4: confermate B4/B5/B6 su storico personale offerte, archivi della cari
 per il successore e informazioni del reggente. Matrice concreta e gruppi C/D aperti.
 Passaggio fra incarichi incompatibili ancora proposta non confermata.
 Registry proposed/approval null invariato; nessun codice o nuovo playtest.
+
+MEC-004 r5: confermate C1 passaggio unico fra incarichi incompatibili (necessaria
+revisione separata MEC-003), C2 preview consultabile con comandi manuali di carriera
+nel successivo incremento v0.0.3, C3 nominabili per primi ed esclusi consultabili
+con motivo consentito. C su risorse e D ancora aperti; proposed/approval null.
+Nessuna implementazione, modifica snapshot approvati o nuova validazione.

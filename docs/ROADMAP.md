@@ -41,3 +41,11 @@ Nomine/revoche e altre procedure MEC-003 rimangono nello scope v0.0.3 completa;
 matrice di autorità da chiudere. Sedi/ledger/save richiedono MEC pertinenti.
 Deleghe dinamiche restano pianificate v0.0.4; reggenza statutaria distinta.
 [Proposta e dipendenze](mechanics/MEC-004-permissions.md). Nessuna milestone avanzata.
+
+## Direzione preview confermata — MEC-004 C2, 2026-12-09
+Prima preview APK centrata su creazione, profili, organigramma consultabile e nuova UI.
+Nomine dirette, revoche e dimissioni manuali nello stesso scope v0.0.3 ma in un
+incremento successivo alla preview. Specifiche pertinenti, integrazione e test restano
+prerequisiti; non è approvazione formale della MEC-004 completa o completamento milestone.
+C1 richiede revisione separata MEC-003 per il passaggio fra incarichi incompatibili;
+nessuna modifica alla revisione già approvata e nessuna implementazione avviata qui.

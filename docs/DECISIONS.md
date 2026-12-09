@@ -148,3 +148,19 @@ non approvazione completa: registry proposed/approval null invariato.
 La proposta sul passaggio fra incarichi incompatibili resta non confermata;
 eventuale adozione richiede revisione tracciata della MEC pertinente.
 Nessuna modifica agli snapshot MEC-002/003 approvati o al runtime.
+
+## MEC-004 — revisione 5, prime tre scelte C confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle tre
+raccomandazioni e al modulo C1/C2/C3:
+> confermo
+
+C1: passaggio unico da incarichi incompatibili al nuovo, con conservazione dei
+precedenti se un controllo fallisce. Consenso alla direzione di una futura
+revisione separata MEC-003, non approvazione completa né modifica del suo snapshot.
+Policy equivalente NPC e dettagli di transizione ancora da definire.
+C2: prima preview consultabile (creazione, profili, organigramma e nuova UI);
+nomine/revoche/dimissioni manuali nell'incremento successivo della v0.0.3.
+C3: nominabili per primi, opzione per consultare gli esclusi con motivo consentito,
+senza dati privati. Alternative conservate nella scheda.
+Gruppo C ancora aperto su risorse; gruppo D aperto. MEC-004 proposed/approval null.
+Nessuna nuova approvazione completa, implementazione o modifica agli snapshot approvati.

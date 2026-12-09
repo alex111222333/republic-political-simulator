@@ -1,4 +1,6 @@
 # Roadmap
+MEC-002 incremento 4: generazione NPC e roster iniziale nel motore puro, con 59 test locali superati. Segue lo scenario organizzativo MEC-003. [Copertura](implementation/MEC-002-npc-generation.md).
+
 MEC-002 incremento 3: ricostruzione finanziaria personale iniziale implementata nel motore puro, 55 test locali superati. Prossimo incremento: generazione NPC con validatori biografico ed economico condivisi. [Copertura](implementation/MEC-002-initial-economy.md).
 
 MEC-002 incremento 2, 2026-12-09: cataloghi, scuola e validazione biografica cronologica/professionale implementati nel motore puro, con contributi alle competenze. 47 test locali passati; [copertura e limiti](implementation/MEC-002-biography.md). Prossimo incremento: economia biografica iniziale, poi generazione NPC. v0.0.3 ancora in sviluppo, nessun playtest nuovo o completamento dichiarato.

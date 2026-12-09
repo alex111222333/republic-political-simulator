@@ -1,6 +1,8 @@
 # Registro decisioni
 ## Note tecniche di implementazione — 2026-12-09
 
+MEC-002 incremento 4: generazione di biografia, finanze e altre caratteristiche NPC con sottosequenze riproducibili. Associazioni del roster separate dalle nomine MEC-003. Convenzioni dei percorsi formativi e dei sostegni in [MEC-002-npc-generation](implementation/MEC-002-npc-generation.md).
+
 MEC-002 incremento 3: economia personale iniziale ricostruita in centesimi e separata dal mondo giocabile. Convenzioni per segmenti, arrotondamento del movimento di consumo, date delle rate e massimo cumulativo dei sussidi in [MEC-002-initial-economy](implementation/MEC-002-initial-economy.md). Snapshot e approvazione invariati.
 
 MEC-002 incremento 2: schema interno esplicito di periodi, validazione condivisa senza correzioni silenziose, cataloghi immutabili con ID testuali, prerequisiti valutati alla data di inizio, contributi causali alla pratica. Scelte di rappresentazione, associazioni materie/professioni e aritmetica civile dei mesi documentate in [MEC-002-biography](implementation/MEC-002-biography.md). Non si aggiungono professioni, titoli, parametri finanziari, poteri o sistemi futuri; snapshot/hash approvati invariati. Finanze e autorizzazioni sono contratti separati ancora da completare. Nessuna nuova approvazione o validazione umana attribuita.

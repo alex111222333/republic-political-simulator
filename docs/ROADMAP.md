@@ -1,4 +1,6 @@
 # Roadmap
+MEC-003 incremento 2: scenario organizzativo, preset e organi, 64 test locali superati. Prossimo incremento: scadenze e reggenza, in preparazione del motore autorizzativo MEC-004 preview. [Copertura](implementation/MEC-003-initial-organization.md).
+
 MEC-002 incremento 4: generazione NPC e roster iniziale nel motore puro, con 59 test locali superati. Segue lo scenario organizzativo MEC-003. [Copertura](implementation/MEC-002-npc-generation.md).
 
 MEC-002 incremento 3: ricostruzione finanziaria personale iniziale implementata nel motore puro, 55 test locali superati. Prossimo incremento: generazione NPC con validatori biografico ed economico condivisi. [Copertura](implementation/MEC-002-initial-economy.md).

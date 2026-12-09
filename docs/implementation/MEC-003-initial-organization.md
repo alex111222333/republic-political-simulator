@@ -1,0 +1,9 @@
+# MEC-003 — incremento 2: scenario, statuti e organi
+
+Base GitHub `e3ab52fe71cf235d4330d4a9db8b9233a7ea7793`. Specifica r6 approvata. Il costruttore puro crea la fixture sintetica approvata da 191 unità, 396 posti ordinari, 194 occupati e 202 vacanti prima della scelta del giocatore. I quattro partiti conservano disponibilità iniziali, membri aggregati, cassa, sedi e seggi dalla simulazione v0.0.2. I nomi e i luoghi sintetici dei personaggi provengono dai cataloghi forniti dal chiamante.
+
+Lo scenario assegna Membership individuali entro il totale, usa le identità persistenti di MEC-002 e distingue i mandati iniziali da quelli futuri. In fondazione usa la sola unità nazionale, tre posti ordinari, 100 iscritti e il capitale della creazione esistente. Una selezione del giocatore sul posto iniziale produce un solo mandato. Qualora lo scenario fallisca non restituisce identità, statuti o registri parziali.
+
+I quattro preset definiscono procedure, composizione degli organi, matrice di compatibilità e configurazione di reggenza. Lo statuto iniziale ha un ID versione proprio e accetta durata e ordine di successione nei limiti approvati. `resolveProcedure` espone autorità di ruolo/organo, metodo e fattibilità statutaria. `eligibleCandidate` verifica appartenenza, posto vacante e compatibilità tramite i registri effettivi. Le query sono basi per MEC-004 e non eseguono comandi. Le assemblee territoriali espongono i membri individualizzati noti con aggregato N/D. I congressi senza delegati restano non costituiti.
+
+Cinque test mirati più 59 regressioni locali superate. Verifiche per conteggi della fixture, partiti esistenti, fondazione, competenze statutarie, term e compatibilità, reggenza distinta e composizione degli organi. Prossimo incremento: scadenze, accettazione e reggenza con eventi verificabili. Configurazione statutaria avanzata, comandi ordinari e collegamento all'app restano da sviluppare. MEC-003 implementing.

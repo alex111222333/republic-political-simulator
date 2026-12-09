@@ -33,3 +33,6 @@
 - Revisione di lavoro 1: analisi vincoli MEC-002/003 e interfaccia candidata MEC-007,
   alternative per fonti/cumulo/territorio, quattro gruppi di revisione e scope preview.
 - Registro proposed/approval null invariato. Nessun codice, approvazione o APK nuovo.
+
+- MEC-004 r2: registrate le tre preferenze confermate del gruppo A; proposte B1/B2/B3
+  sull'accesso alle informazioni. Nessuna approvazione formale o modifica runtime.

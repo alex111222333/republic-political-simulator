@@ -67,3 +67,17 @@ Questo hash identifica una proposta, non costituisce approvazione.
 Nessun APK, test UI, playtest Android o nuova verifica amministrativa della protezione.
 Registry, snapshot approvati, runtime, manifest e checker invariati.
 PR di solo design in bozza; nessun merge o implementazione autorizzati.
+
+## Avanzamento r2 — 9 dicembre 2026
+Messaggio del responsabile: «confermo le 3 raccomandazioni».
+Registrate A1b/A2a/A3a come preferenze confermate, senza approvazione completa.
+Raccomandazioni e alternative originali conservate; gruppi B/C/D aperti.
+Aggiunte proposte B1 etichette e permessi per risorsa, B2 accesso dell'iscritto,
+B3 sezioni note riservate senza esporre risorse private.
+Passaggio di consegne e visibilità storica offerte restano da progettare.
+Branch/PR #11 riutilizzati, main invariato a 6d707a1 durante la verifica.
+Nessun runtime, registro, snapshot approvato o manifest modificato.
+
+Verifica locale r2: npm test 47/47 superati; checkDesign programmatico sul diff
+complessivo documentale senza errori. Nessun test motore MEC-004 o playtest.
+Hash LF proposta r2: 45ea857e9d69bebfed0616e9a95614684e4bfa403d3bc524078df240f8a0d80e.

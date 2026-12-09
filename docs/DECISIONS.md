@@ -98,3 +98,18 @@ Alternative e vincoli in [MEC-004 r1](mechanics/MEC-004-permissions.md);
 Preview APK intermedia candidata, nessuna riduzione della milestone v0.0.3;
 deleghe dinamiche proposte per v0.0.4 come roadmap. Registro proposed, approval null.
 Nessuna modifica a snapshot MEC-002/003, gameplay o parametri già approvati.
+
+## MEC-004 — revisione 2, gruppo A confermato — 2026-12-09
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile immediatamente
+successivo alla presentazione di A1/A2/A3:
+> confermo le 3 raccomandazioni
+
+Preferenze confermate: A1b catalogo esplicito di operazioni con diritti derivati
+da mandato e statuto; A2a unione dei diritti validi con fonti/ambiti separati,
+senza combinare autorità parziali; A3a unità stessa per default, estensione ai
+discendenti solo quando prevista per l'operazione.
+Alternative conservate nella scheda. Nessuna approvazione formale della specifica
+completa, nessun consenso esteso agli altri gruppi o allo scope preview.
+Revisione 2 aggiunge alternative B1 classificazione, B2 iscritti, B3 presentazione
+accessi negati, tutte proposed. Registry MEC-004 proposed e approval null invariati.
+Nessun codice o modifica a MEC-002/003 approvate.

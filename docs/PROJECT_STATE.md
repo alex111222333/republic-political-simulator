@@ -39,3 +39,7 @@ Gruppi A poteri/ambiti, B dati, C procedure/risorse, D cessazione/audit/deleghe.
 Nessuna preferenza di dettaglio o approvazione attribuita al responsabile.
 MEC-004 resta proposed/approval null; preview APK intermedia candidata,
 non completamento della v0.0.3. Nessun codice, APK o playtest nuovo.
+
+MEC-004 r2: confermate le tre preferenze del gruppo A (fonti, cumulo, territorio).
+Gruppo B presentato come alternative proposte; specifica ancora incompleta,
+registry proposed/approval null invariato. Nessuna implementazione autorizzata.

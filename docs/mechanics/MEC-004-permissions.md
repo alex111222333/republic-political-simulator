@@ -1,8 +1,9 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 1 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 2 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Nessuna scelta nuova è attribuita al responsabile; approval resta null.
+Gruppo A confermato come direzione progettuale dal responsabile; gruppi B/C/D aperti.
+Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
 
@@ -37,18 +38,23 @@ e già prevista. Nessun sistema futuro diventa operativo tramite questo document
   appartenere alla direzione non consente di esercitarne individualmente i poteri.
   Procedure elettive/collegiali future restano non eseguibili.
 
-### Gruppo A — origine e combinazione dei poteri (da scegliere)
+### Gruppo A — origine e combinazione dei poteri (preferenze confermate)
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09:
+> confermo le 3 raccomandazioni
+
+Confermate A1b, A2a, A3a come presentate nel messaggio precedente della stessa chat.
+Le alternative sono conservate per tracciabilità. Nessun consenso esteso ai gruppi B/C/D.
 A1. Modello:
 - A1a: permessi fissi per etichetta di ruolo; semplice, ma non rappresenta
   differenze statutarie, unità e cumuli.
-- A1b, raccomandato: catalogo esplicito di azioni/risorse; concessioni derivate
+- A1b, confermato: catalogo esplicito di azioni/risorse; concessioni derivate
   da singoli mandati attivi e regole statutarie tipizzate, mai regole eseguibili libere.
   Ogni concessione conserva fonte e ambito.
 - A1c: linguaggio generale di policy; flessibile, costo e complessità eccessivi ora.
 Non sono alternative ammissibili: controlli solo UI o privilegi del giocatore.
 
 A2. Cumulabilità:
-- A2a, raccomandato: unione delle concessioni valide, ciascuna con il proprio ambito.
+- A2a, confermato: unione delle concessioni valide, ciascuna con il proprio ambito.
   Per ogni operazione deve esistere una concessione completa valida: non assemblare
   permesso finanziario di un mandato con territorio o soglia di un altro.
   Vincoli oggettivi/statutari obbligatori dell'operazione restano applicati a tutti.
@@ -60,7 +66,7 @@ ottiene il permesso finanziario nazionale. Alla cessazione del mandato regionale
 perde solo i diritti derivati da esso. Reggenza non limita diritti autonomi del tesoriere.
 
 A3. Territorio:
-- A3a, raccomandato: unità stessa per default; discendenti soltanto se la regola
+- A3a, confermato: unità stessa per default; discendenti soltanto se la regola
   specifica lo dichiara; nessun accesso ad antenati, rami fratelli o altri partiti.
   Nazionale non significa amministratore universale. Gerarchia geografica,
   parent organizzativo sparso e autorità statutaria sono distinti.
@@ -87,6 +93,41 @@ Nessun successore acquisisce automaticamente la conoscenza privata del predecess
 La visibilità degli incarichi pubblici non rende pubbliche offerte rifiutate.
 Whitelist interna della reggenza ancora da enumerare; non inventare dossier o
 azioni per dare contenuto al potere di continuità amministrativa.
+
+
+#### Alternative del gruppo B — nuove proposte, nessuna scelta confermata
+B1. Classificazione dell'informazione:
+- B1a, raccomandata: pubblico, interno e riservato come etichette descrittive;
+  ogni accesso non pubblico richiede una regola per risorsa, destinatari e ambito.
+  Dati propri restano un diritto distinto, non un livello superiore.
+- B1b: soli campi pubblici e permessi specifici senza etichette intermedie;
+  stessa precisione possibile, ma spiegazioni UI e revisione matrice meno immediate.
+Nessuna delle due consente accesso globale attraverso un generico livello di segretezza.
+
+B2. Accesso dell'iscritto ordinario:
+- B2a, raccomandata per la preview: dati pubblici, dati propri e comunicazioni
+  procedurali di cui è destinatario (es. una propria offerta). Nessun accesso
+  generale a finanze o documentazione interna per la sola membership.
+  Eventuali nuove categorie condivise con tutti gli iscritti richiedono una regola
+  esplicita nella matrice; non creare contenuti o archivi fittizi.
+- B2b: aggiungere già una categoria interna comune agli iscritti.
+  Occorre elencare subito dati reali, ambiti e destinatari: non basta il nome
+  «documentazione interna». Maggiore scope senza necessità dimostrata nella preview.
+Il perimetro pubblico e le comunicazioni alle parti rispettano MEC-002/003.
+
+B3. Presentazione di accessi negati in MEC-007:
+- B3a, raccomandata: per una sezione/risorsa già pubblicamente nota mostrare
+  «Riservato» e una motivazione autorizzata senza valori, conteggi o anteprime.
+  Risorse private la cui esistenza non è autorizzata non vengono enumerate.
+- B3b: nascondere sempre le sezioni non accessibili; interfaccia più breve,
+  ma minore comprensione dei poteri e della progressione negli incarichi.
+Esempio B3a: la sezione Finanze rimane riconoscibile all'iscritto senza saldo,
+mentre l'elenco di offerte altrui non viene mostrato con nomi o contatori.
+In entrambi i casi il motore filtra i dati prima della UI; la scelta è di presentazione.
+
+Dopo B1/B2/B3 restano da chiudere matrice campi/destinatari, accesso storico alle
+offerte, passaggio di consegne e whitelist informativa della reggenza.
+Non si propone di trasferire conoscenza privata da un titolare al successore.
 
 ### Gruppo C — procedure e risorse (da discutere)
 Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione

@@ -31,3 +31,74 @@ MEC-002 Personaggi persistenti: design approvato (revisione 10 con rettifica for
 
 ## Design MEC-003 — 9 dicembre 2026
 Revisione 6 approvata esplicitamente; [specifica](mechanics/MEC-003-organization.md) e [registro](mechanics/registry.json). PR #5 di solo design, integrazione subordinata ai controlli obbligatori. 53 decisioni condivise, organigramma, statuti, mandati, nomine dirette, rifiuto e reggenza limitata. MEC-008 proposed per v0.0.4. Nessuna implementazione, test della meccanica o playtest attestati; versione 0.0.2 invariata.
+
+## Design MEC-004 — 9 dicembre 2026
+Avviata proposta r1 nel branch design/MEC-004-permissions dal main 6d707a1.
+[Specifica aperta](mechanics/MEC-004-permissions.md) e [analisi](design/MEC-004-review.md).
+Gruppi A poteri/ambiti, B dati, C procedure/risorse, D cessazione/audit/deleghe.
+Nessuna preferenza di dettaglio o approvazione attribuita al responsabile.
+MEC-004 resta proposed/approval null; preview APK intermedia candidata,
+non completamento della v0.0.3. Nessun codice, APK o playtest nuovo.
+
+MEC-004 r2: confermate le tre preferenze del gruppo A (fonti, cumulo, territorio).
+Gruppo B presentato come alternative proposte; specifica ancora incompleta,
+registry proposed/approval null invariato. Nessuna implementazione autorizzata.
+
+MEC-004 r3: B1a/B2a/B3a confermate come preferenze; aggiunto raccordo con profili,
+privacy e stime della MEC-002 approvata. Gruppi C/D e dettagli B residui aperti.
+Nessuna implementazione o nuova approvazione completa. MEC-004 proposed, approval null.
+
+MEC-004 r4: confermate B4/B5/B6 su storico personale offerte, archivi della carica
+per il successore e informazioni del reggente. Matrice concreta e gruppi C/D aperti.
+Passaggio fra incarichi incompatibili ancora proposta non confermata.
+Registry proposed/approval null invariato; nessun codice o nuovo playtest.
+
+MEC-004 r5: confermate C1 passaggio unico fra incarichi incompatibili (necessaria
+revisione separata MEC-003), C2 preview consultabile con comandi manuali di carriera
+nel successivo incremento v0.0.3, C3 nominabili per primi ed esclusi consultabili
+con motivo consentito. C su risorse e D ancora aperti; proposed/approval null.
+Nessuna implementazione, modifica snapshot approvati o nuova validazione.
+
+MEC-004 r6: confermate C4/C5/C6 su spese ordinarie, sedi e vacanza dell'autorità.
+Matrice concreta, specifiche pertinenti MEC-001/005 e gruppo D ancora aperti.
+Operazioni successive alla prima preview; nessun costo/soglia/budget approvato qui.
+Registry proposed/approval null invariato, nessuna implementazione o nuovo playtest.
+
+MEC-004 r7: confermate D1/D2/D3 su autorizzazioni pendenti e deleghe future.
+Preferenze A/B/C/D raccolte; matrice concreta, errori/audit, eventi, test e dipendenze
+ancora da completare. Specifica non ancora approvabile; proposed/approval null.
+D2/D3 non introducono deleghe operative v0.0.3. Nessun codice o nuova validazione.
+
+MEC-004 r8: [matrice dei permessi proposta](design/MEC-004-permission-matrix.md)
+con preview/incrementi/futuro distinti e dieci lacune esplicite; nessuna nuova
+approvazione attribuita dalla richiesta di preparazione. Matrice da revisionare,
+meccanica proposed/approval null invariata. Nessun codice, APK o playtest nuovo.
+
+MEC-004 r9/matrice r2: E1/E2/E3 confermate; statuto pubblico, reggente senza
+nuovi documenti interni nella preview, scadenze e successione/reggenza automatiche
+MEC-003 incluse con consenso obbligatorio e policy NPC. Comandi manuali ordinari
+rinviati come C2; Q2/Q3/Q5 chiusi come direzione, non implementati. Proposed/approval null.
+
+MEC-004 r10/matrice r3: F1/F2/F3 confermate su errori senza conseguenze,
+storico sintetico/dettagliato e bozza ripulita conservata in sessione. Q6 visibile
+chiuso, codici e contratto tecnico proposti da revisionare. Nessuna approvazione
+completa o implementazione; registry proposed/approval null invariato.
+
+MEC-004 r11: [contratti e casi limite candidati](design/MEC-004-contracts-preview.md),
+sei contratti T01–T06 e trenta casi K01–K30. Non test del risolutore eseguiti.
+G1 sul perimetro della revisione formale ancora da scegliere; nessuna riduzione
+tacita dello scope o nuova approvazione. Proposed/approval null invariato.
+
+MEC-004 r12 candidata alla revisione formale della preview: G1 A confermata,
+snapshot unico con matrice/contratti/criteri/test, allegati solo lettura/storico.
+[Riepilogo](design/MEC-004-formal-review.md). Nessuna approvazione formale ancora
+attribuita, proposed/approval null invariato. Incrementi futuri non operativi;
+un eventuale stato successivo MEC-004 dovrà riferirsi al perimetro effettivamente
+approvato e implementato, non all'intera futura v0.0.3. Nessun codice/APK nuovo.
+
+## MEC-004 — approvazione formale preview, 9 dicembre 2026
+Revisione 12 approvata dal responsabile: registry approved, evidenza in DECISIONS,
+snapshot/hash immutati. Approvazione limitata alla preview, non agli incrementi
+futuri o all'intera v0.0.3. Nessun codice autorizzativo ancora implementato/testato,
+nessuna nuova UI, APK o playtest. PR #11 design da integrare dopo controlli;
+verificare presenza sul base prima della distinta PR runtime.

@@ -100,3 +100,16 @@ Le diciture «Stato: proposed», «registry.approval resta null», «Registry pr
 
 ## Stato MEC-003 — 2026-12-09
 MEC-003 revisione 6: approved nel registro, evidenza in DECISIONS.md, snapshot immutato. Le diciture proposed/candidate nella scheda descrivono il momento della candidatura. MEC-008 resta proposed (target v0.0.4); approvata solo la pianificazione, non le regole dettagliate della nuova meccanica. Nessuna implementazione o validazione attestata.
+
+## Stato MEC-004 — 2026-12-09 — approvazione revisione 12 preview
+Registro autorevole: approved, per la specifica completa del solo incremento preview.
+Snapshot [MEC-004](MEC-004-permissions.md) al commit
+410dc423414732b8177f855535f51231edeaf903, SHA-256 LF
+adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+Evidenza e citazione reale in DECISIONS.md; fonte chat/turn/messaggio recuperati.
+Le diciture proposed/candidata/approval null interne allo snapshot fotografano
+la candidatura; non riscriverle dopo l'approvazione né alterare hash/checker.
+Nessuna implementazione o test della meccanica/playtest attestati.
+Sedi/spese/ledger/C1/archivi successori/deleghe restano moduli futuri, non autorizzati
+da questa approvazione. Anche gli eventuali stati successivi MEC-004 dovranno
+riferirsi al perimetro effettivamente approvato, non all'intera futura v0.0.3.

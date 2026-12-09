@@ -1,13 +1,17 @@
-import {biographyPractice, validateBiography} from './character-biography.mjs';
+import {baseEducationBiography, biographyPractice, validateBiography} from './character-biography.mjs';
 import {CHARACTER_CATALOG} from './character-catalogs.mjs';
 import {reconstructInitialEconomy} from './character-economy.mjs';
 import {appendCharacterIdentity, createCharacterStore, validatePersonality} from './characters.mjs';
-import {createInitialOrganization} from './organization-scenario.mjs';
+import {ageOn, addCalendarYears} from './dates.mjs';
+import {createInitialOrganization, initialOrganizationCatalog} from './organization-scenario.mjs';
+import {projectPersonalDetails} from './preview-projections.mjs';
 
 const INVALID = {status: 'invalid', reasonCode: 'INVALID_INPUT'};
 const INACTIVE = {status: 'unavailable', reasonCode: 'NOT_AVAILABLE'};
 const fields = (value, names) => value && typeof value === 'object' && !Array.isArray(value) &&
   Object.keys(value).every(key => names.includes(key));
+const PERSONAL_FIELDS = ['identity','periods','financeInputs','personality','ideology'];
+const IDENTITY_FIELDS = ['name','birthDate','birthplaceId','residenceId'];
 
 export function previewCreationCatalogs(activeWorld) {
   return activeWorld ? INACTIVE : {status: 'allowed', value: CHARACTER_CATALOG};
@@ -23,9 +27,8 @@ function ideologyFromDraft(draft) {
 
 function buildPlayer(config, draft) {
   const {identity, periods, financeInputs, personality, ideology} = draft;
-  if (!fields(identity, ['name','birthDate','birthplaceId','residenceId']) || !Array.isArray(periods)) return null;
-  const store = appendCharacterIdentity(createCharacterStore(config.worldId, config.worldSeed),
-    {...identity, createdAt: config.createdAt}, {controlled: true});
+  const store = draftIdentity(config, identity);
+  if (!store || !Array.isArray(periods)) return null;
   const character = store.characters[0];
   const biography = {characterId: character.characterId, catalogVersion: character.catalogVersion, periods};
   const verified = validateBiography(character, biography);
@@ -41,24 +44,72 @@ function buildPlayer(config, draft) {
     finances, employment: employments}};
 }
 
-// The session supplies the scenario, creation date and world seed outside the draft.
-// Evaluating a draft never publishes identities or generates the scenario roster.
-export function evaluatePreviewDraft(activeWorld, config, draft) {
-  if (!fields(draft, ['identity','periods','financeInputs','personality','ideology','player','founding']) ||
-    !fields(draft.player, ['role','partyId']) || (draft.founding && !fields(draft.founding, ['name','budget','presetId','statute']))) return INVALID;
-  if (activeWorld) return INACTIVE;
+function draftIdentity(config, identity) {
+  if (!fields(identity, IDENTITY_FIELDS)) return null;
+  const {places} = initialOrganizationCatalog();
+  if (![identity.birthplaceId, identity.residenceId].every(id => places.some(place => place.id === id))) return null;
+  return appendCharacterIdentity(createCharacterStore(config.worldId, config.worldSeed),
+    {...identity, createdAt: config.createdAt}, {controlled: true});
+}
+
+function evaluateSetup(callback) {
   try {
-    return buildPlayer(config, draft) ? {status: 'allowed'} : INVALID;
+    return callback();
   } catch (error) {
     if (!(error instanceof Error) || !/^(Invalid|Missing|Value out of range|Date before birth|Date out of range)/.test(error.message)) throw error;
     return INVALID;
   }
 }
 
+// School reconstruction uses the same dates/catalogue as the final validator.
+export function readDraftSchoolPeriods(activeWorld, config, identity, diplomaId = null) {
+  if (activeWorld) return INACTIVE;
+  return evaluateSetup(() => {
+    const store = draftIdentity(config, identity);
+    if (!store) return INVALID;
+    const {birthDate} = store.characters[0];
+    return {status: 'allowed', value: {periods: baseEducationBiography(store.characters[0], diplomaId).periods,
+      adulthood: addCalendarYears(birthDate, 18)}};
+  });
+}
+
+export function readCharacterDraftSummary(activeWorld, config, draft) {
+  if (activeWorld) return INACTIVE;
+  if (!fields(draft, PERSONAL_FIELDS)) return INVALID;
+  return evaluateSetup(() => {
+    const player = buildPlayer(config, draft);
+    if (!player) return INVALID;
+    const {name, birthDate, birthplaceId, residenceId, catalogVersion, createdAt} = player.store.characters[0];
+    return {status: 'allowed', value: {referenceDate: createdAt, catalogVersion,
+      identity: {name, birthDate, birthplaceId, residenceId, age: ageOn(birthDate, createdAt)},
+      ...projectPersonalDetails(player.profile)}};
+  });
+}
+
+export function readSetupContext(activeWorld, config) {
+  if (activeWorld) return INACTIVE;
+  return {status: 'allowed', value: {referenceDate: config.createdAt, catalogVersion: CHARACTER_CATALOG.version,
+    catalogs: CHARACTER_CATALOG, ...initialOrganizationCatalog()}};
+}
+
+function assessFullDraft(activeWorld, config, draft) {
+  if (!fields(draft, [...PERSONAL_FIELDS,'player','founding']) ||
+    !fields(draft.player, ['role','partyId']) || (draft.founding && !fields(draft.founding, ['name','budget','presetId','statute']))) return INVALID;
+  if (activeWorld) return INACTIVE;
+  return evaluateSetup(() => {
+    const player = buildPlayer(config, draft);
+    return player ? {status: 'allowed', player} : INVALID;
+  });
+}
+
+export function evaluatePreviewDraft(activeWorld, config, draft) {
+  const {status, reasonCode} = assessFullDraft(activeWorld, config, draft);
+  return reasonCode ? {status, reasonCode} : {status};
+}
+
 export function confirmPreviewSetup(activeWorld, config, draft) {
-  const assessment = evaluatePreviewDraft(activeWorld, config, draft);
-  if (assessment.status !== 'allowed') return {...assessment, state: activeWorld};
-  const player = buildPlayer(config, draft);
+  const {status, reasonCode, player} = assessFullDraft(activeWorld, config, draft);
+  if (status !== 'allowed') return {status, reasonCode, state: activeWorld};
   const result = createInitialOrganization(player.store, {createdAt: config.createdAt, names: config.names,
     birthplaceIds: config.birthplaceIds, residenceIds: config.residenceIds, programs: config.programs,
     player: draft.player, founding: draft.founding});

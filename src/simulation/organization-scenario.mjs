@@ -1,22 +1,34 @@
 import {generateInitialNpcRoster} from './character-npcs.mjs';
 import {addCalendarYears, dateDay} from './dates.mjs';
 import {validateOrganization} from './organization.mjs';
-import {createInitialStatute, resolveProcedure} from './statutes.mjs';
-import {createWorld, partyNames} from './world.mjs';
+import {createInitialStatute, resolveProcedure, statutePresetIds} from './statutes.mjs';
+import {availableRoles, createWorld, FOUNDING_BUDGET, partyNames} from './world.mjs';
 
 export const SCENARIO_TERRITORY_VERSION = 'mec003-r6-synthetic';
 const NATIONAL = 'scenario-national';
 const PARTIES = [
-  {partyId: 'uc', presetId: 'leaderistic', counts: [20, 40, 20], vacant: ['organizer']},
-  {partyId: 'psd', presetId: 'collegial', counts: [20, 35, 15], vacant: ['treasurer']},
-  {partyId: 'al', presetId: 'federal', counts: [12, 15, 8], vacant: ['organizer']},
-  {partyId: 'rc', presetId: 'assembly', counts: [1, 1, 0], vacant: ['secretary', 'treasurer']},
+  {partyId: 'uc', presetId: 'leaderistic', counts: [20, 40, 20]},
+  {partyId: 'psd', presetId: 'collegial', counts: [20, 35, 15]},
+  {partyId: 'al', presetId: 'federal', counts: [12, 15, 8]},
+  {partyId: 'rc', presetId: 'assembly', counts: [1, 1, 0]},
 ];
 const LEVELS = ['region', 'province', 'municipality'];
 const topicId = (level, n) => 'scenario-' + level + '-' + String(n).padStart(2, '0');
 const unitIdFor = (partyId, territoryId) => partyId + ':unit:' + territoryId;
 const positionIdFor = (unitId, role) => unitId + ':position:' + role;
 const LEGACY_ROLE = {member: 'Iscritto', secretary: 'Segretario nazionale', treasurer: 'Tesoriere', organizer: 'Responsabile organizzativo'};
+
+function initialRoles(custom, name) {
+  return availableRoles(custom, name).map(label => ({id: Object.keys(LEGACY_ROLE).find(id => LEGACY_ROLE[id] === label), label}));
+}
+
+export function initialOrganizationCatalog() {
+  return {
+    parties: PARTIES.map(({partyId}, index) => ({partyId, label: partyNames[index], roles: initialRoles(false, partyNames[index])})),
+    founding: {partyId: 'founding', roles: initialRoles(true), presets: statutePresetIds(), budget: {...FOUNDING_BUDGET}},
+    places: territoriesForFixture().map(({territoryId: id, level}) => ({id, level, label: id, synthetic: true})),
+  };
+}
 
 function territoriesForFixture() {
   const territories = [{territoryId: NATIONAL, parentTerritoryId: null, level: 'national'}];
@@ -92,7 +104,8 @@ function makeOrganization(store, input) {
   const base = founding
     ? createWorld({custom: true, name: founding.name, budget: founding.budget, role: LEGACY_ROLE[player?.role ?? 'member']})
     : createWorld({custom: false, name: partyNames[0], role: 'Iscritto'});
-  const definitions = PARTIES.map((definition, index) => ({...base.parties[index], ...definition}));
+  const definitions = PARTIES.map((definition, index) => ({...base.parties[index], ...definition,
+    vacant: initialRoles(false, partyNames[index]).map(role => role.id).filter(role => role !== 'member')}));
   if (founding) {
     if (player?.partyId !== 'founding') throw new Error('Invalid founding member');
     definitions.push({...base.parties[4], partyId: 'founding', presetId: founding.presetId,
@@ -107,7 +120,7 @@ function makeOrganization(store, input) {
   const validTerritory = id => territories.some(t => t.territoryId === id);
   if (!(Array.isArray(birthplaceIds) && birthplaceIds.length && birthplaceIds.every(validTerritory)) ||
     !(Array.isArray(residenceIds) && residenceIds.length && residenceIds.every(validTerritory)) ||
-    (controlled && !validTerritory(controlled.residenceId))) throw new Error('Invalid fixture geography');
+    (controlled && ![controlled.residenceId, controlled.birthplaceId].every(validTerritory))) throw new Error('Invalid fixture geography');
   const statutes = definitions.map(party => createInitialStatute(party.partyId, party.presetId, party.settings));
   const units = assembleUnits(definitions, territories);
   const positions = [], plans = [], bodies = assembleBodies(units, statutes);

@@ -1,9 +1,11 @@
 {
   "version": 1,
   "mechanics": [{
-    "id": "MEC-004",
-    "files": ["src/simulation/preview-setup.mjs", "src/simulation/preview-permissions.mjs", "src/simulation/preview-projections.mjs", "src/simulation/organization-timeline.mjs"],
-    "tests": ["tests/preview-permissions.test.mjs"],
-    "docs": ["docs/implementation/MEC-004-preview-permissions.md", "docs/PROJECT_STATE.md"]
+    "id": "MEC-007",
+    "files": ["App.js", "src/preview/Setup.js", "src/preview/Session.js", "src/preview/profile.js", "src/preview/ui.js",
+      "src/simulation/preview-setup.mjs", "src/simulation/preview-projections.mjs", "src/simulation/preview-coordinator.mjs",
+      "src/simulation/organization-scenario.mjs", "src/simulation/statutes.mjs", "src/simulation/world.mjs"],
+    "tests": ["tests/mec007-preview.test.mjs"],
+    "docs": ["docs/implementation/MEC-007-preview-app.md", "docs/PROJECT_STATE.md"]
   }]
 }

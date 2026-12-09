@@ -3,6 +3,7 @@ const secretary = 'Segretario nazionale';
 const treasurer = 'Tesoriere';
 const organizer = 'Responsabile organizzativo';
 const member = 'Iscritto';
+export const FOUNDING_BUDGET = Object.freeze({minimum: 5000, maximum: 25000, defaultValue: 15000});
 const templates = [
   ['Unione Conservatrice',8400000,124000,180,142,[organizer,member]],
   ['Partito Socialdemocratico',6200000,96000,140,112,[treasurer,member]],
@@ -18,10 +19,10 @@ function buildParty(name,cash,members,offices,seats,available,id) {
   return {id,name,cash,members,offices,seats,arrears:0,income:0,expenses:0,
     officers:[secretary,treasurer,organizer].map((role,i)=>({role,name:available.includes(role)?null:names[(id*3+i)%names.length]}))};
 }
-export function createWorld({custom,name,role,budget=15000}) {
+export function createWorld({custom,name,role,budget=FOUNDING_BUDGET.defaultValue}) {
   name=name.trim();
   if(!name||!availableRoles(custom,name).includes(role)) throw new Error('Invalid career');
-  if(custom && (!Number.isInteger(budget)||budget<5000||budget>25000)) throw new Error('Invalid budget');
+  if(custom && (!Number.isInteger(budget)||budget<FOUNDING_BUDGET.minimum||budget>FOUNDING_BUDGET.maximum)) throw new Error('Invalid budget');
   const parties=templates.map((t,id)=>buildParty(...t,id));
   const partyId=custom?parties.length:partyNames.indexOf(name);
   if(custom) parties.push(buildParty(name,budget,100,0,0,[],partyId));

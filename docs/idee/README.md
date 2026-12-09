@@ -12,4 +12,6 @@ Un file per idea, ad esempio `docs/idee/poteri-del-sindaco.md`, con:
 - **Domande aperte:** cosa resta da decidere.
 
 ## Elenco
-Nessuna idea ancora inserita.
+| Idea | Data | Obiettivo indicativo | Stato |
+|---|---|---|---|
+| [Elezione del segretario nazionale e primarie](elezione-segretario.md) | 2026-12-09 | v0.0.5 | da valutare |

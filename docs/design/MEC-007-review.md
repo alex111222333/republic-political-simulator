@@ -1,5 +1,13 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## R5 — conferma delle tre preferenze — 9 dicembre 2026
+Il responsabile risponde «confermo» alla proposta 1A/2A/3A: C01 riepilogo sintetico
+con dettagli, C02 viste già esposte, C03 sessione in memoria. Registrato il consenso
+su queste scelte, senza attribuire approvazione formale all'intera MEC-007.
+Specifica e documento di perimetro allineati; mockup r3 e snapshot approvati invariati.
+Restano G01/G02 prima della revisione completa; nessun codice implementato.
+
+
 ## R4 — confronto e candidato P1 — 9 dicembre 2026
 Richiesta di confronto prima dell'approvazione, non approvazione formale.
 Fonti main 05b1d1816ab461fc310084b3cabbd405def290c0 e PR #9 head 78765bf.

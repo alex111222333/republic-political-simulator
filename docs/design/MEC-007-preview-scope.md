@@ -1,9 +1,27 @@
 # MEC-007 — confronto motore e perimetro della prima preview
 
-9 dicembre 2026. Proposta r4, non approvazione. PR #9 di solo design.
+9 dicembre 2026. Proposta r5 con scelte C01/C02/C03 confermate; non approvazione formale. PR #9 di solo design.
 Motore verificato su main **05b1d1816ab461fc310084b3cabbd405def290c0**;
 head della proposta confrontata **78765bfe7d92b0c5db006de317ee1624ef9b9d97**.
 I vecchi screenshot/r3 restano il riferimento estetico, non il dataset della preview.
+
+## Scelte di direzione confermate — 9 dicembre 2026
+Fonte: continuazione della chat 03 — UI / UX; alla proposta esplicita
+«1A · 2A · 3A» il responsabile risponde «confermo».
+La conferma riguarda le tre preferenze seguenti, non l'approvazione formale della
+specifica completa, dei contratti ancora aperti o dell'implementazione.
+
+| ID | Scelta confermata | Conseguenza per il design |
+|---|---|---|
+| C01 / 1A | Riepilogo sintetico con dettagli espandibili | Prima della conferma mostrare identità, percorso, dieci competenze e condizioni economiche iniziali calcolate dal motore; dettagli di origine accessibili e ritorno ai passi di modifica |
+| C02 / 2A | Dati già esposti dal motore | Card adattate a posti occupati, vacanze, copertura e finanze autorizzate; niente ampliamento degli aggregati pubblici solo per imitare i numeri degli screenshot |
+| C03 / 3A | Preview di sessione in memoria | Nessun salvataggio/caricamento o ripristino promesso; avviso prima di iniziare e conferma prima di abbandonare la sessione |
+
+Per C01 resta da definire il payload G01 senza confermare un mondo in anticipo.
+C02 chiude la scelta sulle statistiche; G02 resta limitato a riferimenti ed etichette
+minime per orchestrare le viste esistenti, senza aggregati o permessi nuovi.
+C03 rinvia la persistenza a MEC-006 senza ridurre lo scope finale della v0.0.3.
+Prossimo lavoro: chiusura progettuale G01/G02, poi revisione completa per approvazione.
 
 ## Esito del confronto
 App.js usa ancora world.mjs e la schermata unica v0.0.2. I nuovi moduli esistono
@@ -78,7 +96,7 @@ Questi punti sono attività di integrazione da specificare e verificare, non
 approvazione implicita di nuove API o autorizzazione a sviluppare nuove regole.
 
 ## Perimetro P1 proposto
-Una **preview di sessione in memoria**, non la v0.0.3 completa. Nessun caricamento,
+Una **preview di sessione in memoria**, scelta C03 confermata; non la v0.0.3 completa. Nessun caricamento,
 salvataggio, ripristino dopo chiusura o migrazione da promettere. Avviso all'avvio
 e conferma all'abbandono della sessione: chiudendo si perde la partita corrente.
 Se si vuole continuità sul dispositivo, MEC-006 diventa prerequisito separato;
@@ -126,7 +144,7 @@ di riepilogo pre-conferma in evaluatePreviewDraft. Non è un test della nuova UI
 Nessun codice UI o del motore modificato, nessun APK/playtest/validazione r4 attestati.
 
 ## Passaggio alla revisione formale
-R4 fissa il candidato P1; r3 rimane riferimento estetico storico. Prima della
-richiesta di approvazione chiudere G01/G02 e confermare la scelta sessione senza
-persistenza e il trattamento dei dati assenti. Poi sottoporre la revisione completa
+R5 registra C01/C02/C03 confermate per P1; r3 rimane riferimento estetico.
+Prima della richiesta di approvazione chiudere i contratti G01/G02 coerentemente
+con queste scelte. Poi sottoporre la revisione completa
 identificata da commit/hash. Nessuna approvazione è dedotta dalla richiesta odierna.

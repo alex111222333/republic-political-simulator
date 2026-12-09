@@ -1,5 +1,11 @@
 # Changelog
 
+## MEC-007 r5 — scelte confermate — 2026-12-09
+- Confermate 1A/2A/3A: riepilogo sintetico espandibile, dati già esposti dal motore,
+  preview in memoria. Specifica ancora proposed; contratti G01/G02 da chiudere.
+- Nessuna modifica a codice, meccaniche approvate, mockup o versione giocabile.
+
+
 ## MEC-007 r4 — candidato prima preview — 2026-12-09
 - Audit del motore main 05b1d18 e confronto con PR #9; perimetro P1 e criteri
   candidati, distinzione fra API disponibili, lacune di integrazione e dati demo.

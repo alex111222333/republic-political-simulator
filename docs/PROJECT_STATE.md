@@ -1,4 +1,9 @@
 # Stato del progetto — 9 dicembre 2026
+
+MEC-007 r5 proposed: il responsabile conferma 1A/2A/3A — riepilogo sintetico
+espandibile, dati già esposti, preview in memoria. G01/G02 da chiudere; nessuna
+approvazione formale della specifica o implementazione. [Scelte e perimetro](design/MEC-007-preview-scope.md).
+
 MEC-007 r4 proposed: confronto PR #9 con main 05b1d18, candidato prima preview di
 sessione, dati/azioni mappati alle API effettive e lacune di integrazione esplicite.
 MEC-004 preview già implementing; non tutte le proiezioni necessarie alla UI sono

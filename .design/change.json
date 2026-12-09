@@ -2,8 +2,8 @@
   "version": 1,
   "mechanics": [{
     "id": "MEC-003",
-    "files": ["src/simulation/organization-scenario.mjs", "src/simulation/statutes.mjs"],
-    "tests": ["tests/organization-scenario.test.mjs"],
-    "docs": ["docs/implementation/MEC-003-initial-organization.md", "docs/PROJECT_STATE.md"]
+    "files": ["src/simulation/organization-scenario.mjs", "src/simulation/organization-timeline.mjs"],
+    "tests": ["tests/organization-timeline.test.mjs"],
+    "docs": ["docs/implementation/MEC-003-regency-calendar.md", "docs/PROJECT_STATE.md"]
   }]
 }

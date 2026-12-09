@@ -139,7 +139,8 @@ function makeOrganization(store, input) {
   const memberships = roster.memberships.map(member => memberRecord(characterIndex.get(member.characterId), member.partyId, createdAt));
   if (controlled) memberships.push(memberRecord(controlled, player.partyId, createdAt));
   const parties = definitions.map(({partyId, name, cash, members, offices, seats, arrears, income, expenses}) =>
-    ({partyId, name, cash, members, offices, seats, arrears, income, expenses}));
+    ({partyId, name, cash, members, offices, seats, arrears, income, expenses,
+      program: programs[partyId] ? [...programs[partyId]] : null}));
   const state = {asOf: createdAt, territoryVersion: SCENARIO_TERRITORY_VERSION, characterStore: roster.store, npcProfiles: roster.records,
     parties, territories, units, positions, memberships, statutes, bodies, appointments: []};
   state.appointments = roster.holderBindings.map(binding => initialAppointment(state, binding, createdAt, 'scenario_initial'));

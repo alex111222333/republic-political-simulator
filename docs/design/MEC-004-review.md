@@ -81,3 +81,18 @@ Nessun runtime, registro, snapshot approvato o manifest modificato.
 Verifica locale r2: npm test 47/47 superati; checkDesign programmatico sul diff
 complessivo documentale senza errori. Nessun test motore MEC-004 o playtest.
 Hash LF proposta r2: 45ea857e9d69bebfed0616e9a95614684e4bfa403d3bc524078df240f8a0d80e.
+
+## Avanzamento r3 — 9 dicembre 2026
+Confermate B1a/B2a/B3a dal responsabile, citazione reale in DECISIONS.
+Richiesto e chiarito il raccordo profili/permessi MEC-002, senza avvio implementazione.
+Rilette su main specifica MEC-002 e note degli incrementi: identità/primitive e
+cataloghi/validazione biografica presenti; economia iniziale, generatore NPC,
+proiezioni/stime e integrazione nell'app ancora mancanti. Il flag published non è
+un'autorizzazione e gli output biographyPractice sono interni.
+Matrice nella scheda distingue vincoli approvati e completamenti candidati.
+Nessuno snapshot MEC-002/003, registro, runtime o checker modificato.
+
+Verifica locale r3: npm test 47/47 superati; controllo strutturale checkDesign
+programmatico sui sei file documentali senza errori. Nessun test motore MEC-004,
+nuova UI, APK o playtest. Hash LF proposta r3:
+63aa2e325ab024fcd471db471fb0df6d1c4da6bbfdedb6dc0c95d2c67ed7be78.

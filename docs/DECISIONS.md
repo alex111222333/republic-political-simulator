@@ -113,3 +113,20 @@ completa, nessun consenso esteso agli altri gruppi o allo scope preview.
 Revisione 2 aggiunge alternative B1 classificazione, B2 iscritti, B3 presentazione
 accessi negati, tutte proposed. Registry MEC-004 proposed e approval null invariati.
 Nessun codice o modifica a MEC-002/003 approvate.
+
+## MEC-004 — revisione 3, gruppo B confermato e raccordo MEC-002 — 2026-12-09
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile:
+> confermo le 3 raccomandazioni e direi di occuparci anche di mec 002 no?
+
+Confermate B1a etichette pubblico/interno/riservato con permessi per risorsa,
+B2a iscritto con dati pubblici/propri e comunicazioni rivolte a lui senza accesso
+interno generale, B3a sezioni note riservate con motivo senza enumerare risorse private.
+Conferma di preferenze, non approvazione formale della specifica completa.
+Alla domanda sull'ambito MEC-002 il responsabile ha selezionato:
+> Coordinare profili e permessi (consigliato)
+
+Aggiunta matrice di raccordo con i vincoli già approvati MEC-002: dati propri,
+campi divulgati NPC, intervalli da evidenze consentite e nessun dato privato nel payload.
+Le chiusure tecniche residue sono proposte da revisionare. Nessuna modifica alla
+specifica/hash approvati MEC-002, nessuna nuova implementazione autorizzata.
+MEC-004 resta proposed/approval null; gruppi C/D e dettagli residui B ancora aperti.

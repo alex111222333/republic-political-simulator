@@ -36,3 +36,6 @@
 
 - MEC-004 r2: registrate le tre preferenze confermate del gruppo A; proposte B1/B2/B3
   sull'accesso alle informazioni. Nessuna approvazione formale o modifica runtime.
+
+- MEC-004 r3: registrate le tre preferenze B confermate; raccordo documentale
+  profili/permessi MEC-002, conservando specifica/hash e implementazione esistenti.

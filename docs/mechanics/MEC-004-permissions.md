@@ -1,8 +1,8 @@
 # MEC-004 — Autorizzazioni operative
 
-Stato: proposed. Target: v0.0.3. Revisione di lavoro 2 — 2026-12-09.
+Stato: proposed. Target: v0.0.3. Revisione di lavoro 3 — 2026-12-09.
 Proposta aperta per gruppi di decisioni, non specifica completa approvabile.
-Gruppo A confermato come direzione progettuale dal responsabile; gruppi B/C/D aperti.
+Gruppi A e B confermati come direzione progettuale dal responsabile; gruppi C/D aperti.
 Non è approvazione formale della specifica completa; approval resta null.
 Base consultato: main 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d.
 Registro autorevole: registry.json. [Analisi e verbale](../design/MEC-004-review.md).
@@ -77,7 +77,7 @@ segretario territoriale quando previsto da MEC-003; non ne deriva il diritto
 a spendere fondi locali. Nel federale l'elezione locale non diventa nomina centrale.
 La matrice concreta azione/ruolo/preset/ambito va ancora definita nel gruppo C.
 
-### Gruppo B — informazioni e privacy (da discutere dopo A)
+### Gruppo B — informazioni e privacy (preferenze confermate)
 Proposta: tre classi operative pubblico, interno per risorsa, riservato per finalità;
 nessun livello numerico globale che sblocchi tutti i dati.
 Accesso proprio separato dai poteri di partito: perdere carica non nasconde il profilo proprio.
@@ -95,9 +95,14 @@ Whitelist interna della reggenza ancora da enumerare; non inventare dossier o
 azioni per dare contenuto al potere di continuità amministrativa.
 
 
-#### Alternative del gruppo B — nuove proposte, nessuna scelta confermata
+#### Scelte del gruppo B — preferenze confermate, alternative conservate
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile del 2026-12-09:
+> confermo le 3 raccomandazioni e direi di occuparci anche di mec 002 no?
+
+Confermate B1a/B2a/B3a come presentate nel messaggio precedente.
+Non è approvazione formale della specifica completa; nessun consenso esteso a C/D.
 B1. Classificazione dell'informazione:
-- B1a, raccomandata: pubblico, interno e riservato come etichette descrittive;
+- B1a, confermata: pubblico, interno e riservato come etichette descrittive;
   ogni accesso non pubblico richiede una regola per risorsa, destinatari e ambito.
   Dati propri restano un diritto distinto, non un livello superiore.
 - B1b: soli campi pubblici e permessi specifici senza etichette intermedie;
@@ -105,7 +110,7 @@ B1. Classificazione dell'informazione:
 Nessuna delle due consente accesso globale attraverso un generico livello di segretezza.
 
 B2. Accesso dell'iscritto ordinario:
-- B2a, raccomandata per la preview: dati pubblici, dati propri e comunicazioni
+- B2a, confermata per la preview: dati pubblici, dati propri e comunicazioni
   procedurali di cui è destinatario (es. una propria offerta). Nessun accesso
   generale a finanze o documentazione interna per la sola membership.
   Eventuali nuove categorie condivise con tutti gli iscritti richiedono una regola
@@ -116,7 +121,7 @@ B2. Accesso dell'iscritto ordinario:
 Il perimetro pubblico e le comunicazioni alle parti rispettano MEC-002/003.
 
 B3. Presentazione di accessi negati in MEC-007:
-- B3a, raccomandata: per una sezione/risorsa già pubblicamente nota mostrare
+- B3a, confermata: per una sezione/risorsa già pubblicamente nota mostrare
   «Riservato» e una motivazione autorizzata senza valori, conteggi o anteprime.
   Risorse private la cui esistenza non è autorizzata non vengono enumerate.
 - B3b: nascondere sempre le sezioni non accessibili; interfaccia più breve,
@@ -128,6 +133,44 @@ In entrambi i casi il motore filtra i dati prima della UI; la scelta è di prese
 Dopo B1/B2/B3 restano da chiudere matrice campi/destinatari, accesso storico alle
 offerte, passaggio di consegne e whitelist informativa della reggenza.
 Non si propone di trasferire conoscenza privata da un titolare al successore.
+
+
+#### Coordinamento con MEC-002 — vincoli approvati e punti ancora aperti
+Il responsabile ha chiarito di voler «Coordinare profili e permessi (consigliato)».
+Si analizza il contratto con MEC-002 senza riaprire la revisione 10 approvata
+e senza avviare implementazione delle parti mancanti.
+
+| Dati del profilo | Vincolo dalla MEC-002 approvata | Responsabilità MEC-004 |
+|---|---|---|
+| Identità pubblica, età e incarichi | Consultabili pubblicamente; storico incarichi pubblico | Proiezione dei soli campi pubblici |
+| Biografia altrui | Solo parti pubblicate; date/ore se dichiarate | Filtro delle evidenze prima del calcolo e della presentazione |
+| Competenze proprie | Valori effettivi e origine consultabili | Accesso proprio, indipendente dalla carica |
+| Competenze altrui | Intervalli conservativi da evidenze divulgate; unknown senza pratica pertinente nota | Non passare valori reali, seed o contributi privati all'osservatore |
+| Personalità e convinzioni private altrui | Nessuna esposizione automatica | Nessuna nuova autorizzazione politica per questi campi nella preview |
+| Finanze personali proprie | Condizioni iniziali distinte da flussi operativi | Profilo proprio; nessuna confusione con fondi del partito |
+| Finanze personali altrui | Private, salvo divulgazione/obbligo effettivo previsto | Nessun accesso generale tramite tesoreria o segreteria |
+
+I flag published della biografia sono metadati interni: non autorizzano a inviare
+alla UI un record completo con parti private. Il validatore cronologico/professionale
+esistente non è un autorizzatore. Competenze, biografia e seed completi restano dati
+interni; la policy NPC può usare i propri dati senza renderli conoscenza di altri.
+A parità di informazioni pubbliche, cambiare seed o skill private del soggetto
+non cambia la stima mostrata, secondo i criteri già approvati MEC-002.
+
+Punti di completamento proposti per la matrice finale, non nuove scelte confermate:
+- Proiezioni distinte per sé/altri, con provenienza delle evidenze e significato
+  esplicito di effettivo/stima/sconosciuto/riservato; separare dati tecnici dal profilo.
+- Definire esattamente il sottoinsieme divulgato nel payload, senza usare i dati
+  privati per completare date/ore mancanti o rendere artificialmente precisa una stima.
+- Dopo perdita carica, rimuovere soltanto gli accessi derivati dal mandato;
+  profilo proprio e dati pubblici restano consultabili secondo le regole valide.
+- Verificare insieme a MEC-007 payload, cache, errori, accessibilità e dettagli,
+  non solo la visibilità grafica dei campi.
+
+Restano da decidere archivi delle offerte, passaggio di consegne e whitelist della
+reggenza; non sono informazioni personali pubbliche per effetto di questa tabella.
+Economia iniziale, generatore NPC e integrazione app ancora mancanti in MEC-002
+non vengono implementati o dichiarati completati da questo coordinamento.
 
 ### Gruppo C — procedure e risorse (da discutere)
 Derivare la matrice nomina/revoca da resolveProcedure MEC-003 e dalla versione

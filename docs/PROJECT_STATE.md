@@ -43,3 +43,7 @@ non completamento della v0.0.3. Nessun codice, APK o playtest nuovo.
 MEC-004 r2: confermate le tre preferenze del gruppo A (fonti, cumulo, territorio).
 Gruppo B presentato come alternative proposte; specifica ancora incompleta,
 registry proposed/approval null invariato. Nessuna implementazione autorizzata.
+
+MEC-004 r3: B1a/B2a/B3a confermate come preferenze; aggiunto raccordo con profili,
+privacy e stime della MEC-002 approvata. Gruppi C/D e dettagli B residui aperti.
+Nessuna implementazione o nuova approvazione completa. MEC-004 proposed, approval null.

@@ -1,5 +1,21 @@
 # Registro decisioni
 
+## MEC-007 r4 — candidato prima preview — 9 dicembre 2026 — Proposta
+Richiesta del responsabile: confrontare PR #9 con il motore attuale e fissare il
+perimetro prima della revisione formale. Audit sul main 05b1d1816ab461fc310084b3cabbd405def290c0:
+MEC-004 r12 è ora implementing, nuove proiezioni/comandi esistono ma App.js non li usa.
+Proposto P1: sessione volatile, sei passi di creazione, cinque tab e consultazione
+autorizzata, +1/+7, eventi e risposta alla propria offerta di reggenza; niente sedi,
+ledger, nomine manuali o dati statistici non esposti. Nessuna riduzione della roadmap
+v0.0.3 completa. Stile r3 preservato, fixture storiche non trasferite alla sessione.
+G01 riepilogo pre-conferma e G02 contesto minimo UI vanno chiusi come contratti prima
+del collegamento; G03 errori generali non inventati, G04 ledger escluso. Scelta
+persistenza/rimozione dati assenti da confermare insieme al candidato completo.
+Alternative: attendere MEC-005/006 oppure mantenere P1 in memoria con limiti espliciti.
+Specifica r4 proposed/approval null; nessun consenso dedotto, codice o approvazione
+MEC-002/003/004 modificati. Confronto in docs/design/MEC-007-preview-scope.md.
+
+
 ## MEC-007 — riferimento visivo r3 — 2026-12-09
 Il responsabile fornisce cinque screenshot delle schermate Home, Partito, Carriera,
 Finanze e Stato nella continuazione UI/UX, con richiesta reale: «voglio che sia così
@@ -39,6 +55,16 @@ Impatto solo documentazione e mockup locale, registry MEC-007 proposed / approva
 Decisioni R1-A/B/C/D da revisionare; nessun consenso dedotto dalla richiesta di lavoro.
 
 ## Note tecniche di implementazione — 2026-12-09
+
+MEC-004 incremento 1: setup atomico con seed del coordinatore, valutazione dal contesto corrente e viste con campi espliciti. Eventi pubblici e mandati usano identificativi indipendenti dalle offerte private. [Implementazione e convenzioni](implementation/MEC-004-preview-permissions.md). Perimetro r12 immutato.
+
+MEC-003 incremento 3: episodi di successione con candidati effettivi e ordine stabile, scadenze e consenso esplicito, eventi con visibilità privata/pubblica. Il tick organizzativo indipendente dall'app è documentato in [MEC-003-regency-calendar](implementation/MEC-003-regency-calendar.md).
+
+MEC-003 incremento 2: la fixture territoriale sintetica è versionata e riusa i valori iniziali dei partiti dal motore esistente. Mandati, appartenenze e persone restano registri distinti. Query e limiti in [MEC-003-initial-organization](implementation/MEC-003-initial-organization.md).
+
+MEC-002 incremento 4: generazione di biografia, finanze e altre caratteristiche NPC con sottosequenze riproducibili. Associazioni del roster separate dalle nomine MEC-003. Convenzioni dei percorsi formativi e dei sostegni in [MEC-002-npc-generation](implementation/MEC-002-npc-generation.md).
+
+MEC-002 incremento 3: economia personale iniziale ricostruita in centesimi e separata dal mondo giocabile. Convenzioni per segmenti, arrotondamento del movimento di consumo, date delle rate e massimo cumulativo dei sussidi in [MEC-002-initial-economy](implementation/MEC-002-initial-economy.md). Snapshot e approvazione invariati.
 
 MEC-002 incremento 2: schema interno esplicito di periodi, validazione condivisa senza correzioni silenziose, cataloghi immutabili con ID testuali, prerequisiti valutati alla data di inizio, contributi causali alla pratica. Scelte di rappresentazione, associazioni materie/professioni e aritmetica civile dei mesi documentate in [MEC-002-biography](implementation/MEC-002-biography.md). Non si aggiungono professioni, titoli, parametri finanziari, poteri o sistemi futuri; snapshot/hash approvati invariati. Finanze e autorizzazioni sono contratti separati ancora da completare. Nessuna nuova approvazione o validazione umana attribuita.
 
@@ -124,3 +150,219 @@ Responsabile: Alessandro Attanasio. Fonte: chat 05 — Political Simulation, app
 > Approvo formalmente MEC-003 revisione 6, commit c775a1b3755926b95e2f512e0443e68ec08a00e8, inclusi i parametri tecnici, i criteri di accettazione e la pianificazione proposta per MEC-008. Registra l'approvazione secondo il Design Approval Gate, mantenendo MEC-008 proposed.
 
 Commit della specifica: c775a1b3755926b95e2f512e0443e68ec08a00e8; SHA-256 UTF-8 normalizzato LF: 61efd78ff1d228a154af766e58ecc0e296045904483277093d4baf0c699c9d3f. Approvati design, parametri, criteri e pianificazione MEC-008; MEC-008 resta proposed con approval null. Le diciture storiche nella scheda MEC-003 restano immutate per preservare il digest; registry.json è autorevole. Nessuna implementazione, test della meccanica o playtest attestati. Merge subordinato ai controlli obbligatori; dipendenze operative da approvare separatamente.
+
+## MEC-004 — avvio revisione 1 — 2026-12-09 — Proposta
+Fonte: richiesta del responsabile nella continuazione di 01 Game_Design (chat
+6b18471c-8d98-83eb-a300-b424f633bdb5): progettare per gruppi, registrare proposte
+come tali, non implementare né approvare autonomamente.
+Nessuna scelta di dettaglio ancora selezionata. Proposte: catalogo tipizzato,
+concessioni da mandati attivi e statuti, unione senza mescolare gli ambiti,
+territorio esplicito, proiezioni filtrate e rivalidazione al commit.
+Alternative e vincoli in [MEC-004 r1](mechanics/MEC-004-permissions.md);
+[verbale](design/MEC-004-review.md). Quattro gruppi A/B/C/D da discutere.
+Preview APK intermedia candidata, nessuna riduzione della milestone v0.0.3;
+deleghe dinamiche proposte per v0.0.4 come roadmap. Registro proposed, approval null.
+Nessuna modifica a snapshot MEC-002/003, gameplay o parametri già approvati.
+
+## MEC-004 — revisione 2, gruppo A confermato — 2026-12-09
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile immediatamente
+successivo alla presentazione di A1/A2/A3:
+> confermo le 3 raccomandazioni
+
+Preferenze confermate: A1b catalogo esplicito di operazioni con diritti derivati
+da mandato e statuto; A2a unione dei diritti validi con fonti/ambiti separati,
+senza combinare autorità parziali; A3a unità stessa per default, estensione ai
+discendenti solo quando prevista per l'operazione.
+Alternative conservate nella scheda. Nessuna approvazione formale della specifica
+completa, nessun consenso esteso agli altri gruppi o allo scope preview.
+Revisione 2 aggiunge alternative B1 classificazione, B2 iscritti, B3 presentazione
+accessi negati, tutte proposed. Registry MEC-004 proposed e approval null invariati.
+Nessun codice o modifica a MEC-002/003 approvate.
+
+## MEC-004 — revisione 3, gruppo B confermato e raccordo MEC-002 — 2026-12-09
+Fonte: continuazione di 01 Game_Design, messaggio del responsabile:
+> confermo le 3 raccomandazioni e direi di occuparci anche di mec 002 no?
+
+Confermate B1a etichette pubblico/interno/riservato con permessi per risorsa,
+B2a iscritto con dati pubblici/propri e comunicazioni rivolte a lui senza accesso
+interno generale, B3a sezioni note riservate con motivo senza enumerare risorse private.
+Conferma di preferenze, non approvazione formale della specifica completa.
+Alla domanda sull'ambito MEC-002 il responsabile ha selezionato:
+> Coordinare profili e permessi (consigliato)
+
+Aggiunta matrice di raccordo con i vincoli già approvati MEC-002: dati propri,
+campi divulgati NPC, intervalli da evidenze consentite e nessun dato privato nel payload.
+Le chiusure tecniche residue sono proposte da revisionare. Nessuna modifica alla
+specifica/hash approvati MEC-002, nessuna nuova implementazione autorizzata.
+MEC-004 resta proposed/approval null; gruppi C/D e dettagli residui B ancora aperti.
+
+## MEC-004 — revisione 4, storico e continuità informativa — 2026-12-09
+Fonte: continuazione di 01 Game_Design. Dopo «allora direi di chiudere prima i tre
+punti sull'accesso alle informazioni», il responsabile risponde alla tabella
+storico personale/passaggio di consegne/reggente:
+> ok confermo
+
+Confermate B4 accesso candidato/proponente ai contenuti ed esiti legittimamente
+comunicati delle proprie offerte anche dopo cessazione, senza poteri residui;
+B5 accesso del successore a documenti/storico pertinenti alla carica con permesso
+esplicito, senza trasferire conoscenza personale o dati privati;
+B6 accessi informativi limitati del reggente, senza finanze/nomine/revoche dalla
+sola reggenza, conservando poteri indipendenti di altri incarichi.
+Matrice campi/risorse/destinatari ancora da enumerare. Conferma di direzione,
+non approvazione completa: registry proposed/approval null invariato.
+La proposta sul passaggio fra incarichi incompatibili resta non confermata;
+eventuale adozione richiede revisione tracciata della MEC pertinente.
+Nessuna modifica agli snapshot MEC-002/003 approvati o al runtime.
+
+## MEC-004 — revisione 5, prime tre scelte C confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle tre
+raccomandazioni e al modulo C1/C2/C3:
+> confermo
+
+C1: passaggio unico da incarichi incompatibili al nuovo, con conservazione dei
+precedenti se un controllo fallisce. Consenso alla direzione di una futura
+revisione separata MEC-003, non approvazione completa né modifica del suo snapshot.
+Policy equivalente NPC e dettagli di transizione ancora da definire.
+C2: prima preview consultabile (creazione, profili, organigramma e nuova UI);
+nomine/revoche/dimissioni manuali nell'incremento successivo della v0.0.3.
+C3: nominabili per primi, opzione per consultare gli esclusi con motivo consentito,
+senza dati privati. Alternative conservate nella scheda.
+Gruppo C ancora aperto su risorse; gruppo D aperto. MEC-004 proposed/approval null.
+Nessuna nuova approvazione completa, implementazione o modifica agli snapshot approvati.
+
+## MEC-004 — revisione 6, finanze e sedi — 2026-12-09
+Fonte: continuazione di 01 Game_Design. Dopo «non mi compaiono riquadri»,
+le tre alternative sono state ripresentate in chat come C4/C5/C6 A/B.
+Risposta del responsabile:
+> confermo consigliate
+
+Confermate C4 A tesoriere autorizza spese ordinarie entro finalità/limiti espliciti;
+C5 A organizzatore propone sede, autorità politica competente approva,
+tesoreria autorizza impegni finanziari; C6 A nuove operazioni bloccate in assenza
+di titolare necessario salvo altra autorità già esplicitamente valida,
+senza sostituto automatico; obblighi già assunti seguono regole contabili.
+Alternative non selezionate conservate nella scheda.
+Non è approvazione di costi, soglie, budget territoriali, nuove supplenze o
+specifiche MEC-001/005 complete. Operazioni successive alla preview consultabile.
+Matrice concreta e gruppo D ancora aperti. Registro proposed/approval null.
+Nessuna modifica agli snapshot approvati, runtime o checker.
+
+## MEC-004 — revisione 7, prime tre scelte D — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile alle
+alternative D1/D2/D3 A/B:
+> tutte scelte consigliati
+
+Confermate D1 A riconferma della nuova autorità competente per autorizzazioni
+pendenti legate al mandato specifico cessato, senza annullare obblighi assunti
+né derogare alle offerte MEC-003; D2 A nessuna subdelega nella prima versione
+futura delle deleghe; D3 A scadenza esplicita, revocabilità, cessazione alla perdita
+della fonte e nessun rinnovo automatico. D2/D3 direzioni v0.0.4, non operativo v0.0.3.
+Alternative conservate nella scheda. Nessuna approvazione completa, costo o durata
+massima delle deleghe attribuiti. Registro MEC-004 proposed/approval null invariato.
+Aggiunto elenco dei completamenti necessari per matrice, errori/audit, eventi,
+casi limite, dipendenze e revisione separata MEC-003. Nessun codice o nuovo playtest.
+
+## MEC-004 — revisione 8, matrice proposta — 2026-12-09
+Fonte: richiesta del responsabile:
+> ok allora procediamo preparando la matrice dei permessi
+
+Preparata matrice P01–P17 preview, O01–O11 carriera successiva, R01–R08 risorse,
+F01–F03 futuro deleghe, fixture e Q1–Q10 punti aperti.
+Distinti vincoli MEC-002/003, preferenze già confermate e precisazioni candidate.
+La richiesta autorizza la preparazione, non approva matrice, schema setup,
+visibilità statuto, whitelist reggenza o processi automatici della preview.
+Specifiche/hash approvati MEC-002/003 e registro invariati, MEC-004 proposed.
+Nessuna nuova scelta attribuita al responsabile né implementazione o APK.
+Prima della revisione formale congelare anche le regole della matrice nello
+snapshot approvato, senza affidarsi a un allegato modificabile fuori hash.
+
+## MEC-004 — revisione 9, E1/E2/E3 preview confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta alle alternative E1/E2/E3:
+> tutte A
+
+E1: statuto e regole organi pubblici anche agli altri partiti, senza archivi interni
+o dati personali degli iscritti. E2: nella prima preview reggente con viste
+organizzative pubbliche previste, senza documenti interni aggiuntivi inventati;
+accessi futuri B6 insieme alle risorse definite. E3: scadenze mandati e
+successione/reggenza automatiche MEC-003 già nella preview, comandi manuali
+di nomina/revoca/dimissione nell'incremento successivo.
+Consenso obbligatorio MEC-003 conservato: P18/P19 per consultare e rispondere
+alla propria offerta statutaria, giocatore libero/NPC policy approvata.
+Non è una nomina manuale libera né nuova regola di assegnazione senza consenso.
+Matrice r2: Q2/Q3/Q5 direzioni chiuse, altre lacune ancora esplicite.
+Nessuna approvazione formale completa; registro proposed/approval null invariato.
+Nessun runtime, snapshot approvato, manifest o checker modificato.
+
+## MEC-004 — revisione 10, F1/F2/F3 confermate — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta alle alternative F1/F2/F3:
+> tutte A
+
+F1: azione non autorizzata bloccata con motivo consentito e senza conseguenze
+nel mondo o storico personale del tentativo. F2: riepilogo breve e dettaglio
+delle operazioni riuscite, nei limiti dell'accesso. F3: blocco al cambiamento
+delle condizioni, bozza ripulita conservata e nuova conferma.
+Il controllo finale era già obbligatorio. Nessuna persistenza dispositivo
+o comando automatico introdotto. Alternative conservate nella scheda.
+Matrice r3 propone codici/errori, ordine privacy e schema dettaglio/bozza:
+precisazioni tecniche da revisionare, non approvate dalla conferma F.
+Preferenza di collaborazione del responsabile: ogni decisione presentata con
+breve esempio concreto di gioco e spiegazione semplice, senza eccessivi dettagli politici.
+Nessuna approvazione completa o implementazione; registry proposed/approval null.
+
+## MEC-004 — revisione 11, contratti e casi limite candidati — 2026-12-09
+Fonte: richiesta del responsabile:
+> ok allora andiamo avanti a capire come consolidare i contratti tecnici e i casi limite della revisione formale
+
+Preparati T01–T06 per contesti/attore, valutazione-proiezione-comando,
+whitelist, tempo/reggenza, errori/doppie conferme/bozze ed eventi/round-trip.
+Trenta casi K01–K30 con risultati attesi e fonti; sono specifiche di test futuri,
+non test motore eseguiti. Contratti tecnici ancora candidati.
+Proposta G1 A: prima revisione formale completa limitata alla preview;
+alternativa G1 B: prima completare tutte le dipendenze MEC-004 v0.0.3.
+Nessuna scelta G1 attribuita alla richiesta. Non approvata un'implementazione
+parziale o una riduzione tacita dello scope. Registro proposed/approval null.
+Normativa matrice/contratti da integrare nello snapshot con hash prima del gate.
+
+## MEC-004 — revisione 12 candidata, G1 A selezionata — 2026-12-09
+Fonte: continuazione di 01 Game_Design, risposta del responsabile a G1:
+> Direi assolutamente di completare comunque la parte A consigliata.
+
+Confermato preparare prima la specifica completa limitata all'incremento preview.
+Consolidati in MEC-004 r12 matrice P01–P19/O06, T01–T06, 14 acceptance criteria,
+30 casi limite e piano test. Allegati precedenti marcati come materiale di
+lettura/storico senza normativa oltre lo snapshot.
+Preparato riepilogo di revisione formale con limiti, dipendenze e percorso gate.
+G1 non è approvazione formale della revisione 12. Registry proposed/approval null.
+Nessuna implementazione o promozione, nessuna modifica a snapshot MEC-002/003.
+Le estensioni future rimangono pianificate, richiederanno approvazioni pertinenti.
+Limite di preview reso esplicito: anche le dimissioni manuali del reggente sono
+rinviate; prima dell'accettazione avviso, scelta libera e cessazioni automatiche
+MEC-003 conservate. Nessun comando di dimissioni introdotto fuori dal catalogo.
+
+## MEC-004 — approvazione formale revisione 12 — 2026-12-09
+Responsabile: Alessandro Attanasio. Fonte recuperata con read_thread:
+chat Codex «Progetta MEC-004 permessi», ID 01a25823-5d42-7e43-951a-491ddce0b335,
+turn 01a25a6c-0a09-7510-9330-d740c34299c3, messaggio utente 01a25a6c-0a71-7c20-85dd-753dd869b596.
+Risposta al messaggio finale della revisione candidata (ID
+msg_02f1dec4ccefde02016b192d54ed0887d291ef9a15b0326257), che indicava
+il commit esatto 410dc423414732b8177f855535f51231edeaf903, il perimetro preview
+e i collegamenti alla specifica e al riepilogo.
+Citazione reale del responsabile:
+> approvo formalmente mec 004 rev 12
+
+Snapshot approvato: docs/mechanics/MEC-004-permissions.md al commit
+410dc423414732b8177f855535f51231edeaf903.
+SHA-256 UTF-8 normalizzato LF:
+adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+Approvazione formale della revisione completa limitata all'incremento preview:
+matrice P01–P19/O06, contratti T01–T06, 14 criteri, 30 casi e piano test.
+Registro MEC-004 approved. Nessuna riscrittura dello snapshot o rettifica formale:
+le diciture proposed/candidata interne descrivono il momento della candidatura
+e restano immutate per preservare integralmente il digest approvato.
+
+Non approvati implicitamente moduli rinviati: sedi, nuove spese/ledger,
+archivi successori, C1 incompatibili e deleghe, né MEC-007/MEC-006 ancora proposte.
+Approvazione non equivale a implementazione, test del risolutore o playtest.
+Versione giocabile ancora 0.0.2. Registrazione in PR #11 di solo design,
+integrazione sul base subordinata a test/CI e controlli richiesti.
+Implementazione solo in PR distinta dopo verifica dell'approvazione sul base.

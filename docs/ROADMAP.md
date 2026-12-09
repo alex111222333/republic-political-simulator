@@ -1,7 +1,24 @@
 # Roadmap
+MEC-007 r4: proposta P1 per la prima preview, consultazione e comandi limitati al
+motore MEC-004 r12 attuale. Setup/calendario/profili/organigramma/statuto/finanze
+nazionali ed eventi autorizzati; sessione senza persistenza proposta, non approvata.
+Riepilogo pre-conferma e contesto pubblico minimo da chiudere. Sedi/ledger/save e
+procedure manuali restano incrementi successivi, criteri finali v0.0.3 invariati.
+[Confronto e criteri](design/MEC-007-preview-scope.md). Nessuna milestone avanzata.
+
 Design 2026-12-09: MEC-007 r1 proposta grafica completa come base di discussione;
 primo mockup shell di navigazione, poi revisione progressiva delle singole schermate.
 Nessuna milestone completata né implementazione autorizzata. [Verbale](design/MEC-007-review.md).
+
+MEC-004 incremento 1: confine del motore preview r12 con setup, proiezioni, calendario e risposta alla propria offerta. 74 test locali superati. Seguono integrazione UI, persistenza e verifica della versione giocabile, dopo le approvazioni pertinenti. [Copertura](implementation/MEC-004-preview-permissions.md).
+
+MEC-003 incremento 3: scadenze, successione e reggenza nel motore puro. 68 test locali superati. Segue MEC-004 revision 12 per la sola preview. [Copertura](implementation/MEC-003-regency-calendar.md).
+
+MEC-003 incremento 2: scenario organizzativo, preset e organi, 64 test locali superati. Prossimo incremento: scadenze e reggenza, in preparazione del motore autorizzativo MEC-004 preview. [Copertura](implementation/MEC-003-initial-organization.md).
+
+MEC-002 incremento 4: generazione NPC e roster iniziale nel motore puro, con 59 test locali superati. Segue lo scenario organizzativo MEC-003. [Copertura](implementation/MEC-002-npc-generation.md).
+
+MEC-002 incremento 3: ricostruzione finanziaria personale iniziale implementata nel motore puro, 55 test locali superati. Prossimo incremento: generazione NPC con validatori biografico ed economico condivisi. [Copertura](implementation/MEC-002-initial-economy.md).
 
 MEC-002 incremento 2, 2026-12-09: cataloghi, scuola e validazione biografica cronologica/professionale implementati nel motore puro, con contributi alle competenze. 47 test locali passati; [copertura e limiti](implementation/MEC-002-biography.md). Prossimo incremento: economia biografica iniziale, poi generazione NPC. v0.0.3 ancora in sviluppo, nessun playtest nuovo o completamento dichiarato.
 
@@ -36,3 +53,42 @@ MEC-002 [Personaggi persistenti](mechanics/MEC-002-characters.md): approved, PR 
 - v0.0.4: [MEC-008](mechanics/MEC-008-political-interactions.md), memoria, motivazioni e reazioni relazionali contestuali, dipendenti da agenda e conoscenza; proposed.
 - v0.0.5: integrazione delle interazioni conosciute nelle future nomine, rivalità e candidature; specifiche da approvare.
 Pianificazione approvata, non implementazione né approvazione automatica di MEC-008. Nessuna penalità fissa per rifiuto.
+
+## Proposta preview intermedia — MEC-004 r1, 2026-12-09
+Da discutere, senza sostituire i criteri v0.0.3: creazione personaggio/NPC,
+organigramma e profili consultabili con permessi reali, nuova UI previa approvazione
+MEC-007, calendario e lettura finanziaria nazionale preservati.
+Nomine/revoche e altre procedure MEC-003 rimangono nello scope v0.0.3 completa;
+matrice di autorità da chiudere. Sedi/ledger/save richiedono MEC pertinenti.
+Deleghe dinamiche restano pianificate v0.0.4; reggenza statutaria distinta.
+[Proposta e dipendenze](mechanics/MEC-004-permissions.md). Nessuna milestone avanzata.
+
+## Direzione preview confermata — MEC-004 C2, 2026-12-09
+Prima preview APK centrata su creazione, profili, organigramma consultabile e nuova UI.
+Nomine dirette, revoche e dimissioni manuali nello stesso scope v0.0.3 ma in un
+incremento successivo alla preview. Specifiche pertinenti, integrazione e test restano
+prerequisiti; non è approvazione formale della MEC-004 completa o completamento milestone.
+C1 richiede revisione separata MEC-003 per il passaggio fra incarichi incompatibili;
+nessuna modifica alla revisione già approvata e nessuna implementazione avviata qui.
+
+## Preview — precisazioni E1/E2/E3 confermate, 2026-12-09
+Statuto pubblico; reggente con sole viste organizzative pubbliche previste, senza
+nuovi documenti interni. Già nella preview scadenze e successione/reggenza automatiche
+MEC-003 con consenso obbligatorio (risposta propria offerta per giocatore, policy NPC).
+Nomine, revoche e dimissioni manuali ordinarie nell'incremento successivo v0.0.3.
+Direzione MEC-004, non approvazione completa, implementazione o milestone validata.
+
+## Prima revisione formale MEC-004 — scelta G1 A, 2026-12-09
+Preparare la revisione completa limitata alla preview: autorizzatore, creazione,
+profili/organigramma/statuto, lettura finanziaria nazionale esistente, calendario,
+scadenze e reggenza con consenso. La candidata r12 non è ancora approvata.
+Comandi manuali di carriera, C1, sedi/spese/ledger, archivi successori e deleghe
+restano negli incrementi futuri con specifiche/revisioni approvate pertinenti.
+La scelta non dichiara completa la milestone v0.0.3 né rimuove i requisiti finali.
+
+## MEC-004 — revisione 12 preview approvata, 2026-12-09
+Approvazione esplicita registrata per il perimetro preview scelto con G1 A.
+Specifica e hash invariati; registro approved. Prima del codice verificare
+integrazione della PR design #11 sul base e dipendenze pertinenti.
+Sedi/nuove spese/ledger/C1/archivi successori/deleghe rimangono incrementi futuri;
+MEC-007/MEC-006 non approvate implicitamente. Nessun completamento v0.0.3 attestato.

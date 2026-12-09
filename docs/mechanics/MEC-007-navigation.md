@@ -1,7 +1,12 @@
 # MEC-007 — Interfaccia a cinque sezioni
 
-Revisione grafica 3 — 2026-12-09 — **proposed**, approval null.
-Base ufficiale main: `5c433be674beebe5d8a0bee3030f47a93c2db30a`.
+Revisione 4 — perimetro prima preview — 2026-12-09 — **proposed**, approval null.
+Base motore verificata: `05b1d1816ab461fc310084b3cabbd405def290c0`.
+La r4 governa il candidato della prima preview. Le sezioni grafiche r1/r2/r3 e la
+visione completa delle cinque schermate restano riferimento estetico/storico o futuro;
+in caso di differenza prevalgono inclusioni, esclusioni, contratti mancanti e criteri P1
+riportati integralmente nella sezione finale. Nessuna approvazione formale richiesta prima
+della chiusura dei punti indicati, nessuna implementazione autorizzata qui.
 Proposta da discutere progressivamente, non autorizza implementazione nell'app.
 Palette, cinque tab e direzione dark restano vincolanti; dettagli aggiuntivi sono proposti.
 
@@ -202,8 +207,10 @@ integrazione runtime futura deve specificare migrazione MEC-006 quando pertinent
 ## Dependencies
 MEC-002 rev.10 rettificata sul base: implementing, hash approvato
 `1c2c81d8e36ea8debaaa2dd4b30fdcbe71d8b32dfa9c9e0c5251e57708fd2982`.
-MEC-003 rev.6 approvata, ora implementing dopo PR #7: incarichi/statuto, hash immutato. MEC-001/004/005/006 proposed:
-sedi/permessi/ledger/save bloccano le operazioni pertinenti. MEC-008 proposta futura.
+MEC-003 rev.6 e MEC-004 rev.12 preview approvate e implementing sul base verificato;
+hash MEC-004 adb4560c5d29b93d6f51571ecb3af7ac54272d4d99659b33813f97dcced50024.
+MEC-001/005/006 proposed: sedi/ledger/save esclusi dal candidato P1; MEC-006 è
+prerequisito se si include persistenza su dispositivo. MEC-008 proposta futura.
 Fonti lette: AGENTS, DESIGN_PRINCIPLES, PROJECT_STATE, ROADMAP, UI_UX_GUIDELINES,
 DECISIONS, DEVELOPMENT_WORKFLOW e mechanics/README al base indicato.
 App.js e src/simulation/world.mjs verificati: schermata unica, calendario 1/7,
@@ -268,3 +275,141 @@ R1-C ordine contenuti delle cinque schermate e profilo contestuale.
 R1-D presentazione editor e statistiche, da esplorare con mockup successivi.
 Nessuna richiesta di progettazione è approvazione formale. Revisione progressiva
 prima di chiedere approvazione dell'intera specifica. Status proposed e approval null.
+
+
+## Perimetro P1 e confronto motore — testo completo candidato r4
+
+Il documento di lettura docs/design/MEC-007-preview-scope.md riproduce il seguente
+confronto; l'approvazione eventuale riguarda questa scheda integrale, non allegati
+mutabili. La scelta del candidato non è consenso del responsabile.
+
+9 dicembre 2026. Proposta r4, non approvazione. PR #9 di solo design.
+Motore verificato su main **05b1d1816ab461fc310084b3cabbd405def290c0**;
+head della proposta confrontata **78765bfe7d92b0c5db006de317ee1624ef9b9d97**.
+I vecchi screenshot/r3 restano il riferimento estetico, non il dataset della preview.
+
+## Esito del confronto
+App.js usa ancora world.mjs e la schermata unica v0.0.2. I nuovi moduli esistono
+nel motore ma non sono integrati nella versione giocabile. MEC-002/003/004 sono
+implementing con snapshot approvati invariati; MEC-007/006/005/001 restano proposed.
+MEC-004 r12 è ora approvata e implementata nel perimetro preview: non è più una
+dipendenza di design assente come risultava nella scheda r3.
+
+Fonti riproducibili al commit verificato:
+- src/simulation/preview-setup.mjs: cataloghi, validazione e conferma atomica.
+- src/simulation/preview-permissions.mjs: valutazione, lettura autorizzata, comandi e refresh bozza.
+- src/simulation/preview-projections.mjs: whitelist effettive delle viste.
+- src/simulation/organization-timeline.mjs: scadenze, offerte, consenso e reggenza.
+- docs/implementation/MEC-004-preview-permissions.md e tests/preview-permissions.test.mjs.
+
+## Matrice fra schermate e fonti effettive
+| Area r3 | Fonte disponibile oggi | Prima preview proposta | Escluso / differenza dal concept |
+|---|---|---|---|
+| Shell | Coordinatore possiede stato corrente; advanceCalendar con days 1/7 | Cinque tab, data simulata, +1/+7, ritorno contestuale | UI non riceve stato grezzo, nessun clock reale o autosalvataggio |
+| Home | organization/coverage, nationalFinances, visibleEvents, ownOffers | Riepilogo autorizzato, posti occupati/vacanti/copertura, eventi visibili e proprie offerte | Niente consenso 0.3%, agenda/notizie inventate, delta mensili o contatori relazioni |
+| Partito | organization: partyId/units/positions/appointments/statistics/asOf | Unità effettive, posti e titolari, mandati, vacanze; copertura e reggenti distinti | La proiezione non contiene name/members/offices/seats; non leggerli dallo stato interno |
+| Statuto | publicStatute: versione, preset, durate, autorità, organi e reggenza | Consultazione pubblica, procedure future dichiarate | Niente riforme, congresso datato fittizio, elezioni o votazioni operative |
+| Sedi | Nessuna proiezione di singole sedi nella preview | Avviso non disponibile / sottosezione disabilitata con motivo | Nessun elenco Milano fittizio, affitto, apertura/chiusura o confusione sede/unità |
+| Carriera propria | ownCharacter: identità/biografia/10 skill/origini/tratti/ideologia/impiego/finanze iniziali | Tutte le dieci skill, dettaglio biografico e condizioni iniziali, incarichi pubblici da organization | Non sette skill definitive; notorietà, relazioni/attività e redditi dinamici esclusi |
+| Profilo NPC | publicCharacter + skillEstimates | Nome/età/incarichi/biografia pubblicata, intervalli con evidence o unknown | Niente nascita completa, luoghi privati, skill vere, tratti, seed, finanze o score NPC |
+| Finanze partito | nationalFinances: cash/arrears/income/expenses/unit/quality/asOf/periodStart | Saldo, arretrati, cumulativi dalla data iniziale, qualità illustrativa dichiarata | Nessun ledger, risultato mensile, transazione o serie temporale; niente filtri 1M/3M/6M/1A |
+| Stato | macroIndicators: gdp 2140 EUR billion, inflation 2.8%, unemployment 7.4%, debtToGdp 136%; period null | Solo quattro card sempre dimostrative, periodo N/D | Niente grafico 2020–27, crescita annua, deficit, pressione fiscale o PIL pro capite non forniti |
+| Società/Parlamento | Nessuna vista o comando pertinente nel catalogo preview | Indicazione funzione futura senza dati fittizi | Nessuna amministrazione dello Stato o meccanica politica nuova |
+| Offerta propria | ownOffers / ownOffer / replyToOwnOffer | Dettaglio, scadenza, accetta/rifiuta; ignorare non invia comando | Nessuna nomina libera, revoca, dimissione o risposta per altri candidati |
+| Eventi | visibleEvents / eventDetails | Lista e dettaglio degli eventi autorizzati, ordine visibile del motore | Nessun conteggio di eventi nascosti, cronaca inventata o transazione finanziaria dedotta |
+
+Le card del concept restano lo stile: se una misura manca, sostituire la misura con
+un indicatore organizzativo già disponibile o rimuoverla. Non mantenere numeri demo
+nella sessione giocabile accanto ai valori del mondo. La sola macroeconomia resta
+dimostrativa perché il relativo endpoint lo dichiara esplicitamente.
+
+## Contratti verificati e limiti da risolvere prima del codice UI
+**G01 — riepilogo pre-conferma.** evaluatePreviewDraft restituisce soltanto status
+(oppure reasonCode), non biografia normalizzata/competenze/finanze calcolate.
+confirmPreviewSetup restituisce status e state al coordinatore solo dopo conferma.
+Non mostrare calcoli come già verificati né confermare segretamente per ottenere
+un'anteprima. Il flusso MEC-002 richiede sei passi e riepilogo delle condizioni
+iniziali: serve una proiezione di valutazione senza pubblicare un mondo, riusando
+gli stessi validatori. È un contratto mancante, non una funzione esistente attestata.
+Prima dell'implementazione definire e revisionare nel dominio il payload consentito;
+nessun cambiamento alle regole MEC-002/004 o al seed. La preview completa di creazione
+non è pronta per essere collegata fino a tale chiusura.
+
+**G02 — contesto pubblico minimo.** Il catalogo di creazione espone CHARACTER_CATALOG,
+non un elenco UI di partiti/ruoli disponibili. La vista organization non contiene
+nome, iscritti, sedi o seggi. Definire nel coordinatore un confine minimo e verificato
+per data corrente, riferimento proprio, etichette scenario/partito, opzioni iniziali
+e associazione ID/etichette, senza inoltrare state/roster/profili privati. Elenchi di
+ruoli non autorizzano la scelta: conferma dal motore. I campi pubblici ulteriori
+eventualmente necessari richiedono revisione del contratto pertinente; la UI non
+allarga da sola la whitelist MEC-004. In assenza di proiezione usare solo gli ID
+pubblici già restituiti e le etichette scenario approvate disponibili al coordinatore.
+Non dichiarare disponibili i conteggi legacy solo perché esistono nello stato interno.
+
+**G03 — errori editor.** Il validatore setup pubblica INVALID_INPUT generale, non
+un elenco strutturato di errori per periodo. Validazioni formali locali aiutano
+l'inserimento, ma non autorizzano il mondo. La prima preview mostra errore generale
+veritiero, conserva input e consente correzione; non attribuisce al motore dettagli
+che non restituisce. Messaggi cronologici specifici richiedono payload consentito
+da definire assieme a G01, non accesso agli errori interni o ai dati degli NPC.
+
+**G04 — dati temporali/contabili.** Non risolvibile con layout: ledger/storico
+finanziario richiede MEC-005; non crearlo in memoria UI per riempire il grafico.
+Nessuna registrazione finanziaria o percentuale mensile nella prima preview.
+
+Questi punti sono attività di integrazione da specificare e verificare, non
+approvazione implicita di nuove API o autorizzazione a sviluppare nuove regole.
+
+## Perimetro P1 proposto
+Una **preview di sessione in memoria**, non la v0.0.3 completa. Nessun caricamento,
+salvataggio, ripristino dopo chiusura o migrazione da promettere. Avviso all'avvio
+e conferma all'abbandono della sessione: chiudendo si perde la partita corrente.
+Se si vuole continuità sul dispositivo, MEC-006 diventa prerequisito separato;
+questa proposta non decide le sue regole né riduce lo scope finale della roadmap.
+
+Percorso: creazione in sei passi → shell a cinque tab → consultazione effettiva →
+calendario +1/+7 → eventuale offerta statutaria propria → risposta → viste aggiornate.
+Editor guidato/avanzato condividono bozza, cataloghi e validatori. Seed dal
+coordinatore, nessun rilancio casuale. Il riepilogo calcolato deve attendere G01.
+Statuto/configurazione di fondazione solo entro schema esistente, non editor di regole libere.
+
+Il coordinatore conserva lo stato interno; le componenti ricevono solo viste e
+esiti pubblicabili. Dopo ogni comando consentito rivalidare e ricaricare tutte le
+viste aperte, eliminare payload riservati in cache, mantenere soltanto richieste
+ancora accessibili con refreshPreviewDraft. La risposta di executePreviewCommand
+contiene state per il coordinatore: non passare l'intero oggetto alle componenti.
+
+Due soli comandi di sessione: advanceCalendar e replyToOwnOffer. Attese locali
+servono solo a prevenire doppio invio, non sono energia/cooldown. Offerta scaduta,
+doppia risposta o perdita requisiti mostrano l'esito reale e nessun successo simulato.
+Reggenza non occupa il posto ordinario e non concede finanze; le finanze dipendono
+da mandato nazionale ordinario segretario/tesoriere dello stesso partito.
+
+## Criteri di accettazione P1
+- Stile r3 conservato; cinque tab, calendario sempre accessibile e ritorno al dettaglio d'origine.
+- Configurazione e sei passi coerenti con MEC-002; G01/G02 risolti con payload verificati prima del collegamento.
+- Profilo proprio a dieci skill; profilo NPC solo whitelist e stime autorizzate; errori senza dati riservati.
+- Finanze con EUR del partito distinti da EUR cent personali; nessuna conversione di stato o somma fra fondi.
+- Cumulativi con periodStart/asOf, condizioni personali etichettate iniziali e forecast non movimenti effettivi.
+- Macro quattro dati demo e periodo N/D; nessun grafico fittizio nella sessione.
+- Organigramma/statuto aggiornati dal motore, copertura e reggenza separate; nessuna nomina manuale.
+- Eventi e offerte proprie visibili senza ID/sequence/conteggi derivati da record privati.
+- +7 coerente con sette +1 a parità di input; scadenze e consenso effettivi, perdita permessi aggiorna subito le viste.
+- Nessun salvataggio promesso; uscita esplicita, limiti della preview dichiarati prima di iniziare.
+- 320/360/390/430, rotazione, testo 200%, tastiera, focus, contrasto e lettore schermo da verificare sulla UI reale.
+- Test del motore, design-check e successivo playtest APK riportati separatamente; build solo quando utile/richiesta.
+
+## Verifiche svolte per il confronto
+Audit ad hoc sulle API effettive con fixture sintetica valida: creazione consentita,
+10 skill proprie, NPC senza skill vere/finanze, finanze RC consentite e UC negate,
+organization priva di name/members, macro quattro valori/period null, ownOffers e
+visibleEvents consultabili; calendario porta 2027-01-01 a 2027-01-08. Nessuna vista
+di riepilogo pre-conferma in evaluatePreviewDraft. Non è un test della nuova UI.
+`npm test` sul motore main verificato: **74/74 pass**, zero fallimenti.
+Nessun codice UI o del motore modificato, nessun APK/playtest/validazione r4 attestati.
+
+## Passaggio alla revisione formale
+R4 fissa il candidato P1; r3 rimane riferimento estetico storico. Prima della
+richiesta di approvazione chiudere G01/G02 e confermare la scelta sessione senza
+persistenza e il trattamento dei dati assenti. Poi sottoporre la revisione completa
+identificata da commit/hash. Nessuna approvazione è dedotta dalla richiesta odierna.

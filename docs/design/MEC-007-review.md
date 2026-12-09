@@ -1,5 +1,21 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## R4 — confronto e candidato P1 — 9 dicembre 2026
+Richiesta di confronto prima dell'approvazione, non approvazione formale.
+Fonti main 05b1d1816ab461fc310084b3cabbd405def290c0 e PR #9 head 78765bf.
+La r3 resta estetica di riferimento; [analisi corrente](MEC-007-preview-scope.md)
+e testo integrale candidato in MEC-007 r4. Nessuna nuova versione di mockup creata.
+Il candidato P1 usa soltanto proiezioni autorizzate, esclude ledger e dati demo
+non macro dalla sessione, include le proprie offerte e calendario MEC-004 r12.
+G01/G02 e scelta della sessione volatile impediscono di presentare già chiusa la
+revisione formale. Non aggirare le lacune leggendo lo stato interno da React Native.
+Conservate tutte le aggiunte UI e gli aggiornamenti di main nei documenti condivisi.
+Nessuna modifica agli snapshot approvati, al motore o alla versione giocabile.
+Audit eseguito sulle API con fixture valida e npm test **74/74 pass**, zero fallimenti;
+nessun test UI, build APK o playtest attestato. checkDesign programmatico sul diff
+di undici file documentali verso main: nessun errore. Nessuna nuova CI remota attestata qui.
+
+
 ## Allineamento del branch UI a main — 9 dicembre 2026
 Richiesta esplicita del responsabile di allineare il branch UI. Main di riferimento:
 6d707a1c6ab5c1d7fd2e7beaa87acef4adcf288d (PR #10, incremento biografie MEC-002).

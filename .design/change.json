@@ -1,9 +1,9 @@
 {
   "version": 1,
   "mechanics": [{
-    "id": "MEC-002",
-    "files": ["src/simulation/character-catalogs.mjs", "src/simulation/character-biography.mjs"],
-    "tests": ["tests/biography.test.mjs"],
-    "docs": ["docs/implementation/MEC-002-biography.md", "docs/PROJECT_STATE.md"]
+    "id": "MEC-004",
+    "files": ["src/simulation/preview-setup.mjs", "src/simulation/preview-permissions.mjs", "src/simulation/preview-projections.mjs", "src/simulation/organization-timeline.mjs"],
+    "tests": ["tests/preview-permissions.test.mjs"],
+    "docs": ["docs/implementation/MEC-004-preview-permissions.md", "docs/PROJECT_STATE.md"]
   }]
 }

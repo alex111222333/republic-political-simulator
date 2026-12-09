@@ -2,6 +2,16 @@
 Attuale: React Native 0.81.5, React 19.1, Expo SDK 54, JavaScript. Android/iOS target, solo Android validato. Node per test. Migrazione TypeScript futura, non obbligatoria ora.
 
 ## Struttura attuale
+`preview-setup.mjs`, `preview-permissions.mjs` e `preview-projections.mjs` formano il confine del motore della preview MEC-004. La presentazione potrà leggere proiezioni autorizzate e invocare soltanto comandi di sessione previsti. [Contratti](implementation/MEC-004-preview-permissions.md).
+
+`organization-timeline.mjs` elabora il giorno organizzativo e la risposta a offerte proprie, con mandati, episodi di vacancy, offerte ed eventi serializzabili. [Contratti](implementation/MEC-003-regency-calendar.md).
+
+`organization-scenario.mjs` compone territori sintetici, posti, titolari e roster NPC in uno scenario atomico. `statutes.mjs` risolve procedure e composizione degli organi tramite i registri. [Contratti](implementation/MEC-003-initial-organization.md).
+
+`character-npcs.mjs` compone i moduli MEC-002 per generare NPC e roster deterministici. Restituisce i riferimenti dei titolari allo scenario organizzativo, con identità e profili conservati separatamente. [Contratto](implementation/MEC-002-npc-generation.md).
+
+`character-economy.mjs` ricostruisce le finanze iniziali da biografia, abitazione, sostegni e prestiti espliciti. Il modulo puro restituisce saldi sintetici, riepiloghi annuali e preventivi con fonti tracciabili. [Contratto](implementation/MEC-002-initial-economy.md).
+
 Incrementi MEC-002: `character-catalogs.mjs` contiene i parametri offline approvati e immutabili; `character-biography.mjs` valida cronologia/professioni e calcola pratica e competenze riusando `characters.mjs` e `dates.mjs`. Sono moduli interni puri, ancora separati dal runtime v0.0.2. Contratto e limiti in [MEC-002-biography](implementation/MEC-002-biography.md); non sostituiscono autorizzazioni, finanze iniziali o salvataggi.
 
 index.js registra app; App.js UI e stato; src/simulation/world.mjs motore puro (createWorld, advanceWorld, availableRoles, canViewFinances, gameDate); career.js regole precedenti; tests/world.test.mjs test Node. package.json e app.json configurazione; .github/workflows/android.yml build manuale Gradle.

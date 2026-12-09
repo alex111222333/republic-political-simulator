@@ -1,5 +1,13 @@
 # Changelog
 
+## MEC-007 r4 — candidato prima preview — 2026-12-09
+- Audit del motore main 05b1d18 e confronto con PR #9; perimetro P1 e criteri
+  candidati, distinzione fra API disponibili, lacune di integrazione e dati demo.
+- Aggiornata la dipendenza MEC-004 preview già implementing; r3 resta riferimento
+  estetico, non dataset di sessione. Nessuna approvazione, codice UI o motore nuovo.
+- 74/74 test del motore eseguiti localmente; nessun APK/playtest attestato.
+
+
 ## Riferimento visivo MEC-007 r3 — 2026-12-09
 - Recuperato il riferimento effettivo tramite cinque screenshot forniti dal responsabile,
   identificati con hash senza pubblicare gli originali; ricostruite le cinque sezioni navigabili.
@@ -22,6 +30,11 @@
 
 
 ## Unreleased — fondazioni v0.0.3
+- MEC-004 incremento 1: setup e permessi della preview nel motore puro, viste autorizzate, calendario +1/+7 e risposte proprie. 74 test locali superati.
+- MEC-003 incremento 3: scadenze, successione statutaria, consenso e reggenza nel motore puro. 68 test locali superati.
+- MEC-003 incremento 2: scenario organizzativo iniziale, quattro preset statutari, composizione degli organi e query d'idoneità. 64 test locali superati.
+- MEC-002 incremento 4: generazione dei profili NPC e del roster con validatori condivisi, 59 test locali superati. Roster ancora da collegare allo scenario organizzativo.
+- MEC-002 incremento 3: ricostruzione di redditi, abitazione, sostegni, prestiti e saldi personali iniziali nel motore puro. 55 test locali superati. Generatore NPC e integrazione applicativa ancora da sviluppare.
 - MEC-002 incremento 2: cataloghi approvati di 16 percorsi e 30 professioni, scuola di base, validazione cronologica/professionale e competenze da periodi validi. 47 test locali superati; finanze biografiche, generatore NPC e UI ancora mancanti. Specifiche/hash e runtime v0.0.2 invariati.
 - MEC-003 incremento 1: validazione strutturale di territori, unità, posti, membership e mandati; query attività, vacanze e copertura con reggenza distinta. 34 test locali superati. Non collegato all'app; statuti, procedure e scenario completo ancora mancanti.
 - MEC-002 incremento 1: identità serializzabili con ID monotoni, seed e substream riproducibili, date UTC, primitive di skill, tratti, ideologia e reddito previsto. Moduli puri non collegati all'app; nessuna meccanica completa o playtest attestato.
@@ -49,3 +62,50 @@
 ## 0.0.1
 - Prototipo Expo con menu, scelta partito e ruolo, dashboard statica e calendario.
 - Test manuale in Expo riuscito.
+
+## Design MEC-004 — 2026-12-09 — proposta
+- Revisione di lavoro 1: analisi vincoli MEC-002/003 e interfaccia candidata MEC-007,
+  alternative per fonti/cumulo/territorio, quattro gruppi di revisione e scope preview.
+- Registro proposed/approval null invariato. Nessun codice, approvazione o APK nuovo.
+
+- MEC-004 r2: registrate le tre preferenze confermate del gruppo A; proposte B1/B2/B3
+  sull'accesso alle informazioni. Nessuna approvazione formale o modifica runtime.
+
+- MEC-004 r3: registrate le tre preferenze B confermate; raccordo documentale
+  profili/permessi MEC-002, conservando specifica/hash e implementazione esistenti.
+
+- MEC-004 r4: registrate le preferenze B4/B5/B6 confermate; proposta sul cambio
+  fra incarichi incompatibili tenuta separata. Nessuna approvazione completa o codice.
+
+- MEC-004 r5: confermate C1/C2/C3 su passaggio unico fra incarichi incompatibili,
+  preview consultabile e lista candidati. C1 richiede revisione separata MEC-003;
+  nessuno snapshot approvato modificato, nessun codice o nuova approvazione completa.
+
+- MEC-004 r6: registrate C4/C5/C6 confermate su autorizzazioni finanziarie, sedi
+  e assenza di supplenza automatica. Parametri economici e matrice concreta aperti;
+  nessuna approvazione completa o modifica runtime.
+
+- MEC-004 r7: registrate D1/D2/D3 confermate; elenco dei punti aperti prima della
+  revisione formale. Deleghe soltanto direzione futura v0.0.4; nessun codice.
+
+- MEC-004 r8: matrice documentale dei permessi, profili/ambiti/condizioni,
+  quattro preset, fixture e punti aperti. Proposta, nessuna implementazione.
+
+- MEC-004 r9/matrice r2: registrate E1/E2/E3 confermate, Q2/Q3/Q5 chiuse come
+  direzione. Statuto pubblico, informazioni reggente e reggenza automatica preview;
+  consenso conservato con P18/P19. Nessuna implementazione o nuova approvazione completa.
+
+- MEC-004 r10/matrice r3: registrate F1/F2/F3 confermate, aggiunti esempi,
+  codici tecnici candidati e casi limite. Nessuna implementazione o nuovo APK.
+
+- MEC-004 r11: contratti preview candidati, trenta casi limite e percorso verso
+  snapshot formale; G1 preview-first/completa ancora proposto. Nessun codice.
+
+- MEC-004 r12 candidata: G1 A selezionata, specifica completa dell'incremento
+  preview in un unico snapshot con 20 righe, sei contratti, 14 criteri e 30 casi.
+  Allegati storici e riepilogo di revisione; nessuna approvazione formale o codice.
+
+## MEC-004 — approvazione formale preview — 2026-12-09
+- Approvata revisione 12 dal responsabile con citazione reale, fonte recuperabile
+  e SHA-256 nel registro; snapshot immutato. Perimetro soltanto preview.
+- Nessuna implementazione, nuovo test del risolutore, APK o playtest attestati.

@@ -1,5 +1,7 @@
 # Stato del progetto — 9 dicembre 2026
 
+Incremento 3 MEC-003: scadenze organizzative e reggenza statutaria con consenso, risposta NPC e storico serializzabile nel motore puro. 68/68 test locali superati. [Copertura](implementation/MEC-003-regency-calendar.md). Prossimo incremento: confine dei permessi e calendario di sessione MEC-004 r12 preview.
+
 Incremento 2 MEC-003: scenario organizzativo sintetico, quattro statuti e organi derivati dagli incarichi. Fixture pre-scelta verificata con 191 unità, 396 posti ordinari e 194 titolari. 64/64 test locali superati. Stato implementing. [Dettagli e limiti](implementation/MEC-003-initial-organization.md). Seguono procedure temporali e reggenza.
 
 Incremento 4 MEC-002: generatore iniziale dei profili NPC e composizione atomica del roster. Tutte le 30 professioni raggiungibili nei test con biografia e copertura economica valide, 59/59 test locali superati. [Copertura](implementation/MEC-002-npc-generation.md). MEC-002 implementing. L'integrazione nello scenario organizzativo prosegue con MEC-003.

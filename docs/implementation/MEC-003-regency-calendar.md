@@ -1,0 +1,7 @@
+# MEC-003 — incremento 3: scadenze e successione statutaria
+
+Base GitHub `97e8252f1e9e533cee9ef74181ce606ceccbd45d`. La revisione 6 è già approvata. Il motore avanza l'organizzazione di un giorno civile per volta. Chiude i mandati alla scadenza, invalida o fa scadere le offerte, genera la prossima offerta statutaria e processa le risposte NPC a offerte precedenti. I riferimenti del mandato originario, la vacancy ordinaria e l'appartenenza vengono rivalidati prima dell'accettazione. Lo score usa i pesi approvati, le ore biografiche iniziali e gli incarichi attivi; rimane interno.
+
+La reggenza è un mandato con consenso su un posto temporaneo separato. Gli episodi conservano un elenco finito dei candidati, l'ordine statutario e il cursore. Un episodio accettato non riparte dopo una cessazione. Le offerte scadono dopo 14 giorni e restano pendenti fino ad allora in assenza di una risposta. La risposta manuale riguarda solo un'offerta propria. I risultati e la causa alimentano gli eventi privati dell'offerta e lo storico pubblico dei mandati, con ID e sequenza serializzabili.
+
+68 test locali superati, inclusi quattro mirati su score, consenso, scadenze, NPC, fallimento atomico, cessazione e replay JSON. Il modulo non cambia `advanceWorld` o l'app. Il collegamento fra calendario di sessione, finanze legacy e proiezioni autorizzate avviene nell'incremento MEC-004. Restano fuori incrementi di nomina, revoca e dimissioni manuali ordinarie.

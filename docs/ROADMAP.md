@@ -1,4 +1,6 @@
 # Roadmap
+MEC-003 incremento 3: scadenze, successione e reggenza nel motore puro. 68 test locali superati. Segue MEC-004 revision 12 per la sola preview. [Copertura](implementation/MEC-003-regency-calendar.md).
+
 MEC-003 incremento 2: scenario organizzativo, preset e organi, 64 test locali superati. Prossimo incremento: scadenze e reggenza, in preparazione del motore autorizzativo MEC-004 preview. [Copertura](implementation/MEC-003-initial-organization.md).
 
 MEC-002 incremento 4: generazione NPC e roster iniziale nel motore puro, con 59 test locali superati. Segue lo scenario organizzativo MEC-003. [Copertura](implementation/MEC-002-npc-generation.md).

@@ -1,5 +1,16 @@
 # Registro delle meccaniche e Design Approval Gate
 
+## Stato MEC-007 — approvazione revisione 6 preview — 2026-12-09
+Registro autorevole: approved. Snapshot docs/mechanics/MEC-007-navigation.md al
+commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535, SHA-256 LF
+a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2.
+Autore/data/fonte e citazione integrale in DECISIONS.md; perimetro prima preview
+con contratti G01/G02. Diciture proposed/approval null interne alla scheda sono
+storiche: non riscriverle dopo l'approvazione né alterare hash/checker.
+Approvazione del design, non implementazione o validazione. PR #9 da integrare
+solo dopo controlli; stessa approvazione già sul base prima del codice distinto.
+
+
 ## Stato implementazione — 2026-12-09
 
 MEC-002 e MEC-003 sono implementing dopo i primi incrementi nelle PR #6 e #7, integrate con test e design-check riusciti. Specifiche e approvazioni immutate. [Copertura MEC-002](../implementation/MEC-002-increments.md) e [copertura MEC-003](../implementation/MEC-003-increments.md) distinguono codice presente, prove e parti mancanti. Non completate né validate nel complesso; versione giocabile 0.0.2 invariata. Le note approved/non implementata sottostanti descrivono gli allineamenti storici precedenti agli incrementi; registry.json resta autorevole.

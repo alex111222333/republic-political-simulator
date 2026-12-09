@@ -1,5 +1,12 @@
 # Changelog
 
+## Approvazione design MEC-007 r6 — 2026-12-09
+- Approvazione esplicita di Alessandro Attanasio del commit cbb99ec registrata con
+  fonte chat/turn/messaggio recuperabile, citazione reale e SHA-256 della specifica.
+- Registro approved; snapshot invariato. Nessuna implementazione, APK o playtest
+  della nuova UI. Integrazione PR design #9 dopo controlli, codice in PR separata.
+
+
 ## MEC-007 r6 — contratti preview candidati — 2026-12-09
 - Specificati G01 riepilogo personale prima della scelta partito e G02 contesti
   minimi setup/sessione, con whitelist, invalidazione e piano dei casi limite.

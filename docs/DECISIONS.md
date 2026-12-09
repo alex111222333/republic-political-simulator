@@ -1,5 +1,23 @@
 # Registro decisioni
 
+## MEC-007 — approvazione formale revisione 6 — 9 dicembre 2026
+Autore: Alessandro Attanasio, responsabile del progetto.
+Fonte recuperabile: codex://threads/01a25802-761f-7e11-b21f-f120e0d9918a (turn 01a25aff-9e28-7780-9654-c495c9d08a12, messaggio utente 01a25aff-9e75-7bb3-bc34-5de96203763b; trascrizione in docs/DECISIONS.md, approvazione formale MEC-007 revisione 6 del 2026-12-09).
+Trascrizione integrale del messaggio del responsabile:
+> Approvo formalmente MEC-007 revisione 6, commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535, con il perimetro della prima preview e i contratti descritti. Registra l’approvazione secondo il Design Approval Gate.
+
+Snapshot approvato: commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535,
+docs/mechanics/MEC-007-navigation.md. SHA-256 UTF-8 con CRLF normalizzati LF:
+a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2.
+Hash verificato prima della registrazione. Nessuna modifica alla scheda approvata:
+le diciture proposed/candidata interne fotografano la candidatura e non prevalgono
+sul registro. Approvati perimetro P1 e contratti della r6: riepilogo espandibile,
+sole viste già esposte, sessione senza persistenza, G01/G02, criteri e piano test.
+Non è approvazione di nuovi sistemi fuori perimetro, implementazione o playtest.
+Registro MEC-007 approved; PR #9 di solo design da integrare dopo controlli,
+verificando poi lo stesso hash sul base prima della distinta PR di codice.
+
+
 ## MEC-007 r6 — contratti G01/G02 candidati — 9 dicembre 2026
 Il responsabile chiede «ok procediamo» dopo la conferma 1A/2A/3A. Richiesta di
 proseguire la progettazione, non approvazione formale. G01: riepilogo della sola bozza

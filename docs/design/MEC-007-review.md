@@ -1,5 +1,16 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## Approvazione formale r6 — 9 dicembre 2026
+Responsabile Alessandro Attanasio approva esplicitamente r6 al commit cbb99ec,
+perimetro prima preview e contratti descritti. Fonte recuperata nel thread
+01a25802-761f-7e11-b21f-f120e0d9918a, turn 01a25aff-9e28-7780-9654-c495c9d08a12,
+user message 01a25aff-9e75-7bb3-bc34-5de96203763b; citazione integrale in DECISIONS.
+Registro approved con SHA-256 LF a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2.
+Specifica e mockup approvati lasciati invariati. Nessun test G01/G02 implementato,
+nessuna nuova UI/APK/playtest attestati. PR #9 solo design da integrare dopo CI;
+verificare poi hash/registro nel base prima di aprire il distinto lavoro di codice.
+
+
 ## R6 — contratti candidati completati — 9 dicembre 2026
 G01/G02 definiti in [documento di lettura](MEC-007-preview-contracts.md) e inclusi
 integralmente nella scheda. Specificati input/output e limiti, assenza di mondo

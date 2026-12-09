@@ -1,5 +1,12 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 revisione 6 approvata formalmente il 9 dicembre 2026 da Alessandro
+Attanasio, perimetro prima preview e contratti inclusi. [Registro](mechanics/registry.json)
+e [citazione originale](DECISIONS.md). Snapshot cbb99ec e hash invariati; nessuna
+implementazione o validazione della nuova UI. PR #9 design da integrare dopo i controlli;
+verificare approvazione sul base prima della distinta PR codice.
+
+
 MEC-007 r6 proposed: contratti G01/G02 specificati per riepilogo personale
 pre-conferma e contesti minimi setup/sessione. C01/C02/C03 confermate; candidata
 alla revisione completa del responsabile, non approvata. Nuove viste ancora da

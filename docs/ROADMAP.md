@@ -1,5 +1,11 @@
 # Roadmap
 
+MEC-007 r6 prima preview: design approvato formalmente, snapshot e hash registrati.
+Comprende scelte 1A/2A/3A e contratti G01/G02, non sviluppo completato o v0.0.3 validata.
+Prima della PR runtime integrare PR #9 design e verificare lo stesso snapshot sul base.
+Persistenza, ledger, gestione sedi e comandi manuali restano fuori da questa preview.
+
+
 MEC-007 r6: chiusura progettuale candidata G01/G02 e piano di verifica dei
 payload, invarianti e casi limite. Prima preview secondo 1A/2A/3A; revisione formale
 poi PR codice distinta. Nessuna milestone avanzata o persistenza anticipata.

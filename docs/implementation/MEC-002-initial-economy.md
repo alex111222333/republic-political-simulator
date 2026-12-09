@@ -1,0 +1,13 @@
+# MEC-002 — incremento 3: economia biografica iniziale
+
+Base GitHub: `3fe8c9981a72a6fc99cc9f0983290855baf50f29`. Revisione 10 rettificata già approvata sul base. Stato della meccanica: implementing.
+
+`reconstructInitialEconomy(character, biography, input, options)` riusa il validatore cronologico e professionale per giocatore e NPC. L'input esplicito contiene periodi di abitazione `{id,type,startDate,endDate}`, sostegni sintetici `{id,type,startDate,endDate,monthlyCents}` e prestiti sintetici `{id,creditor,date,principalCents,installmentCents,termMonths}`. I tipi abitativi sono family, shared e independent. I tipi di sostegno sono family, scholarship e unemployment. Le date dei periodi sono semiaperte e limitate alla finestra dal diciottesimo compleanno alla data scenario. L'abitazione copre l'intera finestra senza sovrapposizioni. I periodi attestati fino alla data scenario forniscono lo stato del preventivo iniziale.
+
+Il reddito usa il catalogo e l'esperienza già maturata all'inizio del mese, con frazione oraria fino a 1 per impiego. Ogni segmento usa i giorni effettivi del relativo mese. Reddito e sostegno sono movimenti per fonte. Le spese essenziali e variabili costituiscono un movimento di consumo, con la componente variabile calcolata sui tassi prima dell'arrotondamento. La somma viene arrotondata half-up e ripartita in spesa essenziale arrotondata e residuo variabile, così il sostegno familiare approvato copre il costo familiare anche nei mesi parziali. I massimali del sostegno si applicano in aggregato per tipo. Per il sussidio si sommano i giorni coperti, con un limite pari ai giorni fino al primo anniversario dall'inizio della prima copertura.
+
+Le rate scadono agli anniversari mensili del prestito e il saldo residuo limita l'ultima rata. Nella stessa data le rate precedono le nuove erogazioni. Capitale e rate sono distinti dai redditi e dai consumi. Un costo o una rata scoperti restituiscono un errore con data e ammanco. L'esito invalido non espone saldi parziali né cambia la biografia, il seed o gli input.
+
+L'esito valido espone liquidità, debito e patrimonio netto in centesimi, preventivo mensile, riepiloghi annuali, segmenti con fonti tracciabili e movimenti dei prestiti. La provenienza `syntheticBiography` identifica una ricostruzione delle condizioni iniziali. Il generatore NPC, l'editor, le proiezioni autorizzate e l'aggancio a `createWorld` restano incrementi successivi. La finanza dei partiti e il runtime 0.0.2 non sono coinvolti.
+
+Otto test mirati coprono mesi parziali e bisestili, insufficienza di liquidità, cambi di orario e abitazione, ammortamento, limiti del credito e dei sostegni, atomicità e determinismo. La suite locale comprende anche le 47 verifiche precedenti.

@@ -2,6 +2,8 @@
 Attuale: React Native 0.81.5, React 19.1, Expo SDK 54, JavaScript. Android/iOS target, solo Android validato. Node per test. Migrazione TypeScript futura, non obbligatoria ora.
 
 ## Struttura attuale
+`character-economy.mjs` ricostruisce le finanze iniziali da biografia, abitazione, sostegni e prestiti espliciti. Il modulo puro restituisce saldi sintetici, riepiloghi annuali e preventivi con fonti tracciabili. [Contratto](implementation/MEC-002-initial-economy.md).
+
 Incrementi MEC-002: `character-catalogs.mjs` contiene i parametri offline approvati e immutabili; `character-biography.mjs` valida cronologia/professioni e calcola pratica e competenze riusando `characters.mjs` e `dates.mjs`. Sono moduli interni puri, ancora separati dal runtime v0.0.2. Contratto e limiti in [MEC-002-biography](implementation/MEC-002-biography.md); non sostituiscono autorizzazioni, finanze iniziali o salvataggi.
 
 index.js registra app; App.js UI e stato; src/simulation/world.mjs motore puro (createWorld, advanceWorld, availableRoles, canViewFinances, gameDate); career.js regole precedenti; tests/world.test.mjs test Node. package.json e app.json configurazione; .github/workflows/android.yml build manuale Gradle.

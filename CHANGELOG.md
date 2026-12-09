@@ -1,5 +1,54 @@
 # Changelog
 
+## Approvazione design MEC-007 r6 — 2026-12-09
+- Approvazione esplicita di Alessandro Attanasio del commit cbb99ec registrata con
+  fonte chat/turn/messaggio recuperabile, citazione reale e SHA-256 della specifica.
+- Registro approved; snapshot invariato. Nessuna implementazione, APK o playtest
+  della nuova UI. Integrazione PR design #9 dopo controlli, codice in PR separata.
+
+
+## MEC-007 r6 — contratti preview candidati — 2026-12-09
+- Specificati G01 riepilogo personale prima della scelta partito e G02 contesti
+  minimi setup/sessione, con whitelist, invalidazione e piano dei casi limite.
+- Contratti inclusi integralmente nella scheda per la revisione formale; proposed,
+  nessuna API nuova implementata, modifica di snapshot approvati o APK.
+
+
+## MEC-007 r5 — scelte confermate — 2026-12-09
+- Confermate 1A/2A/3A: riepilogo sintetico espandibile, dati già esposti dal motore,
+  preview in memoria. Specifica ancora proposed; contratti G01/G02 da chiudere.
+- Nessuna modifica a codice, meccaniche approvate, mockup o versione giocabile.
+
+
+## MEC-007 r4 — candidato prima preview — 2026-12-09
+- Audit del motore main 05b1d18 e confronto con PR #9; perimetro P1 e criteri
+  candidati, distinzione fra API disponibili, lacune di integrazione e dati demo.
+- Aggiornata la dipendenza MEC-004 preview già implementing; r3 resta riferimento
+  estetico, non dataset di sessione. Nessuna approvazione, codice UI o motore nuovo.
+- 74/74 test del motore eseguiti localmente; nessun APK/playtest attestato.
+
+
+## Riferimento visivo MEC-007 r3 — 2026-12-09
+- Recuperato il riferimento effettivo tramite cinque screenshot forniti dal responsabile,
+  identificati con hash senza pubblicare gli originali; ricostruite le cinque sezioni navigabili.
+- Serie grafiche sintetiche e contenuti demo dichiarati, comandi gestionali disabilitati.
+  Mantenute le regole MEC-002/003, inclusa la Direzione nel preset collegiale.
+- Stato proposed; nessuna integrazione nel motore o nuova approvazione meccanica.
+
+
+## Proposta estetica MEC-007 r2 — 2026-12-09
+- Shell rifinita dopo feedback: marchio, gerarchia, card statistiche e profilo,
+  calendario compatto, separatori e selezione tab; palette e flusso preservati.
+- Mockup r1 conservato. R2 proposta senza nuove meccaniche o approvazione formale.
+
+
+## Proposta grafica MEC-007 — 2026-12-09
+- Revisione 1 proposed: design system, componenti, cinque tab, layout, statistiche,
+  editor/profili MEC-002, riservatezza e smartphone. Shell interattiva di design separata dal runtime.
+- Fixture dichiarate e comandi di gioco disabilitati con motivo. Nessuna nuova regola,
+  dipendenza, modifica app/motore o approvazione; revisione progressiva da svolgere.
+
+
 ## Unreleased — fondazioni v0.0.3
 - MEC-004 incremento 1: setup e permessi della preview nel motore puro, viste autorizzate, calendario +1/+7 e risposte proprie. 74 test locali superati.
 - MEC-003 incremento 3: scadenze, successione statutaria, consenso e reggenza nel motore puro. 68 test locali superati.

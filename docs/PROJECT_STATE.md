@@ -1,5 +1,44 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 revisione 6 approvata formalmente il 9 dicembre 2026 da Alessandro
+Attanasio, perimetro prima preview e contratti inclusi. [Registro](mechanics/registry.json)
+e [citazione originale](DECISIONS.md). Snapshot cbb99ec e hash invariati; nessuna
+implementazione o validazione della nuova UI. PR #9 design da integrare dopo i controlli;
+verificare approvazione sul base prima della distinta PR codice.
+
+
+MEC-007 r6 proposed: contratti G01/G02 specificati per riepilogo personale
+pre-conferma e contesti minimi setup/sessione. C01/C02/C03 confermate; candidata
+alla revisione completa del responsabile, non approvata. Nuove viste ancora da
+implementare dopo il gate; nessuna integrazione nell'app.
+
+
+MEC-007 r5 proposed: il responsabile conferma 1A/2A/3A — riepilogo sintetico
+espandibile, dati già esposti, preview in memoria. G01/G02 da chiudere; nessuna
+approvazione formale della specifica o implementazione. [Scelte e perimetro](design/MEC-007-preview-scope.md).
+
+MEC-007 r4 proposed: confronto PR #9 con main 05b1d18, candidato prima preview di
+sessione, dati/azioni mappati alle API effettive e lacune di integrazione esplicite.
+MEC-004 preview già implementing; non tutte le proiezioni necessarie alla UI sono
+ancora disponibili. [Perimetro e punti aperti](design/MEC-007-preview-scope.md).
+74/74 test del motore rieseguiti localmente; nessuna nuova UI, APK o approvazione.
+
+MEC-007 r3 proposed: cinque screenshot originari forniti dal responsabile diventano
+il riferimento visivo della proposta. Ricostruzione navigabile in
+docs/design/MEC-007-shell-r3.html; impronte dei riferimenti in docs/design/references/MEC-007/.
+Nessuna approvazione formale completa, nuova meccanica o integrazione runtime.
+
+Aggiornamento estetico MEC-007: r2 proposed, mockup corrente
+docs/design/MEC-007-shell-r2.html; flusso conservato e veste gestionale rifinita
+dopo feedback. Nessuna approvazione formale o integrazione nell'app.
+
+Aggiornamento design 9 dicembre 2026: MEC-007 revisione grafica 1 proposed sul branch
+design/MEC-007-navigation. [Specifica](mechanics/MEC-007-navigation.md),
+[verbale e limiti](design/MEC-007-review.md), shell interattiva di sola presentazione
+in docs/design/MEC-007-shell-r1.html. Nessuna integrazione nell'app, nuova meccanica,
+approvazione o validazione UI. Revisione progressiva iniziata dalla navigazione.
+
+
 Incremento 1 MEC-004 r12 preview: validazione d'avvio, capacità ed esecuzione nel motore puro, profili e organi proiettati, finanze nazionali autorizzate, calendario +1/+7 e propria offerta di reggenza. 74/74 test locali superati. Stato implementing. [Contratti, copertura e dipendenze](implementation/MEC-004-preview-permissions.md). La versione giocabile è ancora 0.0.2.
 
 Incremento 3 MEC-003: scadenze organizzative e reggenza statutaria con consenso, risposta NPC e storico serializzabile nel motore puro. 68/68 test locali superati. [Copertura](implementation/MEC-003-regency-calendar.md). Prossimo incremento: confine dei permessi e calendario di sessione MEC-004 r12 preview.

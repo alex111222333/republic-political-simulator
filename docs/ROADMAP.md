@@ -1,4 +1,31 @@
 # Roadmap
+
+MEC-007 r6 prima preview: design approvato formalmente, snapshot e hash registrati.
+Comprende scelte 1A/2A/3A e contratti G01/G02, non sviluppo completato o v0.0.3 validata.
+Prima della PR runtime integrare PR #9 design e verificare lo stesso snapshot sul base.
+Persistenza, ledger, gestione sedi e comandi manuali restano fuori da questa preview.
+
+
+MEC-007 r6: chiusura progettuale candidata G01/G02 e piano di verifica dei
+payload, invarianti e casi limite. Prima preview secondo 1A/2A/3A; revisione formale
+poi PR codice distinta. Nessuna milestone avanzata o persistenza anticipata.
+
+
+MEC-007: confermate le scelte 1A/2A/3A della prima preview (riepilogo espandibile,
+sole viste esistenti, sessione senza persistenza). MEC-006 resta incremento separato;
+nessuna milestone completata o modifica ai criteri finali v0.0.3. G01/G02 da definire.
+
+MEC-007 r4: proposta P1 per la prima preview, consultazione e comandi limitati al
+motore MEC-004 r12 attuale. Setup/calendario/profili/organigramma/statuto/finanze
+nazionali ed eventi autorizzati; sessione senza persistenza proposta, non approvata.
+Riepilogo pre-conferma e contesto pubblico minimo da chiudere. Sedi/ledger/save e
+procedure manuali restano incrementi successivi, criteri finali v0.0.3 invariati.
+[Confronto e criteri](design/MEC-007-preview-scope.md). Nessuna milestone avanzata.
+
+Design 2026-12-09: MEC-007 r1 proposta grafica completa come base di discussione;
+primo mockup shell di navigazione, poi revisione progressiva delle singole schermate.
+Nessuna milestone completata né implementazione autorizzata. [Verbale](design/MEC-007-review.md).
+
 MEC-004 incremento 1: confine del motore preview r12 con setup, proiezioni, calendario e risposta alla propria offerta. 74 test locali superati. Seguono integrazione UI, persistenza e verifica della versione giocabile, dopo le approvazioni pertinenti. [Copertura](implementation/MEC-004-preview-permissions.md).
 
 MEC-003 incremento 3: scadenze, successione e reggenza nel motore puro. 68 test locali superati. Segue MEC-004 revision 12 per la sola preview. [Copertura](implementation/MEC-003-regency-calendar.md).

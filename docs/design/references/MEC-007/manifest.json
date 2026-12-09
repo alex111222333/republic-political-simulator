@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "source": "Screenshot forniti dal responsabile nella continuazione della chat UI/UX di MEC-007",
+  "purpose": "Riferimento visivo della proposta r3; non approvazione delle meccaniche o dati del motore",
+  "files": [
+    {
+      "screen": "home",
+      "originalFilename": "codex-clipboard-ab2a5d64-f3e4-46aa-988d-1e0a1bb9702c.png",
+      "sha256": "55cef347fc7fe5c4bf9dd1119d4a3151fb03f6d4752d5176b78cdb0ce4a3b758",
+      "bytes": 68278
+    },
+    {
+      "screen": "partito",
+      "originalFilename": "Screenshot 2026-12-09 012114.png",
+      "sha256": "388370cfbdeafe952d7d2840b0d2ec5118fd55f44c4057ba3b9da6850d99e854",
+      "bytes": 58064
+    },
+    {
+      "screen": "carriera",
+      "originalFilename": "Screenshot 2026-12-09 012125.png",
+      "sha256": "ef7cd591ca02bb59486a41f10b9bb4f302d81e9be5c934aad4a36cf60e9048bc",
+      "bytes": 62930
+    },
+    {
+      "screen": "finanze",
+      "originalFilename": "Screenshot 2026-12-09 012136.png",
+      "sha256": "6b929dc28c33f81c2d93c4fd2bacdaf7e9a24b05d1305a2fad55e6f60ced6a5f",
+      "bytes": 70679
+    },
+    {
+      "screen": "stato",
+      "originalFilename": "Screenshot 2026-12-09 012149.png",
+      "sha256": "d5f1e98c233ce01ad54f8e6f4d9b3e254a2da456f732a0ab0d3451839c54709c",
+      "bytes": 65859
+    }
+  ],
+  "publication": "Originali non pubblicati: restano negli allegati della chat. Manifest di sole impronte e provenienza."
+}

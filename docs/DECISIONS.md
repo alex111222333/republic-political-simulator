@@ -1,4 +1,109 @@
 # Registro decisioni
+
+## MEC-007 — approvazione formale revisione 6 — 9 dicembre 2026
+Autore: Alessandro Attanasio, responsabile del progetto.
+Fonte recuperabile: codex://threads/01a25802-761f-7e11-b21f-f120e0d9918a (turn 01a25aff-9e28-7780-9654-c495c9d08a12, messaggio utente 01a25aff-9e75-7bb3-bc34-5de96203763b; trascrizione in docs/DECISIONS.md, approvazione formale MEC-007 revisione 6 del 2026-12-09).
+Trascrizione integrale del messaggio del responsabile:
+> Approvo formalmente MEC-007 revisione 6, commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535, con il perimetro della prima preview e i contratti descritti. Registra l’approvazione secondo il Design Approval Gate.
+
+Snapshot approvato: commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535,
+docs/mechanics/MEC-007-navigation.md. SHA-256 UTF-8 con CRLF normalizzati LF:
+a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2.
+Hash verificato prima della registrazione. Nessuna modifica alla scheda approvata:
+le diciture proposed/candidata interne fotografano la candidatura e non prevalgono
+sul registro. Approvati perimetro P1 e contratti della r6: riepilogo espandibile,
+sole viste già esposte, sessione senza persistenza, G01/G02, criteri e piano test.
+Non è approvazione di nuovi sistemi fuori perimetro, implementazione o playtest.
+Registro MEC-007 approved; PR #9 di solo design da integrare dopo controlli,
+verificando poi lo stesso hash sul base prima della distinta PR di codice.
+
+
+## MEC-007 r6 — contratti G01/G02 candidati — 9 dicembre 2026
+Il responsabile chiede «ok procediamo» dopo la conferma 1A/2A/3A. Richiesta di
+proseguire la progettazione, non approvazione formale. G01: riepilogo della sola bozza
+personale al passo 5, prima del partito, senza mondo/roster/ID definitivi, stessi
+validatori e seed del coordinatore; conferma atomica al passo 6. G02: opzioni di setup
+e contesto minimo di sessione separati, con ID/label pubblici, data e riferimento
+controllato effettivi; niente aggregati aggiuntivi o stato grezzo. Invalidazione,
+coerenza post-comando e whitelist incluse con piano dei casi limite. Nessuna nuova
+regola politica o finanziaria, nessuna modifica a snapshot approvati. Scheda integrale
+r6 proposed/approval null; contratti specificati, implementazione ancora mancante.
+[Documento di lettura](design/MEC-007-preview-contracts.md).
+
+
+## MEC-007 r5 — scelte C01/C02/C03 confermate — 9 dicembre 2026
+Fonte: continuazione della chat 03 — UI / UX; alla proposta esplicita
+«1A · 2A · 3A» il responsabile risponde «confermo».
+La conferma riguarda le tre preferenze seguenti, non l'approvazione formale della
+specifica completa, dei contratti ancora aperti o dell'implementazione.
+
+| ID | Scelta confermata | Conseguenza per il design |
+|---|---|---|
+| C01 / 1A | Riepilogo sintetico con dettagli espandibili | Prima della conferma mostrare identità, percorso, dieci competenze e condizioni economiche iniziali calcolate dal motore; dettagli di origine accessibili e ritorno ai passi di modifica |
+| C02 / 2A | Dati già esposti dal motore | Card adattate a posti occupati, vacanze, copertura e finanze autorizzate; niente ampliamento degli aggregati pubblici solo per imitare i numeri degli screenshot |
+| C03 / 3A | Preview di sessione in memoria | Nessun salvataggio/caricamento o ripristino promesso; avviso prima di iniziare e conferma prima di abbandonare la sessione |
+
+Per C01 resta da definire il payload G01 senza confermare un mondo in anticipo.
+C02 chiude la scelta sulle statistiche; G02 resta limitato a riferimenti ed etichette
+minime per orchestrare le viste esistenti, senza aggregati o permessi nuovi.
+C03 rinvia la persistenza a MEC-006 senza ridurre lo scope finale della v0.0.3.
+Prossimo lavoro: chiusura progettuale G01/G02, poi revisione completa per approvazione.
+
+
+## MEC-007 r4 — candidato prima preview — 9 dicembre 2026 — Proposta
+Richiesta del responsabile: confrontare PR #9 con il motore attuale e fissare il
+perimetro prima della revisione formale. Audit sul main 05b1d1816ab461fc310084b3cabbd405def290c0:
+MEC-004 r12 è ora implementing, nuove proiezioni/comandi esistono ma App.js non li usa.
+Proposto P1: sessione volatile, sei passi di creazione, cinque tab e consultazione
+autorizzata, +1/+7, eventi e risposta alla propria offerta di reggenza; niente sedi,
+ledger, nomine manuali o dati statistici non esposti. Nessuna riduzione della roadmap
+v0.0.3 completa. Stile r3 preservato, fixture storiche non trasferite alla sessione.
+G01 riepilogo pre-conferma e G02 contesto minimo UI vanno chiusi come contratti prima
+del collegamento; G03 errori generali non inventati, G04 ledger escluso. Scelta
+persistenza/rimozione dati assenti da confermare insieme al candidato completo.
+Alternative: attendere MEC-005/006 oppure mantenere P1 in memoria con limiti espliciti.
+Specifica r4 proposed/approval null; nessun consenso dedotto, codice o approvazione
+MEC-002/003/004 modificati. Confronto in docs/design/MEC-007-preview-scope.md.
+
+
+## MEC-007 — riferimento visivo r3 — 2026-12-09
+Il responsabile fornisce cinque screenshot delle schermate Home, Partito, Carriera,
+Finanze e Stato nella continuazione UI/UX, con richiesta reale: «voglio che sia così
+la ui come nel protitipo che abbiamo fatto insieme».
+Scelta esplicita di riferimento grafico: riprodurre questi screenshot, non reinterpretare
+ulteriormente lo stile delle r1/r2. Provenienza e impronte nel manifest
+docs/design/references/MEC-007/manifest.json. La scelta del riferimento non costituisce
+approvazione formale dell'intera specifica né delle meccaniche illustrate. Registry
+MEC-007 proposed / approval null, nessun effetto sul motore. Specifica r3 e mockup
+navigabile aggiornati; r1/r2 conservati per storia. Differenza necessaria di contenuto:
+preset collegiale usa Direzione, secondo MEC-003, invece del Congresso del vecchio esempio.
+Consenso, notorietà, relazioni, agenda e attività rimangono soltanto demo visive.
+
+
+## MEC-007 — revisione estetica 2 — 2026-12-09 — Proposta
+Feedback del responsabile nella continuazione UI/UX: «il flusso mi può anche andare
+bene ora ma miglioriamo un po l'estetica». Richiesta di rifinitura, nessuna approvazione
+formale. Recuperati i riferimenti testuali del concept in 00_Project_Management
+(chat 6b11895e-8d88-83ea-8f7e-20466a8e45d1, messaggi bbb21db5-b640-4e77-b6a6-ca5417a1394b
+ed e502ab17-ddb5-48f0-8d89-cfd27543da4a). Sorgente grafico integrale non recuperato.
+Proposta: identità visiva più marcata, card compatte, tipografia e sezioni gerarchiche,
+calendario e barra tab rifiniti, mantenendo palette e flusso. Alternativa r1 conservata
+per storia; nessun consenso definitivo dedotto. Scope esclusivamente estetico, stato proposed.
+
+
+## MEC-007 — revisione grafica 1 — 2026-12-09 — Proposta
+Fonte recuperabile della richiesta di progettazione: chat 03 — UI / UX,
+chatgpt-conversation://6b18477d-c0d4-83eb-9e53-fb0794068784, continuazione dedicata a MEC-007.
+Richiesta: sviluppare proposta grafica e mockup progressivi iniziando dalla shell;
+non è approvazione formale. Base main 5c433be674beebe5d8a0bee3030f47a93c2db30a,
+branch design/MEC-007-navigation. Direzione D05 e palette preservate.
+Proposte: calendario superiore, cinque tab inferiori, stack dettagli contestuali,
+token/densità/accessibilità, ordine contenuti e contratti di presentazione in MEC-007 r1.
+Alternative di composizione: una colonna smartphone / due blocchi indipendenti su largo;
+non aggiungere tab o controlli gestionali fittizi. Nessuna modifica alle regole MEC-002/003.
+Impatto solo documentazione e mockup locale, registry MEC-007 proposed / approval null.
+Decisioni R1-A/B/C/D da revisionare; nessun consenso dedotto dalla richiesta di lavoro.
+
 ## Note tecniche di implementazione — 2026-12-09
 
 MEC-004 incremento 1: setup atomico con seed del coordinatore, valutazione dal contesto corrente e viste con campi espliciti. Eventi pubblici e mandati usano identificativi indipendenti dalle offerte private. [Implementazione e convenzioni](implementation/MEC-004-preview-permissions.md). Perimetro r12 immutato.

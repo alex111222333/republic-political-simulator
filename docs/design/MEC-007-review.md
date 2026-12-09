@@ -1,5 +1,37 @@
 # MEC-007 — verbale design r1 — 9 dicembre 2026
 
+## Riferimento effettivo r3 — 9 dicembre 2026
+Il responsabile fornisce le immagini originali e chiede esplicitamente di seguirle.
+Le interpretazioni r1/r2 non sono più il riferimento visivo corrente. Provenienza e
+impronte nel [manifest](references/MEC-007/manifest.json), [mockup r3](MEC-007-shell-r3.html).
+Gli originali restano allegati alla chat. Il controllo automatico ha rifiutato il
+caricamento sul repository pubblico perché manca autorizzazione esplicita a pubblicare
+le immagini dell'utente. Nessun caricamento riuscito, nessun aggiramento: il salvataggio
+di design procede con riferimenti testuali e hash, senza pubblicare i PNG.
+Le immagini sono la fonte grafica, non approvazioni delle meccaniche o dati del motore.
+La r3 riproduce header/calendario/card/tab, contenuti dimostrativi e struttura delle
+cinque sezioni. Sottosezioni Partito, profilo NPC, sezioni Stato e filtri finanziari
+sono interazioni di presentazione. Schermate prive di riferimento rimangono dichiarate
+da progettare. Le serie dei grafici sono sintetiche, con tabella e unità: non sono
+state estratte dal motore o recuperate dai pixel. La serie finanziaria pre-fondazione
+è dichiarata soltanto illustrazione, non storico reale.
+
+Adeguamento necessario ai contenuti approvati: Collegiale → elezione in Direzione
+MEC-003 invece di Congresso nel vecchio esempio. Sette skill del riferimento sono
+una selezione dimostrativa, il modello approvato rimane a dieci. Notorietà/consenso,
+relazioni/attività/agenda non introdotti come meccaniche. Contesto demo segretario,
+quindi finanze visibili solo come fixture; nessuna autenticazione simulata.
+
+Verifiche locali r3: npm test **34/34 pass**; esecuzione con DOM ridotto delle cinque
+destinazioni, sottosezioni Partito/Stato, profilo/ritorno, filtri di periodo: pass.
+Verificati totale entrate 310+600=910, uscite 100+600+390=1090, saldo mensile -180,
+variazione 15000→14820=-1.2%, ultimo incremento PIL sintetico +0.8%.
+Geometria SVG finita nel controllo a larghezza 320 px; non equivale a verifica visiva.
+Nessuna ispezione browser, validazione pixel-perfect, safe area o dispositivo dichiarata.
+checkDesign programmatico sul diff documentale finale: nessun errore. Registry
+MEC-007 sempre proposed / approval null; nessuna attestazione di nuova CI remota.
+
+
 ## Aggiornamento estetico r2 — 9 dicembre 2026
 Feedback: r1 troppo lontana dal concept precedente, flusso accettabile per ora.
 Richiesta di rifinitura, nessuna approvazione formale. [Shell r2 corrente](MEC-007-shell-r2.html),

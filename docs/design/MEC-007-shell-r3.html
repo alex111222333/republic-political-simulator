@@ -1,0 +1,136 @@
+<style>
+#republic-reference{--r-bg:#0d1117;--r-card:#161d26;--r-line:#242c35;--r-text:#e8edf2;--r-muted:#a8a9ae;--r-accent:#7797ba;--r-blue:#243647;--r-positive:#66b99a;--r-negative:#cf8075;background:var(--r-bg);color:var(--r-text);font:14px/1.45 Arial,Helvetica,sans-serif;max-width:736px;margin:0 auto;border:1px solid var(--r-line);border-radius:16px;padding:20px 16px 16px;color-scheme:dark}
+#republic-reference *{box-sizing:border-box}
+#republic-reference button{font:inherit;color:inherit;min-height:44px;background:transparent;border:0;border-radius:6px;padding:8px 12px}
+#republic-reference button:focus-visible,#republic-reference summary:focus-visible{outline:2px solid var(--r-accent);outline-offset:3px}
+#republic-reference button:disabled{cursor:not-allowed}
+#republic-reference header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding-right:90px;position:relative}
+#republic-reference .r-brand{font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.7px}
+#republic-reference .r-subtitle{font-size:12px;color:var(--r-muted);margin-top:3px}
+#republic-reference .r-header-actions{display:flex;gap:2px;position:absolute;right:0;top:4px}
+#republic-reference .r-header-actions button{padding:8px;color:#8793a1;width:36px}
+#republic-reference .r-icon{width:16px;height:16px;flex:none;vertical-align:middle}
+#republic-reference .r-calendar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--r-card);padding:8px;border-radius:8px}
+#republic-reference .r-calendar-date{display:flex;gap:8px;align-items:center;font-size:12px}
+#republic-reference .r-calendar-date .r-icon{color:#8793a1}
+#republic-reference .r-calendar button{font-size:12px;border:1px solid #34475c;padding:8px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+#republic-reference .r-calendar button .r-icon{width:12px;height:12px}
+#republic-reference .r-muted{color:var(--r-muted)}
+#republic-reference .r-demo{color:#94abc1;font-size:11px;margin:8px 0 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#republic-reference .r-section-label{font-size:12px;color:var(--r-muted);margin:14px 0 16px}
+#republic-reference h2{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.5px;margin:0 0 12px}
+#republic-reference h3{font-size:14px;font-weight:600;margin:16px 0 12px}
+#republic-reference p{margin:0 0 12px}
+#republic-reference .r-context{color:var(--r-muted);font-size:13px;margin:0 0 12px}
+#republic-reference .r-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#republic-reference .r-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#republic-reference .r-card{background:var(--r-card);border-radius:8px;padding:12px;min-width:0}
+#republic-reference .r-label{font-size:13px;color:var(--r-muted);margin-bottom:6px}
+#republic-reference .r-value{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#republic-reference .r-change{font-size:12px;margin-top:8px;color:#8793a1}
+#republic-reference .r-positive{color:var(--r-positive)}
+#republic-reference .r-negative{color:var(--r-negative)}
+#republic-reference .r-agenda{display:flex;flex-direction:column;gap:8px}
+#republic-reference .r-agenda-row{display:flex;align-items:center;gap:8px;font-size:13px}
+#republic-reference .r-date-tile{width:56px;min-height:32px;background:var(--r-card);border-radius:6px;color:#9eb8d3;padding:8px;font-size:12px;font-weight:600;flex:none}
+#republic-reference .r-divider{border:0;border-top:1px solid var(--r-line);margin:24px 0}
+#republic-reference .r-news-title{font-size:14px;font-weight:600;margin:2px 0}
+#republic-reference .r-news-body{font-size:13px;color:#8793a1}
+#republic-reference .r-tabs{display:flex;gap:2px;flex-wrap:wrap;margin:12px 0}
+#republic-reference .r-tabs button{font-size:12px;font-weight:600;color:#999aa0;min-height:36px;padding:8px 16px;border-radius:20px}
+#republic-reference .r-tabs button[aria-pressed=true]{background:#2b292a;color:#fff}
+#republic-reference .r-party-identity{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+#republic-reference .r-party-identity h2{font-size:24px;margin:0}
+#republic-reference .r-party-identity .r-context{margin:0}
+#republic-reference .r-monogram{width:58px;height:58px;border-radius:7px;background:#304e43;font-size:36px;display:grid;place-items:center;flex:none;letter-spacing:-1px}
+#republic-reference .r-avatar{width:66px;height:66px;border-radius:7px;background:#243647;color:#9eb8d3;display:grid;place-items:center;flex:none}
+#republic-reference .r-avatar .r-icon{width:30px;height:30px}
+#republic-reference .r-stack{display:flex;flex-direction:column;gap:12px}
+#republic-reference .r-stack .r-label{margin-bottom:0}
+#republic-reference .r-statute-value{font-size:14px;font-weight:600}
+#republic-reference .r-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;font-size:13px}
+#republic-reference .r-row-content{display:flex;gap:8px;align-items:center;min-width:0}
+#republic-reference .r-row-content .r-card{padding:8px;color:var(--r-accent);flex:none}
+#republic-reference .r-row button{border:1px solid #34475c;font-size:12px}
+#republic-reference .r-skill{display:grid;grid-template-columns:100px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:12px;padding:3px 0}
+#republic-reference .r-track{height:5px;background:#283646;border-radius:4px}
+#republic-reference .r-track span{height:5px;display:block;background:var(--r-accent);border-radius:4px}
+#republic-reference .r-skill-number{font-variant-numeric:tabular-nums;text-align:right}
+#republic-reference .r-assignment{display:flex;align-items:center;gap:8px}
+#republic-reference .r-assignment .r-icon{color:var(--r-positive)}
+#republic-reference .r-balance{font-size:36px;line-height:1.2;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin:12px 0}
+#republic-reference .r-chart{display:block;width:100%;height:auto;color:var(--r-accent);overflow:visible}
+#republic-reference .r-chart text{font:12px Arial,Helvetica,sans-serif;fill:#8793a1}
+#republic-reference .r-chart-frame{margin:14px 0 18px}
+#republic-reference .r-transaction{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin:12px 0}
+#republic-reference .r-transaction-icon{border-radius:6px;padding:8px;background:var(--r-card);font-size:14px}
+#republic-reference .r-transaction small{font-size:12px;color:var(--r-muted);display:block}
+#republic-reference .r-amount{font-variant-numeric:tabular-nums;white-space:nowrap}
+#republic-reference .r-lock{display:flex;align-items:center;gap:10px;border:1px solid #34475c;padding:12px;border-radius:8px;margin-top:12px}
+#republic-reference .r-lock .r-icon{color:#8793a1}
+#republic-reference .r-flag{width:36px;height:25px;display:flex;flex:none}
+#republic-reference .r-flag span{flex:1;background:#eee}
+#republic-reference .r-flag span:first-child{background:#279d75}
+#republic-reference .r-flag span:last-child{background:#c8575e}
+#republic-reference .r-bottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-top:1px solid var(--r-line);margin-top:24px;padding-top:20px}
+#republic-reference .r-bottom button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 2px;color:#8793a1;font-size:12px;min-width:0;overflow-wrap:anywhere}
+#republic-reference .r-bottom button[aria-current=page]{background:var(--r-blue);color:var(--r-text)}
+#republic-reference .r-bottom button[aria-current=page] .r-icon{color:#aecce9}
+#republic-reference details{font-size:12px;color:#a8b7c5;margin-top:14px}
+#republic-reference summary{min-height:44px;display:list-item;padding:12px 0}
+#republic-reference table{border-collapse:collapse;width:100%;font-size:12px}
+#republic-reference td,#republic-reference th{text-align:left;padding:6px;border-bottom:1px solid var(--r-line)}
+#republic-reference td:last-child,#republic-reference th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:420px){#republic-reference{padding:16px 12px}#republic-reference h2{font-size:25px}#republic-reference .r-value{font-size:25px}#republic-reference .r-skill{grid-template-columns:90px minmax(0,1fr) 22px}#republic-reference .r-grid-three{gap:6px}#republic-reference .r-grid-three .r-card{padding:10px}#republic-reference .r-balance{font-size:32px}}
+@media(pointer:coarse){#republic-reference .r-tabs button{min-height:44px}#republic-reference .r-header-actions button{width:44px}}
+</style>
+<section id="republic-reference" aria-label="REPUBLIC — ricostruzione del prototipo fornito">
+ <header><div><div class="r-brand">REPUBLIC</div><div class="r-subtitle">POLITICAL SIMULATOR / 0.0.3</div></div><div class="r-header-actions"><button type="button" disabled aria-label="Notifiche non collegate" aria-describedby="rr-disabled"><i class="r-icon" data-lucide="bell" aria-hidden="true"></i></button><button type="button" disabled aria-label="Impostazioni non collegate" aria-describedby="rr-disabled"><i class="r-icon" data-lucide="settings" aria-hidden="true"></i></button></div></header>
+ <div class="r-calendar"><div class="r-calendar-date"><i class="r-icon" data-lucide="calendar-days" aria-hidden="true"></i><div><strong>12 febbraio 2027</strong><div class="r-muted">Venerdì · Settimana 6</div></div></div><button type="button" disabled aria-describedby="rr-disabled"><i class="r-icon" data-lucide="fast-forward" aria-hidden="true"></i>+7G</button></div>
+ <div class="r-demo"><span>PROTOTIPO VISIVO · DATI DIMOSTRATIVI</span><span>R3</span></div>
+ <main id="rr-content" aria-live="polite"></main>
+ <details><summary class="cursor-interaction">Dati di esempio e disponibilità</summary><p>Tutti i valori, persone, eventi, notizie e grafici sono esempi grafici. Non provengono da una partita né da statistiche reali. Lo storico illustrativo non ricostruisce la vita del partito.</p><p id="rr-disabled">Calendario, notifiche, impostazioni e azioni gestionali non collegati. Le sezioni e i dettagli cambiano soltanto questa anteprima.</p><p>Consenso, notorietà, relazioni, attività e agenda non sono resi operativi da questa proposta. Il modello statutario segue MEC-003: nel preset collegiale il segretario è eletto dalla Direzione, procedura futura. I contenuti storici dello screenshot non modificano le regole approvate.</p></details>
+ <nav class="r-bottom" aria-label="Sezioni principali"><button type="button" class="cursor-interaction" data-page="Home" aria-current="page"><i class="r-icon" data-lucide="house" aria-hidden="true"></i>Home</button><button type="button" class="cursor-interaction" data-page="Partito"><i class="r-icon" data-lucide="users-round" aria-hidden="true"></i>Partito</button><button type="button" class="cursor-interaction" data-page="Carriera"><i class="r-icon" data-lucide="contact-round" aria-hidden="true"></i>Carriera</button><button type="button" class="cursor-interaction" data-page="Finanze"><i class="r-icon" data-lucide="wallet" aria-hidden="true"></i>Finanze</button><button type="button" class="cursor-interaction" data-page="Stato"><i class="r-icon" data-lucide="landmark" aria-hidden="true"></i>Stato</button></nav>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('republic-reference'),main=root.querySelector('#rr-content');
+ let page='Home',partyTab='Statuto',stateTab='Economia',period='6M';
+ const icon=name=>`<i class="r-icon" data-lucide="${name}" aria-hidden="true"></i>`;
+ const metric=(label,value,detail='',cls='')=>`<div class="r-card"><div class="r-label">${label}</div><div class="r-value ${detail?'':cls}">${value}</div>${detail?`<div class="r-change ${cls}">${detail}</div>`:''}</div>`;
+ const tabs=(items,selected,kind)=>`<div class="r-tabs" aria-label="${kind==='party'?'Sezioni del partito':kind==='state'?'Sezioni dello Stato':'Periodo illustrativo'}">${items.map(x=>`<button class="cursor-interaction" type="button" data-${kind}="${x}" aria-pressed="${x===selected}">${x}</button>`).join('')}${kind==='period'?'<button type="button" disabled aria-label="1 anno non disponibile: fixture inferiore a un anno" data-tooltip="Un anno non disponibile nella fixture">1A</button>':''}</div>`;
+ const skills=[['Leadership',32],['Oratoria',45],['Negoziazione',28],['Organizzazione',56],['Economia',31],['Legislazione',24],['Comunicazione',42]];
+ const finance=[['2026-09-01',15000],['2026-09-20',14880],['2026-10-10',15180],['2026-10-30',14700],['2026-11-20',14840],['2026-12-10',14380],['2026-12-30',14650],['2027-01-20',14900],['2027-02-12',14820]];
+ const national=[['2020',1850],['2021',1880],['2022',1950],['2023',1920],['2024',2000],['2025',1970],['2026',2140/1.008],['2027',2140]];
+ function chart(data,type){
+   const cash=type==='cash',w=Math.max(250,(root.clientWidth||736)-34-(cash?0:24)),h=cash?260:230,left=cash?46:0,right=10,top=18,bottom=35,min=cash?14000:1800,max=cash?15500:2160;
+   const x0=cash?Date.parse(data[0][0]):Number(data[0][0]),x1=cash?Date.parse(data.at(-1)[0]):Number(data.at(-1)[0]);
+   const xx=v=>left+((cash?Date.parse(v):Number(v))-x0)/(x1-x0)*(w-left-right),yy=v=>top+(max-v)/(max-min)*(h-top-bottom);
+   const points=data.map(d=>`${xx(d[0]).toFixed(2)},${yy(d[1]).toFixed(2)}`).join(' ');
+   const grid=cash?[14000,14500,15000,15500].map(v=>`<line x1="${left}" x2="${w-right}" y1="${yy(v)}" y2="${yy(v)}" stroke="#34475c" stroke-dasharray="5 6"/><text x="3" y="${yy(v)+5}">${(v/1000).toFixed(1).replace('.',',')}k</text>`).join(''):'';
+   const marks=data.map(d=>`<circle cx="${xx(d[0])}" cy="${yy(d[1])}" r="${cash&&d===data.at(-1)?5:3}" fill="currentColor" data-tooltip="${d[0]} · ${d[1].toLocaleString('it-IT',{maximumFractionDigits:2})} ${cash?'€':'mld €'} · dimostrativo"/>`).join('');
+   return `<div class="r-chart-frame"><svg class="r-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${cash?'Liquidità illustrativa in euro, scala 14.000–15.500':'PIL illustrativo in miliardi di euro, scala 1.800–2.160'}. Dati sintetici nella tabella sottostante."><title>Serie grafica dimostrativa, non storico reale</title>${grid}<polygon points="${left},${h-bottom} ${points} ${w-right},${h-bottom}" fill="currentColor" opacity=".13"/><polyline points="${points}" fill="none" stroke="currentColor" stroke-width="3"/>${marks}<text x="${left}" y="${h-5}">${cash?data[0][0].slice(5,7)==='09'?'SET':data[0][0].slice(8)+'/'+data[0][0].slice(5,7):data[0][0]}</text><text x="${w-right}" y="${h-5}" text-anchor="end">${cash?'12 FEB':data.at(-1)[0]}</text></svg><details><summary class="cursor-interaction">Valori illustrativi · ${cash?'€':'mld €'}</summary><p>Serie sintetica per riprodurre la composizione visiva; non è storico del mondo di gioco.${cash?' Comprende mesi precedenti alla fondazione dimostrativa.':''}</p><table><thead><tr><th>Data</th><th>${cash?'Liquidità (€)':'PIL (mld €)'}</th></tr></thead><tbody>${data.map(d=>`<tr><td>${d[0]}</td><td>${d[1].toLocaleString('it-IT',{maximumFractionDigits:2})}</td></tr>`).join('')}</tbody></table></details></div>`;
+ }
+ function party(){
+  const head=`<div class="r-section-label">02 / ORGANIZZAZIONE POLITICA</div><div class="r-party-identity"><div class="r-monogram" aria-hidden="true">MP</div><div><h2>Movimento Popolare</h2><div class="r-context">Fondato il 1 gennaio 2027<br>Extraparlamentare</div></div></div><div class="r-grid r-grid-three">${metric('Iscritti','124')}${metric('Sedi','1')}${metric('Seggi','0')}</div>${tabs(['Dirigenti','Sedi','Statuto'],partyTab,'party')}`;
+  if(partyTab==='Statuto')return head+`<h3>Statuto del partito</h3><div class="r-stack">${[['Modello organizzativo','Collegiale'],['Durata mandato','4 anni'],['Elezione segretario','Direzione · procedura futura'],['Quota associativa','€30/anno · esempio'],['Prossimo congresso','Gennaio 2031 · esempio non operativo']].map(([l,v])=>`<div class="r-card"><div class="r-label">${l}</div><div class="r-statute-value">${v}</div></div>`).join('')}</div>`;
+  if(partyTab==='Sedi')return head+`<h3>Sedi territoriali</h3><div class="r-card"><strong>Sede di Milano</strong><div class="r-context" style="margin:4px 0 0">Lombardia · esempio</div><div class="r-row"><span>Affitto dimostrativo</span><strong>€600/mese</strong></div></div><div class="r-lock">${icon('lock-keyhole')}<div><strong>Gestione delle sedi non collegata</strong><div class="r-muted">MEC-001 / MEC-004 da approvare</div></div></div>`;
+  return head+`<h3>Direzione nazionale</h3>${[['Segretario nazionale','Alessandro'],['Tesoriere','Elena Ricci'],['Responsabile organizzativo','Vacante']].map(([role,name])=>`<div class="r-row"><div><strong>${name}</strong><div class="r-muted">${role}</div></div>${name==='Elena Ricci'?'<button type="button" class="cursor-interaction" data-profile>Profilo</button>':''}</div>`).join('')}`;
+ }
+ function state(){
+  const head=`<div class="r-section-label">05 / SITUAZIONE NAZIONALE</div><div class="r-party-identity"><div class="r-flag" aria-hidden="true"><span></span><span></span><span></span></div><div><h2>Repubblica Italiana</h2><div class="r-context">Parlamentare · Scenario 2027</div></div></div>${tabs(['Economia','Società','Parlamento'],stateTab,'state')}`;
+  if(stateTab!=='Economia')return head+`<h3>${stateTab}</h3><div class="r-card"><strong>Vista da progettare</strong><p class="r-muted" style="margin:8px 0 0">Il riferimento fornito mostra la sezione Economia. Nessun sistema ${stateTab==='Società'?'demografico':'parlamentare'} operativo introdotto da questa anteprima.</p></div>`;
+  return head+`<div class="r-card"><div class="r-label">PRODOTTO INTERNO LORDO</div><div class="r-balance">€2.140 mld</div><div class="r-change r-positive">+0,8% annuo · dimostrativo</div>${chart(national,'national')}</div><div class="r-grid" style="margin-top:12px">${metric('Inflazione','2,8%')}${metric('Disoccupazione','7,4%')}${metric('Debito / PIL','136%')}${metric('Deficit / PIL','3,2%')}${metric('Pressione fiscale','42,5%')}${metric('PIL pro capite','€36.271')}</div><div class="r-lock">${icon('lock-keyhole')}<div><strong>Gestione dello Stato</strong><div class="r-muted">Richiede un incarico istituzionale · non collegata</div></div></div>`;
+ }
+ function finances(){const count={'1M':2,'3M':5,'6M':9}[period],data=finance.slice(-count);return `<div class="r-section-label">04 / CONTABILITÀ DEL PARTITO</div><div class="r-label">LIQUIDITÀ DISPONIBILE</div><div class="r-balance">€14.820,00</div><div class="r-change r-negative">−1,2% dalla fondazione · esempio grafico</div>${tabs(['1M','3M','6M'],period,'period')}<div class="r-muted" style="font-size:11px">Serie dimostrativa · non storico del partito · asse €</div>${chart(data,'cash')}<div class="r-grid">${metric('Entrate mensili','+ €910','','r-positive')}${metric('Uscite mensili','− €1.090','','r-negative')}</div><h3>Ultime transazioni · esempi</h3>${[['Quote associative','12 FEB',310],['Spese amministrative','10 FEB',-100],['Donazioni','08 FEB',600],['Affitto sede di Milano','05 FEB',-600],['Materiale operativo','03 FEB',-390]].map(([l,d,v])=>`<div class="r-transaction"><div class="r-transaction-icon ${v>0?'r-positive':'r-negative'}">${v>0?'↙':'↗'}</div><div>${l}<small>${d}</small></div><span class="r-amount ${v>0?'r-positive':'r-negative'}">${v>0?'+':'−'} €${Math.abs(v).toLocaleString('it-IT')}</span></div>`).join('')}<hr class="r-divider"><div class="r-row"><span class="r-muted">Risultato mensile</span><strong class="r-negative" style="font-size:18px">− €180</strong></div>`;}
+ function home(){return `<div class="r-section-label">01 / PANORAMICA</div><h2>Bentornato, Alessandro</h2><div class="r-context">Segretario nazionale · Movimento Popolare</div><div class="r-grid">${metric('Tesoreria','€14.820','− €180 questo mese','r-negative')}${metric('Iscritti','124','+24 dalla fondazione','r-positive')}${metric('Consenso stimato','0,3%','Nazionale · solo esempio')}${metric('Sedi territoriali','1','Lombardia')}</div><h3>Agenda politica</h3><div class="r-agenda">${[['15 FEB','Riunione della direzione','Partito'],['22 FEB','Scadenza affitto sede','Finanze'],['01 MAR','Pubblicazione dati economici','Stato']].map(([d,t,c])=>`<div class="r-agenda-row"><div class="r-date-tile">${d}</div><div>${t}<div class="r-muted">${c}</div></div></div>`).join('')}</div><hr class="r-divider"><h3>Notizie nazionali</h3><div class="r-card"><div class="r-label">ECONOMIA · OGGI · ESEMPIO</div><div class="r-news-title">Rallenta la produzione industriale</div><div class="r-news-body">Il governo discute nuove misure economiche per il prossimo trimestre.</div></div>`;}
+ function career(){return `<div class="r-section-label">03 / PROFILO PERSONALE</div><div class="r-party-identity"><div class="r-avatar" aria-hidden="true">${icon('user-round')}</div><div><h2>Alessandro</h2><div class="r-context">28 anni · Lombardia<br>Segretario nazionale</div></div></div><div class="r-grid">${metric('Notorietà nazionale','0,1%')}${metric('Anzianità politica','42 giorni')}</div><h3>Competenze personali · esempi /100</h3><div class="r-card">${skills.map(([l,v])=>`<div class="r-skill"><span>${l}</span><div class="r-track" role="img" aria-label="${l}: ${v} su 100, dimostrativo"><span style="width:${v}%"></span></div><span class="r-skill-number">${v}</span></div>`).join('')}</div><h3>Incarichi attivi</h3><div class="r-card r-assignment">${icon('circle-check')}<div><strong>Segretario nazionale</strong><div class="r-muted">Dal 1 gennaio 2027 · esempio</div></div></div><h3>Carriera istituzionale</h3><div class="r-context">${icon('landmark')} Nessun mandato istituzionale</div><hr class="r-divider"><div class="r-row"><span>Relazioni politiche · demo</span><strong>12</strong></div><div class="r-row"><span>Attività completate · demo</span><strong>3</strong></div><details><summary class="cursor-interaction">Profilo di riferimento e MEC-002</summary><p>Le sette competenze riproducono il vecchio esempio grafico: valori non calcolati. Il modello approvato ne prevede dieci; diplomazia, amministrazione e analisi strategica saranno integrate nel layout dettagliato. Notorietà, relazioni e attività sono esempi visivi, non sistemi implementati. 42 giorni è la differenza tra le date dimostrative, non XP.</p></details>`;}
+ function icons(){if(globalThis.lucide)lucide.createIcons({attrs:{width:16,height:16}})}
+ function render(){main.innerHTML=({Home:home,Partito:party,Carriera:career,Finanze:finances,Stato:state})[page]();root.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});icons()}
+ function applySaved(s){const m=s?.modelContent;if(m&&['Home','Partito','Carriera','Finanze','Stato'].includes(m.sezione))page=m.sezione;const p=s?.privateContent;if(p){if(['Dirigenti','Sedi','Statuto'].includes(p.partyTab))partyTab=p.partyTab;if(['Economia','Società','Parlamento'].includes(p.stateTab))stateTab=p.stateTab;if(['1M','3M','6M'].includes(p.period))period=p.period}}
+ function save(){window.openai?.setWidgetState?.({modelContent:{sezione:page,revisione:'MEC-007-r3-riferimento'},privateContent:{partyTab,stateTab,period}})?.catch(()=>{})}
+ root.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b){page=b.dataset.page;render();save();return}for(const kind of ['party','state','period']){b=e.target.closest('[data-'+kind+']');if(b){if(kind==='party')partyTab=b.dataset.party;if(kind==='state')stateTab=b.dataset.state;if(kind==='period')period=b.dataset.period;render();save();return}}if(e.target.closest('[data-profile]')){main.innerHTML=`<button type="button" class="cursor-interaction" data-return>← Dirigenti</button><div class="r-section-label">PARTITO / PROFILO PUBBLICO</div><h2>Elena Ricci</h2><p class="r-context">Tesoriere · Movimento Popolare · esempio</p><div class="r-card"><strong>Competenze sconosciute</strong><p class="r-muted" style="margin:8px 0 0">Nessuna biografia pubblica pertinente nella fixture.</p></div><p style="margin-top:16px">Dati personali riservati esclusi.</p>`;icons()}if(e.target.closest('[data-return]'))render()});
+ applySaved(window.openai?.widgetState);render();window.addEventListener('openai:set_globals',e=>{applySaved(e.detail?.globals?.widgetState);render()});
+ if(globalThis.ResizeObserver){let width=root.clientWidth;new ResizeObserver(()=>{if(root.clientWidth!==width){width=root.clientWidth;render()}}).observe(root);}
+})();
+</script>

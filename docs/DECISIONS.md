@@ -1,5 +1,19 @@
 # Registro decisioni
 
+## MEC-007 — riferimento visivo r3 — 2026-12-09
+Il responsabile fornisce cinque screenshot delle schermate Home, Partito, Carriera,
+Finanze e Stato nella continuazione UI/UX, con richiesta reale: «voglio che sia così
+la ui come nel protitipo che abbiamo fatto insieme».
+Scelta esplicita di riferimento grafico: riprodurre questi screenshot, non reinterpretare
+ulteriormente lo stile delle r1/r2. Provenienza e impronte nel manifest
+docs/design/references/MEC-007/manifest.json. La scelta del riferimento non costituisce
+approvazione formale dell'intera specifica né delle meccaniche illustrate. Registry
+MEC-007 proposed / approval null, nessun effetto sul motore. Specifica r3 e mockup
+navigabile aggiornati; r1/r2 conservati per storia. Differenza necessaria di contenuto:
+preset collegiale usa Direzione, secondo MEC-003, invece del Congresso del vecchio esempio.
+Consenso, notorietà, relazioni, agenda e attività rimangono soltanto demo visive.
+
+
 ## MEC-007 — revisione estetica 2 — 2026-12-09 — Proposta
 Feedback del responsabile nella continuazione UI/UX: «il flusso mi può anche andare
 bene ora ma miglioriamo un po l'estetica». Richiesta di rifinitura, nessuna approvazione

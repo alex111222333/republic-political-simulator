@@ -1,4 +1,9 @@
 # Stato del progetto — 9 dicembre 2026
+MEC-007 r3 proposed: cinque screenshot originari forniti dal responsabile diventano
+il riferimento visivo della proposta. Ricostruzione navigabile in
+docs/design/MEC-007-shell-r3.html; impronte dei riferimenti in docs/design/references/MEC-007/.
+Nessuna approvazione formale completa, nuova meccanica o integrazione runtime.
+
 Aggiornamento estetico MEC-007: r2 proposed, mockup corrente
 docs/design/MEC-007-shell-r2.html; flusso conservato e veste gestionale rifinita
 dopo feedback. Nessuna approvazione formale o integrazione nell'app.

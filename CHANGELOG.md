@@ -1,5 +1,13 @@
 # Changelog
 
+## Riferimento visivo MEC-007 r3 — 2026-12-09
+- Recuperato il riferimento effettivo tramite cinque screenshot forniti dal responsabile,
+  identificati con hash senza pubblicare gli originali; ricostruite le cinque sezioni navigabili.
+- Serie grafiche sintetiche e contenuti demo dichiarati, comandi gestionali disabilitati.
+  Mantenute le regole MEC-002/003, inclusa la Direzione nel preset collegiale.
+- Stato proposed; nessuna integrazione nel motore o nuova approvazione meccanica.
+
+
 ## Proposta estetica MEC-007 r2 — 2026-12-09
 - Shell rifinita dopo feedback: marchio, gerarchia, card statistiche e profilo,
   calendario compatto, separatori e selezione tab; palette e flusso preservati.

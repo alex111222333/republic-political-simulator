@@ -1,6 +1,6 @@
 # MEC-007 — Interfaccia a cinque sezioni
 
-Revisione grafica 2 — 2026-12-09 — **proposed**, approval null.
+Revisione grafica 3 — 2026-12-09 — **proposed**, approval null.
 Base ufficiale main: `5c433be674beebe5d8a0bee3030f47a93c2db30a`.
 Proposta da discutere progressivamente, non autorizza implementazione nell'app.
 Palette, cinque tab e direzione dark restano vincolanti; dettagli aggiuntivi sono proposti.
@@ -31,7 +31,54 @@ Nessun gradiente, gamification o decorazione che occupi spazio informativo.
 | Icone | 20–24 px coerenti e label visibili per azioni importanti |
 | Movimento | Facoltativo 120–180 ms, rispettare riduzione movimento |
 
-### Rifinitura estetica r2 — proposta
+### Riferimento visivo vincolante alla proposta r3
+Il responsabile ha fornito cinque screenshot del prototipo originario con richiesta
+«voglio che sia così la ui come nel protitipo che abbiamo fatto insieme».
+Questi riferimenti prevalgono sulle interpretazioni estetiche r1/r2; provenienza e
+hash sono registrati in docs/design/references/MEC-007/manifest.json. Gli originali
+restano allegati alla chat: non sono pubblicati nel repository.
+È una scelta esplicita di riferimento visivo, non l'approvazione formale dell'intera
+specifica MEC-007 o delle regole/valori mostrati nelle immagini.
+
+Ricostruzione navigabile corrente: docs/design/MEC-007-shell-r3.html.
+Elementi da riprodurre: marchio REPUBLIC 28 px sobrio, sottotitolo semplice senza
+tracciatura decorativa, calendario in fascia surface con data su due righe e +7G,
+breadcrumb numerato, nessuna card-identità aggiuntiva in Home. Sfondo continuo,
+card piene senza bordi visibili, raggio 8 px, gap 8 px, titoli 28 px, testo 14 px,
+label 12–13 px, card numeriche 28 px, saldi 36 px. Contenitore largo fino a 736 px
+per confrontare gli screenshot, fluido fino a 320 px; margine interno 16 px.
+Selezione bottom tab con rettangolo blu pieno, icona sopra label; nessun indicatore
+superiore r2. Cinque tab e sottosezioni locali con pill selezionata sobria.
+L'estetica di r3 sostituisce le precedenti proposte di marchio tracciato, monogrammi
+personali e sezioni con riga decorativa. Conservare il monogramma MP nella schermata
+Partito e l'icona profilo nella schermata Carriera come nelle immagini.
+
+Home: benvenuto/ruolo, quattro card (tesoreria/iscritti/consenso/sedi), agenda e notizia.
+Partito: identità/tre indicatori, Dirigenti/Sedi/Statuto, card statutarie.
+Carriera: identità, due riepiloghi, barre skill, incarichi, carriera istituzionale e righe finali.
+Finanze: saldo prominente, periodi, grafico, entrate/uscite, transazioni e risultato.
+Stato: identità nazionale, sottosezioni, grafico PIL, sei indicatori e gestione bloccata.
+Tutti i contenuti del vecchio prototipo sono dimostrativi: grafici ricostruiti con
+serie sintetiche dichiarate, non acquisiti da una partita. Filtri di periodo agiscono
+soltanto sulla fixture. La serie finanziaria del riferimento inizia prima della
+fondazione fittizia: non presentarla come storico effettivo del partito.
+Mantenere una dicitura demo visibile e dettaglio delle limitazioni. Calendario,
+notifiche/impostazioni e gestione non operativi, non fare scorrere il mondo.
+L'anno di concept 0.0.3 nel sottotitolo non è versione giocabile attestata.
+
+Separare rigorosamente forma e regole: consenso/notorietà/relazioni/attività/agenda
+nelle immagini non approvano sistemi nuovi. Sette skill visibili riprendono soltanto
+il vecchio esempio; il modello MEC-002 resta a dieci, da completare nel profilo
+dettagliato. Nessun campo NPC privato o punteggio vero esposto.
+Nel preset collegiale MEC-003 assegna l'elezione del segretario alla Direzione:
+usare quel testo nella stessa card invece del Congresso del vecchio screenshot.
+Date di congresso/quote e altre stime di scenario restano esempi, non procedure
+operative. Nessuna modifica alle specifiche MEC-002/003 approvate o ai loro hash.
+Le parti mancanti (Società/Parlamento, editor) restano da progettare; non inventare
+schermate operative per riempire il riferimento. Target touch runtime 48 dp,
+accessibilità e comportamento nativo restano da verificare separatamente.
+
+### Rifinitura estetica r2 — proposta storica, sostituita visivamente da r3
 Riferimento recuperato: chat 00_Project_Management, concept cinque schermate
 messaggio bbb21db5-b640-4e77-b6a6-ca5417a1394b e ripresa del concept nel messaggio
 e502ab17-ddb5-48f0-8d89-cfd27543da4a. La lettura restituisce testi e descrizione,

@@ -445,3 +445,8 @@ Responsabile: Alessandro Attanasio. Fonte: conversazione 03 — UI/UX, proposta 
 > Sì, direi di renderlo standard permanente di Republic al momento. Quindi aggiorniamo tutto.
 
 Approvati archiviazione del riferimento grafico/interattivo prima del codice, riproduzione fedele, confronto runtime obbligatorio prima del merge, evidenze e approvazione esplicita delle difformità, playtest fisico separato. Dettagli operativi F01–F05 in [UI_UX_FIDELITY_GATE.md](UI_UX_FIDELITY_GATE.md), complementari a D11/D12. Nessuna modifica alle meccaniche approvate, al registry o al checker. Enforcement manuale; automazione futura non attestata. Il caso selettore date va verificato, senza retroattivo PASS delle PR già integrate. Standard applicabile alle future PR UI dopo integrazione documentale.
+
+
+## D13 — primo riferimento confermato: Date Picker MEC-007 r7 — 2026-12-10
+Fonte: chat 03 — UI/UX, conferma del mockup interattivo Identità/Biografia: «Sì, il selettore è quello lì.»
+D13/F01 — MEC-007 r7 Date Picker: riferimento interattivo confermato dal responsabile e archiviato in [date-picker-r7.md](design/references/MEC-007/date-picker-r7.md) (commit 420b14c375c021c9035d0ebf06ee7eabb0002f50). Riferimento comportamentale approvato; trasposizione HTML non equivale al popup originale pixel-perfect. Correzione runtime e verifica di fedeltà pendenti; nessuna modifica alle regole o agli hash MEC.

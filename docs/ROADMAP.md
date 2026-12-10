@@ -1,5 +1,7 @@
 # Roadmap
 
+MEC-007 r7 / QA-001-A: [allineamento del Date Picker](implementation/MEC-007-date-picker-fidelity.md) in review. Dopo confronto sul runtime mobile e approvazione UI/UX, integrare la correzione e riprendere il playtest della issue #17.
+
 D13/F01 — MEC-007 r7 Date Picker: riferimento interattivo confermato dal responsabile e archiviato in [date-picker-r7.md](design/references/MEC-007/date-picker-r7.md) (commit 420b14c375c021c9035d0ebf06ee7eabb0002f50). Riferimento comportamentale approvato; trasposizione HTML non equivale al popup originale pixel-perfect. Correzione runtime e verifica di fedeltà pendenti; nessuna modifica alle regole o agli hash MEC.
 
 D13: adottare [UI/UX Fidelity Gate](UI_UX_FIDELITY_GATE.md) in tutte le successive PR con impatto UI; primo caso di applicazione: allineamento del selettore date r7 al riferimento approvato, da recuperare/confermare e verificare. Nessuna nuova milestone o meccanica.

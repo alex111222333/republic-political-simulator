@@ -3,6 +3,7 @@
     "name": "REPUBLIC",
     "slug": "republic-political-simulator",
     "version": "0.0.2",
+    "userInterfaceStyle": "dark",
     "platforms": [
       "android",
       "ios"

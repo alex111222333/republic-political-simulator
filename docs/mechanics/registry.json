@@ -71,14 +71,14 @@
       "id": "MEC-007",
       "title": "Interfaccia a cinque sezioni",
       "target": "0.0.3",
-      "status": "implementing",
+      "status": "approved",
       "spec": "docs/mechanics/MEC-007-navigation.md",
       "approval": {
         "by": "Alessandro Attanasio",
-        "date": "2026-12-09",
-        "source": "codex://threads/01a25802-761f-7e11-b21f-f120e0d9918a (turn 01a25aff-9e28-7780-9654-c495c9d08a12, messaggio utente 01a25aff-9e75-7bb3-bc34-5de96203763b; trascrizione in docs/DECISIONS.md, approvazione formale MEC-007 revisione 6 del 2026-12-09)",
-        "quote": "Approvo formalmente MEC-007 revisione 6, commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535, con il perimetro della prima preview e i contratti descritti. Registra l’approvazione secondo il Design Approval Gate.",
-        "specSha256": "a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2"
+        "date": "2026-12-10",
+        "source": "https://github.com/alex111222333/republic-political-simulator/blob/307ff5c3e5ae8f2d0b54215bb1bcc6f76eaa1bbf/docs/DECISIONS.md (trascrizione integrale, chat 03 — UI/UX, approvazione formale MEC-007 r7)",
+        "quote": "Approvo formalmente MEC-007 revisione 7, commit 197cc7bcdf871bb6aa582d995cd11c75cfc7069c, inclusi i contratti tecnici e i criteri di accettazione. Registra l'approvazione secondo il Design Approval Gate.",
+        "specSha256": "4d998dac18591cb1bc771812669c00b3cea221a626ed4fe485ae460a07e82bc8"
       }
     },
     {

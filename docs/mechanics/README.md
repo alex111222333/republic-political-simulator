@@ -129,3 +129,6 @@ Nessuna implementazione o test della meccanica/playtest attestati.
 Sedi/spese/ledger/C1/archivi successori/deleghe restano moduli futuri, non autorizzati
 da questa approvazione. Anche gli eventuali stati successivi MEC-004 dovranno
 riferirsi al perimetro effettivamente approvato, non all'intera futura v0.0.3.
+
+## Relazione con UI/UX Fidelity Gate (D13)
+Ogni PR runtime con impatto UI rispetta anche [UI/UX Fidelity Gate](../UI_UX_FIDELITY_GATE.md), con riferimento approvato sul base e prove di fedeltà prima del merge. D13 non sostituisce approvazioni MEC, manifest o design-check; nessun hash approvato cambia per questa decisione di processo.

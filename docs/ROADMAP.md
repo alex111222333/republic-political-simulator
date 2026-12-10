@@ -1,5 +1,7 @@
 # Roadmap
 
+D13: adottare [UI/UX Fidelity Gate](UI_UX_FIDELITY_GATE.md) in tutte le successive PR con impatto UI; primo caso di applicazione: allineamento del selettore date r7 al riferimento approvato, da recuperare/confermare e verificare. Nessuna nuova milestone o meccanica.
+
 MEC-007 r7: Character Creator in review di implementazione. Regole della simulazione e perimetro di sessione della prima preview preservati. La verifica su Android segue l’approvazione della PR runtime, il merge e la CI. [Copertura](implementation/MEC-007-character-creator-r7.md).
 
 MEC-007 r7: approvazione formale registrata il 10 dicembre 2026 per lo snapshot `197cc7bcdf871bb6aa582d995cd11c75cfc7069c`, SHA-256 `4d998dac18591cb1bc771812669c00b3cea221a626ed4fe485ae460a07e82bc8`. Registro approved sul branch della PR #20; merge e verifica sul base pendenti. QA-001/002/002-A aperti. R6 già implementata nella preview precedente; nessun runtime, test o playtest r7 attestato. Le diciture candidate nella scheda sono storiche e non vanno riscritte.

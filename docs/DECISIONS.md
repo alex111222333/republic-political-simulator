@@ -438,3 +438,10 @@ Responsabile: Alessandro Attanasio. Fonte: conversazione 03 — UI/UX REPUBLIC, 
 Snapshot: docs/mechanics/MEC-007-navigation.md al commit 197cc7bcdf871bb6aa582d995cd11c75cfc7069c.
 SHA-256 UTF-8 normalizzato LF: 4d998dac18591cb1bc771812669c00b3cea221a626ed4fe485ae460a07e82bc8.
 Digest calcolato sul contenuto recuperato da GitHub; controllo di confronto r6 corrispondente al digest già registrato. Approvati R7-01–07a, AC1–12, con G01/G02 e perimetro preview invariati salvo estensione diagnostica della propria bozza. QA-001, QA-002 e QA-002-A restano aperti; nessun nuovo runtime, test o playtest attestato. Nessuna riscrittura dello snapshot approvato. Le diciture candidate/proposed interne fotografano la candidatura. Stato r7 approved sul branch documentale, integrazione main solo dopo CI e merge verificato; prima del codice verificare hash e approvazione sul base.
+
+
+## D13 — UI/UX Fidelity Gate — 2026-12-10 — Approvato (processo)
+Responsabile: Alessandro Attanasio. Fonte: conversazione 03 — UI/UX, proposta di standard permanente dopo difformità del selettore date del Character Creator. Citazione integrale:
+> Sì, direi di renderlo standard permanente di Republic al momento. Quindi aggiorniamo tutto.
+
+Approvati archiviazione del riferimento grafico/interattivo prima del codice, riproduzione fedele, confronto runtime obbligatorio prima del merge, evidenze e approvazione esplicita delle difformità, playtest fisico separato. Dettagli operativi F01–F05 in [UI_UX_FIDELITY_GATE.md](UI_UX_FIDELITY_GATE.md), complementari a D11/D12. Nessuna modifica alle meccaniche approvate, al registry o al checker. Enforcement manuale; automazione futura non attestata. Il caso selettore date va verificato, senza retroattivo PASS delle PR già integrate. Standard applicabile alle future PR UI dopo integrazione documentale.

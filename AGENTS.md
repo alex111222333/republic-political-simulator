@@ -24,3 +24,8 @@ Verificare principi, causalità, permessi, risorse, storico, comportamento AI pe
 - Seguire docs/DEVELOPMENT_WORKFLOW.md (D12): main stabile e protetto, nessun develop permanente; verificare branch e PR esistenti prima di creare un branch temporaneo dedicato.
 - PR separate per design e implementazione, test e design-check obbligatori; integrare solo dopo esito positivo e cancellare il branch dopo merge verificato. Tag per le versioni.
 - Per lo stato corrente delle meccaniche consultare registry.json e docs/mechanics/README.md; le diciture storiche delle schede approvate non prevalgono sul registro. Non alterare hash o checker per correggerle.
+
+## UI/UX Fidelity Gate obbligatorio (D13)
+- Per qualsiasi intervento con impatto UI leggere docs/UI_UX_GUIDELINES.md e docs/UI_UX_FIDELITY_GATE.md. Prima del codice verificare riferimento approvato riproducibile, archiviato e versionato; se manca, bloccare la parte UI fino alla conferma del riferimento.
+- Riprodurre layout, comportamento e stati approvati. Nessuna sostituzione arbitraria; difformità sostanziali richiedono approvazione esplicita e riferimento aggiornato. Non alterare regole o permessi.
+- Prima del merge runtime, allegare confronto visivo e interattivo della UI realmente eseguita, ambiente, commit e risultati per criterio. Review UI/UX e approvazione del responsabile; FAIL/NOT RUN o prove mancanti bloccano merge. N/A motivato solo per PR senza impatto UI. Test automatici e design-check non sostituiscono il confronto. Playtest fisico separato prima della validazione.

@@ -1,5 +1,7 @@
 # Stato del progetto — 9 dicembre 2026
 
+D13/F01 — MEC-007 r7 Date Picker: riferimento interattivo confermato dal responsabile e archiviato in [date-picker-r7.md](design/references/MEC-007/date-picker-r7.md) (commit 420b14c375c021c9035d0ebf06ee7eabb0002f50). Riferimento comportamentale approvato; trasposizione HTML non equivale al popup originale pixel-perfect. Correzione runtime e verifica di fedeltà pendenti; nessuna modifica alle regole o agli hash MEC.
+
 D13: standard permanente [UI/UX Fidelity Gate](UI_UX_FIDELITY_GATE.md) approvato dal responsabile dopo riscontro di difformità nel selettore date MEC-007 r7. Obbligatorio riferimento archiviato e confronto runtime prima del merge UI. Caso date da verificare separatamente; nessun PASS retroattivo, nessuna modifica runtime. Integrazione documentale soggetta ai controlli PR.
 
 MEC-007 r7: Character Creator implementato sulla base della PR design #20. Coperti selettori data, biografia guidata e avanzata, euro, slider, orientamenti descrittivi, riepilogo modificabile e diagnostica della bozza. QA-001, QA-002 e QA-002-A verificati automaticamente nei casi descritti, regressione Android fisica pendente. 89 test automatici e bundle JS Android esportato. [Copertura](implementation/MEC-007-character-creator-r7.md).

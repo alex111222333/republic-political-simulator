@@ -418,3 +418,7 @@ Approvazione non equivale a implementazione, test del risolutore o playtest.
 Versione giocabile ancora 0.0.2. Registrazione in PR #11 di solo design,
 integrazione sul base subordinata a test/CI e controlli richiesti.
 Implementazione solo in PR distinta dopo verifica dell'approvazione sul base.
+
+
+## MEC-007 — Character Creator, approvazione mockup — 2026-12-10
+Fonte: conversazione UI/UX di REPUBLIC, revisione del Character Creator dopo build Android #4 / issue #17. Citazione del responsabile: «ok ci piace il mockup e lo approviamo». Approvati i sei passi e la direzione UX (date, biografia guidata/avanzata, slider, descrizioni ideologiche, riepilogo modificabile ed errori contestuali). Il successivo «procedi» autorizza la preparazione documentale. [Proposta tecnica r7](design/MEC-007-character-creator-r7.md) ancora da approvare formalmente; r6 e registry invariati. Nessun codice, test o chiusura QA. Gli editor avanzati erano schematici nel mockup; contratto diagnostico e polarità da verificare prima del gate.

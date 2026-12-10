@@ -71,15 +71,9 @@
       "id": "MEC-007",
       "title": "Interfaccia a cinque sezioni",
       "target": "0.0.3",
-      "status": "implementing",
+      "status": "proposed",
       "spec": "docs/mechanics/MEC-007-navigation.md",
-      "approval": {
-        "by": "Alessandro Attanasio",
-        "date": "2026-12-09",
-        "source": "codex://threads/01a25802-761f-7e11-b21f-f120e0d9918a (turn 01a25aff-9e28-7780-9654-c495c9d08a12, messaggio utente 01a25aff-9e75-7bb3-bc34-5de96203763b; trascrizione in docs/DECISIONS.md, approvazione formale MEC-007 revisione 6 del 2026-12-09)",
-        "quote": "Approvo formalmente MEC-007 revisione 6, commit cbb99ecc3c911c9da4efa447d26ac5b769a7c535, con il perimetro della prima preview e i contratti descritti. Registra l’approvazione secondo il Design Approval Gate.",
-        "specSha256": "a9b8852d030b56cd87978b1e9cbd23e7ec908b04bd8ff54629702d13515d42b2"
-      }
+      "approval": null
     },
     {
       "id": "MEC-008",

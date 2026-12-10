@@ -427,3 +427,12 @@ Fonte: conversazione UI/UX di REPUBLIC, revisione del Character Creator dopo bui
 ## MEC-007 r7 — consolidamento tecnico candidato — 2026-12-10
 Fonte: chat UI/UX REPUBLIC, review PR #20, risposta del responsabile «approvo» durante il consolidamento prima della pubblicazione dello snapshot definitivo. Conferma delle conclusioni della review, non attribuita retroattivamente alla revisione completa ancora non presentata. Il sottocaso QA-002-A è registrato nella issue #17 su indicazione del responsabile («ok restiamo come dici, aggiorna»).
 La scheda normativa incorpora R7-01–07a, AC1–12; convenzione ideologica negativo/primo polo, positivo/secondo; diagnostica propria whitelist, nessun nuovo status/reasonCode; preservazione periodi e riallineamento esplicito; casi limite calendario e importi. Le aggiunte tecniche sono candidate da approvare insieme allo snapshot identificato. Main conserva approvazione r6, sul branch r7 proposed/approval null. Nessuna modifica runtime, nessun test nuovo attestato, QA aperti.
+
+
+## MEC-007 — approvazione formale revisione 7 — 2026-12-10
+Responsabile: Alessandro Attanasio. Fonte: conversazione 03 — UI/UX REPUBLIC, risposta alla richiesta di approvazione dello snapshot identificato nella PR #20; trascrizione integrale:
+> Approvo formalmente MEC-007 revisione 7, commit 197cc7bcdf871bb6aa582d995cd11c75cfc7069c, inclusi i contratti tecnici e i criteri di accettazione. Registra l'approvazione secondo il Design Approval Gate.
+
+Snapshot: docs/mechanics/MEC-007-navigation.md al commit 197cc7bcdf871bb6aa582d995cd11c75cfc7069c.
+SHA-256 UTF-8 normalizzato LF: 4d998dac18591cb1bc771812669c00b3cea221a626ed4fe485ae460a07e82bc8.
+Digest calcolato sul contenuto recuperato da GitHub; controllo di confronto r6 corrispondente al digest già registrato. Approvati R7-01–07a, AC1–12, con G01/G02 e perimetro preview invariati salvo estensione diagnostica della propria bozza. QA-001, QA-002 e QA-002-A restano aperti; nessun nuovo runtime, test o playtest attestato. Nessuna riscrittura dello snapshot approvato. Le diciture candidate/proposed interne fotografano la candidatura. Stato r7 approved sul branch documentale, integrazione main solo dopo CI e merge verificato; prima del codice verificare hash e approvazione sul base.

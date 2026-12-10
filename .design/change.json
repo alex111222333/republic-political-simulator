@@ -1,11 +1,27 @@
 {
   "version": 1,
-  "mechanics": [{
-    "id": "MEC-007",
-    "files": ["App.js", "src/preview/Setup.js", "src/preview/Session.js", "src/preview/profile.js", "src/preview/ui.js",
-      "src/simulation/preview-setup.mjs", "src/simulation/preview-projections.mjs", "src/simulation/preview-coordinator.mjs",
-      "src/simulation/organization-scenario.mjs", "src/simulation/statutes.mjs", "src/simulation/world.mjs"],
-    "tests": ["tests/mec007-preview.test.mjs"],
-    "docs": ["docs/implementation/MEC-007-preview-app.md", "docs/PROJECT_STATE.md"]
-  }]
+  "mechanics": [
+    {
+      "id": "MEC-007",
+      "files": [
+        "src/preview/Setup.js",
+        "src/preview/creatorControls.js",
+        "src/preview/creatorFeedback.mjs",
+        "src/preview/creatorInput.mjs",
+        "src/preview/profile.js",
+        "src/preview/ui.js",
+        "src/simulation/preview-diagnostics.mjs",
+        "src/simulation/preview-setup.mjs"
+      ],
+      "tests": [
+        "tests/mec007-character-creator.test.mjs",
+        "tests/mec007-preview.test.mjs",
+        "tests/preview-permissions.test.mjs"
+      ],
+      "docs": [
+        "docs/implementation/MEC-007-character-creator-r7.md",
+        "docs/PROJECT_STATE.md"
+      ]
+    }
+  ]
 }

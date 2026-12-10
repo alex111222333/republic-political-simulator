@@ -61,7 +61,9 @@ test('an edit returns a fresh summary, and invalid confirmation leaves the sessi
     founding:{name:'Example',budget:15000,presetId:'invalid'}};
   const uncovered = {...draft,financeInputs:{housing:[]}};
   for (const invalid of [wrongRole,wrongStatute,uncovered]) {
-    assert.deepEqual(confirmPreviewSetup(null,config,invalid),{status:'invalid',reasonCode:'INVALID_INPUT',state:null});
+    const {diagnostics,...result} = confirmPreviewSetup(null,config,invalid);
+    assert.deepEqual(result,{status:'invalid',reasonCode:'INVALID_INPUT',state:null});
+    assert.equal(diagnostics.length,1);
   }
   assert.equal(readCharacterDraftSummary(null,config,{...personal,financeInputs:{housing:[]}}).value,undefined);
 });

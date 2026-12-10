@@ -1,5 +1,7 @@
 # Registro decisioni
 
+Implementazione MEC-007 r7: la UI converte gli euro in centesimi esatti e usa le date civili del dominio. La diagnostica proietta soltanto dati della bozza. La ricostruzione scolastica dopo una modifica anagrafica conserva le voci personalizzate. [Copertura](implementation/MEC-007-character-creator-r7.md).
+
 MEC-007 r6, implementazione issue #17. Riepilogo e conferma riusano lo stesso calcolo del personaggio. Cataloghi di setup e disponibilità condividono le definizioni della configurazione iniziale. Il coordinatore Expo mantiene il mondo in memoria e restituisce viste autorizzate. [Copertura e limiti](implementation/MEC-007-preview-app.md).
 
 ## MEC-007 — approvazione formale revisione 6 — 9 dicembre 2026

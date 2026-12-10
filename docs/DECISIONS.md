@@ -422,3 +422,8 @@ Implementazione solo in PR distinta dopo verifica dell'approvazione sul base.
 
 ## MEC-007 — Character Creator, approvazione mockup — 2026-12-10
 Fonte: conversazione UI/UX di REPUBLIC, revisione del Character Creator dopo build Android #4 / issue #17. Citazione del responsabile: «ok ci piace il mockup e lo approviamo». Approvati i sei passi e la direzione UX (date, biografia guidata/avanzata, slider, descrizioni ideologiche, riepilogo modificabile ed errori contestuali). Il successivo «procedi» autorizza la preparazione documentale. [Proposta tecnica r7](design/MEC-007-character-creator-r7.md) ancora da approvare formalmente; r6 e registry invariati. Nessun codice, test o chiusura QA. Gli editor avanzati erano schematici nel mockup; contratto diagnostico e polarità da verificare prima del gate.
+
+
+## MEC-007 r7 — consolidamento tecnico candidato — 2026-12-10
+Fonte: chat UI/UX REPUBLIC, review PR #20, risposta del responsabile «approvo» durante il consolidamento prima della pubblicazione dello snapshot definitivo. Conferma delle conclusioni della review, non attribuita retroattivamente alla revisione completa ancora non presentata. Il sottocaso QA-002-A è registrato nella issue #17 su indicazione del responsabile («ok restiamo come dici, aggiorna»).
+La scheda normativa incorpora R7-01–07a, AC1–12; convenzione ideologica negativo/primo polo, positivo/secondo; diagnostica propria whitelist, nessun nuovo status/reasonCode; preservazione periodi e riallineamento esplicito; casi limite calendario e importi. Le aggiunte tecniche sono candidate da approvare insieme allo snapshot identificato. Main conserva approvazione r6, sul branch r7 proposed/approval null. Nessuna modifica runtime, nessun test nuovo attestato, QA aperti.

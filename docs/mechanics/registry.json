@@ -71,9 +71,15 @@
       "id": "MEC-007",
       "title": "Interfaccia a cinque sezioni",
       "target": "0.0.3",
-      "status": "proposed",
+      "status": "approved",
       "spec": "docs/mechanics/MEC-007-navigation.md",
-      "approval": null
+      "approval": {
+        "by": "Alessandro Attanasio",
+        "date": "2026-12-10",
+        "source": "https://github.com/alex111222333/republic-political-simulator/blob/307ff5c3e5ae8f2d0b54215bb1bcc6f76eaa1bbf/docs/DECISIONS.md (trascrizione integrale, chat 03 — UI/UX, approvazione formale MEC-007 r7)",
+        "quote": "Approvo formalmente MEC-007 revisione 7, commit 197cc7bcdf871bb6aa582d995cd11c75cfc7069c, inclusi i contratti tecnici e i criteri di accettazione. Registra l'approvazione secondo il Design Approval Gate.",
+        "specSha256": "4d998dac18591cb1bc771812669c00b3cea221a626ed4fe485ae460a07e82bc8"
+      }
     },
     {
       "id": "MEC-008",

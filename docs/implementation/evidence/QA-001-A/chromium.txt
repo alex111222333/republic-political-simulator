@@ -1,0 +1,3 @@
+Chrome 158.0.8127.108 · Windows · Chromium desktop · deviceScaleFactor 1 · fontScale 1 · it-IT
+320x700: campo 48 px, tap -> showPicker; Escape conserva 1998-04-10, nessun messaggio; input 2000-02-29 -> un messaggio ISO e campo 29/02/2000; fuori limite e cancellazione vuota scartati. Riferimento: 28 -> 26 anni.
+390x700: campo 48 px, tap -> showPicker; Escape conserva 1998-04-10, nessun messaggio; input 2000-02-29 -> un messaggio ISO e campo 29/02/2000; fuori limite e cancellazione vuota scartati. Riferimento: 28 -> 26 anni.

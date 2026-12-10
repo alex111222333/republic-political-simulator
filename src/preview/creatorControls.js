@@ -1,44 +1,38 @@
-import React, {useMemo,useRef,useState} from 'react';
-import {Modal,PanResponder,SafeAreaView,ScrollView,View} from 'react-native';
-import {Action,Body,Field,Heading,Picker,palette,ui} from './ui';
-import {dateChoices,italianDate,months,numeric} from './creatorInput.mjs';
+import React, {useEffect,useMemo,useRef} from 'react';
+import {PanResponder,View,useWindowDimensions} from 'react-native';
+import {WebView} from 'react-native-webview';
+import {Body,Field,palette,ui} from './ui';
+import {isSelectableDate,italianDate,numeric} from './creatorInput.mjs';
+import {datePickerDocument} from './datePickerDocument.mjs';
+
+const pickerSource = {html:datePickerDocument,baseUrl:'about:blank'};
 
 export function DateField({label,value,onChange,bounds,error}) {
-  const [open,setOpen] = useState(false);
+  const {fontScale} = useWindowDimensions();
+  const field = useRef(null);
+  const {minimum,maximum} = bounds;
+  const available = minimum <= maximum;
+  const valid = isSelectableDate(value,bounds);
+  const script = `window.updateDateField?.(${JSON.stringify({label,minimum,maximum,
+    value:valid ? value : '',display:italianDate(value),fontSize:16*fontScale})}); true;`;
+  useEffect(() => {field.current?.injectJavaScript(script);},[script]);
   return <View style={ui.column}>
     <Body>{label}</Body>
-    <Action label={italianDate(value)} accessibilityLabel={label + ', ' + italianDate(value)} onPress={() => setOpen(true)}/>
-    {error && <Body style={ui.error}>{error}</Body>}
-    {open && <DateDialog label={label} value={value} bounds={bounds} cancel={() => setOpen(false)}
-      confirm={iso => {onChange(iso);setOpen(false);}}/>}
+    {available ? <WebView ref={field} source={pickerSource} originWhitelist={['about:blank']}
+      onLoadEnd={() => field.current?.injectJavaScript(script)}
+      onMessage={event => {
+        const selected = event.nativeEvent.data;
+        if (selected !== value && isSelectableDate(selected,bounds)) onChange(selected);
+      }}
+      scrollEnabled={false} setBuiltInZoomControls={false} textZoom={100}
+      containerStyle={{flex:0,backgroundColor:palette.background,height:Math.max(48,32*fontScale)}}
+      style={{backgroundColor:'transparent'}}/>
+      : <Body style={ui.input}>{italianDate(value)}</Body>}
+    {!available && <Body muted>Nessuna data disponibile per questo periodo.</Body>}
+    {(error || value && !valid) && <Body style={ui.error}>
+      {error || 'La data selezionata è fuori dall’intervallo disponibile.'}
+    </Body>}
   </View>;
-}
-
-function DateDialog({label,value,bounds,cancel,confirm}) {
-  const years = useMemo(() => dateChoices(bounds),[bounds]);
-  const [yearText,monthText,dayText] = (value || '').split('-').map(Number);
-  const [parts,setParts] = useState({year:yearText,month:monthText,day:dayText});
-  const year = years.find(item => item.year === parts.year);
-  const month = year?.months.find(item => item.month === parts.month);
-  const selected = month?.days.find(item => item.day === parts.day);
-  return <Modal visible animationType="none" onRequestClose={cancel}>
-    <SafeAreaView style={ui.root}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={ui.page}>
-        <Heading>{label}</Heading>
-        <Picker label="Anno" options={years.map(item => ({id:item.year,label:String(item.year)}))}
-          value={parts.year} onChange={next => setParts({...parts,year:next})}/>
-        {year && <Picker label="Mese" options={year.months.map(item => ({id:item.month,label:months[item.month-1]}))}
-          value={month?.month} onChange={next => setParts({...parts,month:next})}/>}
-        {month && <Picker label="Giorno" options={month.days.map(item => ({id:item.day,label:String(item.day)}))}
-          value={selected?.day} onChange={next => setParts({...parts,day:next})}/>}
-        {!years.length && <Body muted>Nessuna data disponibile per questo periodo.</Body>}
-        <View style={ui.row}>
-          <Action label="Annulla" onPress={cancel}/>
-          <Action label="Conferma data" disabled={!selected} onPress={() => confirm(selected.iso)}/>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
-  </Modal>;
 }
 
 export function CreatorSlider({label,value,minimum=0,maximum=100,onChange,description,poles,error}) {

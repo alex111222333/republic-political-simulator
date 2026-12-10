@@ -3,8 +3,9 @@ import {AccessibilityInfo, BackHandler, findNodeHandle, KeyboardAvoidingView, Pl
 import {Action, Body, Choices, Disclosure, euro, Field, Heading, Picker, presetLabel, traitLabels, ui} from './ui';
 import {CharacterSummary, PeriodList} from './profile';
 import {CreatorSlider, DateField} from './creatorControls';
-import {birthBounds, euroCents, ideologyAxes, italianDate, numeric, personalInput, positionDescription, rebuildCreatorSchool, traitPoles} from './creatorInput.mjs';
+import {birthBounds, euroCents, ideologyAxes, isSelectableDate, italianDate, numeric, personalInput, positionDescription, rebuildCreatorSchool, traitPoles} from './creatorInput.mjs';
 import {diagnosticMessage, diagnosticStep} from './creatorFeedback.mjs';
+import {ageOn} from '../simulation/dates.mjs';
 
 const STEPS = ['Identità','Biografia','Personalità','Ideologia','Riepilogo','Ingresso in politica'];
 const HOUSING = [{id:'family',label:'In famiglia'},{id:'shared',label:'Condivisa'},{id:'independent',label:'Indipendente'}];
@@ -243,6 +244,9 @@ export default function Setup({setup, readSchool, readSummary, confirm, exit}) {
   const initialHomeStart = useRef(null);
   const homeChanged = useRef(false);
   const {catalogs, referenceDate} = setup;
+  const birthRange = birthBounds(referenceDate);
+  const birthDate = draft.identity.birthDate;
+  const age = isSelectableDate(birthDate,birthRange) ? ageOn(birthDate,referenceDate) : null;
 
   function clearFeedback() {setError('');setDiagnostics([]);}
   function update(next) {
@@ -363,8 +367,12 @@ export default function Setup({setup, readSchool, readSummary, confirm, exit}) {
       {step === 0 && <>
         <Field label="Nome" value={draft.identity.name} onChangeText={name => update({...draft,identity:{...draft.identity,name}})}/>
         {fieldError('identity.name') && <Body style={ui.error}>{fieldError('identity.name')}</Body>}
-        <DateField label="Data di nascita" value={draft.identity.birthDate} bounds={birthBounds(referenceDate)}
-          error={fieldError('identity.birthDate')} onChange={birthDate => update({...draft,identity:{...draft.identity,birthDate}})}/>
+        <DateField label="Data di nascita" value={birthDate} bounds={birthRange}
+          error={fieldError('identity.birthDate')} onChange={date => update({...draft,identity:{...draft.identity,birthDate:date}})}/>
+        <View style={[ui.row,ui.spread]}>
+          <Body muted>Età all’inizio della partita</Body>
+          <Text accessibilityLiveRegion="polite" style={ui.body}>{age === null ? '—' : `${age} anni`}</Text>
+        </View>
         <Body muted>Data scenario {italianDate(referenceDate)}</Body>
         {Object.entries({birthplaceId:'Luogo di nascita',residenceId:'Residenza'}).map(([key,label]) =>
           <View key={key} style={ui.column}><Picker label={label} options={setup.places} value={draft.identity[key]}

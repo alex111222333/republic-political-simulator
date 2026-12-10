@@ -1,5 +1,7 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 r7 / QA-001-A: riferimento approvato del Date Picker integrato con PR #23. Correzione del selettore condiviso e visualizzazione immediata dell'età in PR separata. [Controlli e rapporto D13](implementation/MEC-007-date-picker-fidelity.md). Review UI/UX, verifica del runtime mobile e playtest pendenti.
+
 D13/F01 — MEC-007 r7 Date Picker: riferimento interattivo confermato dal responsabile e archiviato in [date-picker-r7.md](design/references/MEC-007/date-picker-r7.md) (commit 420b14c375c021c9035d0ebf06ee7eabb0002f50). Riferimento comportamentale approvato; trasposizione HTML non equivale al popup originale pixel-perfect. Correzione runtime e verifica di fedeltà pendenti; nessuna modifica alle regole o agli hash MEC.
 
 D13: standard permanente [UI/UX Fidelity Gate](UI_UX_FIDELITY_GATE.md) approvato dal responsabile dopo riscontro di difformità nel selettore date MEC-007 r7. Obbligatorio riferimento archiviato e confronto runtime prima del merge UI. Caso date da verificare separatamente; nessun PASS retroattivo, nessuna modifica runtime. Integrazione documentale soggetta ai controlli PR.

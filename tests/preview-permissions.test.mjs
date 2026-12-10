@@ -44,7 +44,8 @@ test('setup validates explicit fields and creates a new world atomically, once',
   assert.equal(confirmPreviewSetup(state,config,draft).state,state);
   assert.equal(confirmPreviewSetup(null,config,{...draft,worldSeed:2}).reasonCode,'INVALID_INPUT');
   const malformed = {...draft, financeInputs:{housing:[]}};
-  assert.deepEqual(confirmPreviewSetup(null,config,malformed), {state:null,status:'invalid',reasonCode:'INVALID_INPUT'});
+  assert.deepEqual(confirmPreviewSetup(null,config,malformed), {state:null,status:'invalid',reasonCode:'INVALID_INPUT',
+    diagnostics:[{code:'INVALID_ECONOMIC_INPUT',field:'financeInputs.housing'}]});
   assert.equal(confirmPreviewSetup(null,config,{...draft, player:{partyId:'uc',role:'secretary'}}).state,null);
 });
 

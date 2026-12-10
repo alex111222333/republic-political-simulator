@@ -104,7 +104,7 @@ export function Metric({label, value, note, large}) {
 export function Disclosure({label, children}) {
   const [expanded, setExpanded] = React.useState(false);
   return <View style={ui.column}>
-    <Pressable accessibilityRole="button" accessibilityState={{expanded}} style={[ui.button,ui.linkRow]}
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{expanded}} style={[ui.button,ui.linkRow]}
       onPress={() => setExpanded(value => !value)}>
       <Body>{label} {expanded ? '−' : '+'}</Body>
     </Pressable>

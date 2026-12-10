@@ -71,7 +71,7 @@
       "id": "MEC-007",
       "title": "Interfaccia a cinque sezioni",
       "target": "0.0.3",
-      "status": "approved",
+      "status": "implementing",
       "spec": "docs/mechanics/MEC-007-navigation.md",
       "approval": {
         "by": "Alessandro Attanasio",

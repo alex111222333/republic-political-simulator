@@ -1,5 +1,9 @@
 # Changelog
 
+## In sviluppo — Character Creator MEC-007 r7
+- Selettori delle date, editor biografico guidato e avanzato, importi in euro, slider e orientamenti descrittivi, riepilogo modificabile.
+- Diagnostica della bozza e riallineamento confermato dell’abitazione predefinita. 89 test superati e bundle JS Android esportato. Verifica Android fisica pendente per QA-001 e QA-002 (incluso QA-002-A).
+
 ## In sviluppo — prima preview MEC-007 r6
 - Collegati riepilogo G01, contesti G02, creazione in sei passi e cinque sezioni della preview Expo.
 - Calendario +1/+7, viste correnti, offerte proprie e sessione in memoria. 81 test locali superati. Playtest su dispositivo pendente.

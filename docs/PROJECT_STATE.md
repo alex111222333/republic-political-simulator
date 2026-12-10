@@ -1,5 +1,8 @@
 # Stato del progetto — 9 dicembre 2026
 
+MEC-007 Character Creator r7: direzione UX approvata; [proposta tecnica](design/MEC-007-character-creator-r7.md) in revisione documentale per QA-001/002. R6 e registro invariati fino al gate; nessuna implementazione, test o validazione nuova. Issue #17 aperta.
+
+
 MEC-007 r6: flusso Expo della prima preview collegato in una PR di implementazione per la [issue #17](https://github.com/alex111222333/republic-political-simulator/issues/17). G01/G02, sei passaggi, cinque tab, calendario e risposta alla reggenza. 81/81 test locali. Stato implementing. Verifica UI e playtest su dispositivo pendenti. [Copertura](implementation/MEC-007-preview-app.md).
 
 MEC-007 revisione 6 approvata formalmente il 9 dicembre 2026 da Alessandro

@@ -19,3 +19,6 @@ Decisione approvata dal responsabile l'8 dicembre 2026; riferimento D12 in DECIS
 
 ## Specifiche approvate
 Lo stato corrente è esclusivamente in docs/mechanics/registry.json. La scheda sottoposta ad approvazione è uno snapshot: anche correzioni editoriali cambiano il digest integrale. Conservare il testo e l'hash approvati; per una rettifica del testo seguire il processo di autorizzazione esplicita della nuova revisione. Non alterare il checker per ignorare modifiche.
+
+## UI/UX Fidelity Gate (D13)
+Prima dello sviluppo UI verificare il riferimento approvato archiviato sul base; se assente, fermare la parte interessata. Prima del merge della PR runtime applicare integralmente [F01–F05](UI_UX_FIDELITY_GATE.md): confronto visivo e interattivo su runtime, evidenze per commit, review UI/UX e approvazione del responsabile. Solo PASS (o N/A motivato per PR senza impatto UI) consente merge, oltre ai controlli già richiesti. FAIL/NOT RUN bloccano integrazione; difformità sostanziali richiedono approvazione esplicita. Il gate è manuale e non implica un nuovo check Actions configurato. Playtest fisico dopo merge, distinto dalla review pre-merge.

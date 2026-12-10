@@ -1,6 +1,6 @@
 # Roadmap
 
-MEC-007 Character Creator r7: direzione UX approvata; [proposta tecnica](design/MEC-007-character-creator-r7.md) in revisione documentale per QA-001/002. R6 e registro invariati fino al gate; nessuna implementazione, test o validazione nuova. Issue #17 aperta.
+MEC-007 Character Creator r7: direzione UX approvata, review tecnica consolidata nella [scheda normativa candidata](mechanics/MEC-007-navigation.md) della PR #20; [riepilogo](design/MEC-007-character-creator-r7.md). QA-001/002/002-A aperti. R6 resta approvata su main; registro del branch r7 proposed/approval null in attesa di approvazione formale dello snapshot. Nessuna implementazione, test o validazione nuova.
 
 
 Prima preview MEC-007 r6 collegata in Expo nella PR di implementazione della issue #17. Verifiche automatiche dei contratti e delle regressioni completate in locale. Dopo merge e CI verde seguono build manuale e playtest su telefono. [Copertura](implementation/MEC-007-preview-app.md).

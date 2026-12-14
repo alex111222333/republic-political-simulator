@@ -13,7 +13,8 @@
         "src/preview/datePickerDocument.mjs"
       ],
       "tests": [
-        "tests/mec007-character-creator.test.mjs"
+        "tests/mec007-character-creator.test.mjs",
+        "tests/android/date_picker_qa.py"
       ],
       "docs": [
         "docs/implementation/MEC-007-date-picker-fidelity.md",

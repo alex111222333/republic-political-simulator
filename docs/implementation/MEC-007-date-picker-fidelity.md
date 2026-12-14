@@ -25,3 +25,10 @@ Desktop Windows, Chrome 158.0.8127.108, tema dark, locale it-IT, device scale e 
 | Regressioni del riepilogo, conferma atomica e Design Approval Gate | `npm test` con 91 test superati e bundle JS Android esportato. CI collegata alla PR. | PASS automatico |
 
 L'emulatore Android API 35 ha rifiutato l'avvio accelerato e il tentativo software non ha prodotto un dispositivo utilizzabile. Le prove Chromium sono parziali. D13 resta **NOT RUN** per la parte mobile e blocca il merge. La review UI/UX deve indicare esito e SHA dell'head della PR. Il playtest fisico resta nella [issue #17](https://github.com/alex111222333/republic-political-simulator/issues/17). Nessuna build APK di release avviata.
+
+## QA Android automatizzata (GitHub Actions)
+
+La issue [#25](https://github.com/alex111222333/republic-political-simulator/issues/25) registra le verifiche manuali del 14 dicembre, inclusa la difformità cromatica del popup nativo e i casi pendenti. Su richiesta del responsabile, il workflow `Android UI QA` avvia un emulatore Android API 35 x86_64 su runner GitHub, compila un APK di test dal commit esatto della PR e interagisce con i controlli reali tramite ADB/UIAutomator. I test in `tests/android/date_picker_qa.py` usano dati fittizi; acquisiscono PNG, gerarchie UI, risultati, versione WebView e log di supporto nell'artefatto del run, anche in caso di errore.
+
+Prima esecuzione remota da verificare. Il risultato automatico copre solo i casi realmente eseguiti, e non sostituisce la review di fedeltà visiva, accessibilità e il playtest fisico F05. Nessun cambiamento al gameplay, alle regole o alla specifica approvata. La build è destinata alla QA CI; il workflow manuale di rilascio APK resta distinto.
+

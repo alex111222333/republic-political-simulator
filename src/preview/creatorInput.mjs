@@ -1,6 +1,5 @@
-import {ageOn, dateDay} from '../simulation/dates.mjs';
+import {ageOn, addCalendarYears, addDays, dateDay} from '../simulation/dates.mjs';
 
-export const months = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 export const ideologyAxes = [
   ['Intervento pubblico','Libero mercato','Ruolo attivo dello Stato nell’economia','Concorrenza e iniziativa privata'],
   ['Redistribuzione','Bassa imposizione','Ridurre le disuguaglianze tramite redistribuzione','Ridurre la pressione fiscale'],
@@ -32,50 +31,32 @@ export function positionDescription(index, value) {
   return intensity + ' · ' + axis[value < 0 ? 2 : 3];
 }
 
-const padded = number => String(number).padStart(2,'0');
 export function italianDate(iso) {
   if (!iso) return 'Seleziona data';
   const [year,month,day] = iso.split('-');
   return day + '/' + month + '/' + year;
 }
 
-function calendarDays(year, month, {minimum,maximum,birthReference}) {
-  const dates = [];
-  for (let day=1;day<=31;day++) {
-    const iso = String(year).padStart(4,'0') + '-' + padded(month) + '-' + padded(day);
-    if (iso < minimum || iso > maximum) continue;
-    try {
-      dateDay(iso);
-      if (birthReference) {
-        const age = ageOn(iso,birthReference);
-        if (age < 18 || age > 65) continue;
-      }
-    } catch { continue; }
-    dates.push({day,iso});
+export function isSelectableDate(value, {minimum,maximum}) {
+  try {
+    dateDay(value);
+    return value >= minimum && value <= maximum;
+  } catch {
+    return false;
   }
-  return dates;
-}
-
-export function dateChoices(bounds) {
-  const years = [];
-  const firstYear = Number(bounds.minimum.slice(0,4));
-  const lastYear = Number(bounds.maximum.slice(0,4));
-  for (let year=lastYear;year>=firstYear;year--) {
-    const availableMonths = [];
-    for (let month=1;month<=12;month++) {
-      const first = String(year).padStart(4,'0') + '-' + padded(month);
-      if (first < bounds.minimum.slice(0,7) || first > bounds.maximum.slice(0,7)) continue;
-      const days = calendarDays(year,month,bounds);
-      if (days.length) availableMonths.push({month,days});
-    }
-    if (availableMonths.length) years.push({year,months:availableMonths});
-  }
-  return years;
 }
 
 export function birthBounds(reference) {
   const year = Number(reference.slice(0,4));
-  return {minimum:String(Math.max(1,year-66)).padStart(4,'0') + '-01-01',maximum:reference,birthReference:reference};
+  function lastBirthDateAtLeast(age) {
+    const candidate = addCalendarYears(reference,-age);
+    // On February 29 an anniversary on March 1 still lies ahead.
+    return ageOn(candidate,reference) < age ? addDays(candidate,-1) : candidate;
+  }
+  return {
+    minimum:year > 66 ? addDays(lastBirthDateAtLeast(66),1) : '0001-01-01',
+    maximum:year > 18 ? lastBirthDateAtLeast(18) : '',
+  };
 }
 
 export const numeric = value => String(value ?? '').trim() === '' ? NaN : Number(String(value).replace(',','.'));

@@ -4,8 +4,10 @@ import {TRAITS} from '../src/simulation/characters.mjs';
 import {createPreviewCoordinator} from '../src/simulation/preview-coordinator.mjs';
 import {confirmPreviewSetup,evaluatePreviewDraft,readCharacterDraftSummary,readDraftSchoolPeriods} from '../src/simulation/preview-setup.mjs';
 import {projectDraftDiagnostics} from '../src/simulation/preview-diagnostics.mjs';
-import {birthBounds,dateChoices,euroCents,ideologyAxes,italianDate,personalInput,positionDescription,rebuildCreatorSchool,traitPoles}
+import {birthBounds,euroCents,ideologyAxes,isSelectableDate,italianDate,personalInput,positionDescription,rebuildCreatorSchool,traitPoles}
   from '../src/preview/creatorInput.mjs';
+import {datePickerDocument} from '../src/preview/datePickerDocument.mjs';
+import {runInNewContext} from 'node:vm';
 import {diagnosticStep} from '../src/preview/creatorFeedback.mjs';
 
 const place = 'scenario-national';
@@ -29,9 +31,10 @@ const check = (result, code, field) => {
 };
 
 test('QA-001 selectors use civil dates, exact age bounds and no impossible days', () => {
-  const values = dateChoices(birthBounds(config.createdAt)).flatMap(y => y.months.flatMap(m => m.days.map(d => d.iso)));
-  for (const iso of ['1998-04-10','2009-01-01','1962-01-01','1961-12-31','2000-02-29']) assert.ok(values.includes(iso),iso);
-  for (const iso of ['2009-01-02','1961-01-01','1998-04-31','2001-02-29']) assert.ok(!values.includes(iso),iso);
+  const bounds = birthBounds(config.createdAt);
+  assert.deepEqual(bounds,{minimum:'1961-01-02',maximum:'2009-01-01'});
+  for (const iso of ['1998-04-10','2009-01-01','1962-01-01','1961-12-31','2000-02-29']) assert.ok(isSelectableDate(iso,bounds),iso);
+  for (const iso of ['2009-01-02','1961-01-01','1998-04-31','2001-02-29','']) assert.ok(!isSelectableDate(iso,bounds),iso);
   assert.equal(italianDate('1998-04-10'),'10/04/1998');
   for (const birthDate of ['2009-01-01','1962-01-01']) assert.equal(readDraftSchoolPeriods(null,config,{...identity,birthDate}).status,'allowed');
   for (const birthDate of ['2010-01-01','1961-01-01']) check(readDraftSchoolPeriods(null,config,{...identity,birthDate}),'INVALID_AGE','identity.birthDate');
@@ -39,6 +42,41 @@ test('QA-001 selectors use civil dates, exact age bounds and no impossible days'
   const leap = {...identity,birthDate:'2008-02-29'};
   check(readDraftSchoolPeriods(null,{...config,createdAt:'2026-02-28'},leap),'INVALID_AGE');
   assert.equal(readDraftSchoolPeriods(null,{...config,createdAt:'2026-03-01'},leap).value.adulthood,'2026-03-01');
+});
+
+test('QA-001-A leap-day scenarios preserve engine birthdays and civil ISO dates', () => {
+  assert.deepEqual(birthBounds('2028-02-29'),{minimum:'1962-03-01',maximum:'2010-02-28'});
+  assert.deepEqual(birthBounds('2026-02-28'),{minimum:'1960-02-29',maximum:'2008-02-28'});
+  assert.deepEqual(birthBounds('2026-03-01'),{minimum:'1960-03-02',maximum:'2008-03-01'});
+  assert.ok(isSelectableDate('2000-02-29',{minimum:'2000-02-29',maximum:'2000-02-29'}));
+  assert.ok(!isSelectableDate('2000-02-29',{minimum:'2000-03-01',maximum:'2000-02-29'}));
+});
+
+test('QA-001-A native input sends a valid change once and retains the draft on cancel or clear', () => {
+  const events = {};
+  const changes = [];
+  const field = {validity:{valid:true},addEventListener:(name,fn) => {events[name] = fn;},setAttribute() {}};
+  const display = {style:{}};
+  const window = {ReactNativeWebView:{postMessage:value => changes.push(value)}};
+  runInNewContext(datePickerDocument.match(/<script>([\s\S]+)<\/script>/)[1],{
+    window,document:{querySelector:selector => selector === 'input' ? field : display},
+  });
+  const initialDate = {label:'Data di nascita',display:'10/04/1998',value:'1998-04-10',fontSize:16,
+    ...birthBounds(config.createdAt)};
+  window.updateDateField(initialDate);
+  events.click();
+  assert.deepEqual(changes,[]);
+  assert.equal(display.textContent,'10/04/1998');
+  field.value = '2000-02-29';
+  events.change();
+  assert.deepEqual(changes,['2000-02-29']);
+  window.updateDateField({...initialDate,display:'29/02/2000',value:'2000-02-29'});
+  field.value = '';
+  field.validity.valid = false;
+  events.change();
+  assert.equal(field.value,'2000-02-29');
+  assert.equal(display.textContent,'29/02/2000');
+  assert.deepEqual(changes,['2000-02-29']);
 });
 
 test('scenario on the 18th birthday allows an empty economic window and pre-18 education', () => {
@@ -50,7 +88,7 @@ test('scenario on the 18th birthday allows an empty economic window and pre-18 e
   assert.equal(draft.financeInputs.housing[0].endDate,config.createdAt);
   assert.equal(summary(draft).status,'allowed');
   assert.equal(schooling.schoolingAge,'2020-01-01');
-  assert.equal(dateChoices({minimum:schooling.adulthood,maximum:config.createdAt})[0].months[0].days[0].iso,config.createdAt);
+  assert.ok(isSelectableDate(config.createdAt,{minimum:schooling.adulthood,maximum:config.createdAt}));
 });
 
 test('QA-002 controlled draft passes and invalid periods receive contextual diagnostics', () => {

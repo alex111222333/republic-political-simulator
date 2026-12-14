@@ -1,5 +1,8 @@
 # Changelog
 
+## In revisione - Date Picker MEC-007 r7
+- Campo data compatto, selettore nativo e aggiornamento immediato di data ed età. Componente condiviso con biografia, abitazioni, sostegni e prestiti. QA-001-A resta aperto per verifica su app mobile e review UI/UX.
+
 ## In sviluppo — Character Creator MEC-007 r7
 - Selettori delle date, editor biografico guidato e avanzato, importi in euro, slider e orientamenti descrittivi, riepilogo modificabile.
 - Diagnostica della bozza e riallineamento confermato dell’abitazione predefinita. 89 test superati e bundle JS Android esportato. Verifica Android fisica pendente per QA-001 e QA-002 (incluso QA-002-A).

@@ -110,23 +110,47 @@ def scroll_click(pattern, **options):
 
 
 def date_field(label, *, direction="down"):
-    # The native label and WebView are adjacent. Target the actual field rather than its label.
-    visible = scroll_find(re.escape(label), direction=direction)
-    _, _, _, label_bottom = bounds(visible)
-    tree = nodes()
-    candidates = [node for node in tree if node.get("class") == "android.webkit.WebView"
-                  and len(bounds(node)) == 4 and bounds(node)[1] >= label_bottom - 4
-                  and bounds(node)[3] > bounds(node)[1]]
-    if candidates:
-        field = min(candidates, key=lambda node: bounds(node)[1])
-        # Reject a WebView belonging to another field or off-screen section.
-        if bounds(field)[1] - label_bottom < bounds(field)[3] - bounds(field)[1]:
-            tap(field)
-            wait(r"SET|OK|android:id/button1")
-            return
-    field = wait(re.escape(label) + r",.*", predicate=lambda n: n.get("class") != "android.widget.TextView")
-    tap(field)
-    wait(r"SET|OK|android:id/button1")
+    print(f"Opening date field: {label}", flush=True)
+    # A visible label can be at the bottom of a ScrollView with its WebView still clipped.
+    density = int(re.findall(r"\d+", shell("wm", "density"))[-1]) / 160
+    for _ in range(3):
+        visible = scroll_find(re.escape(label), direction=direction)
+        x1, _, x2, label_bottom = bounds(visible)
+        tree = nodes()
+        scroll_views = [bounds(n) for n in tree if n.get("class") == "android.widget.ScrollView"
+                        and len(bounds(n)) == 4]
+        if scroll_views:
+            viewport = max(scroll_views, key=lambda rect: rect[3] - rect[1])
+            if label_bottom + 56 * density > viewport[3]:
+                # Move just enough to bring the entire 48dp target into the viewport.
+                x = viewport[2] - int(12 * density)
+                y = (viewport[1] + viewport[3]) // 2
+                shell("input", "swipe", str(x), str(y), str(x), str(y - int(100 * density)), "550")
+                continue
+        # Prefer the WebView directly below the matching native label.
+        candidates = [node for node in tree if node.get("class", "").endswith("WebView")
+                      and len(bounds(node)) == 4 and bounds(node)[1] >= label_bottom - 4
+                      and bounds(node)[3] - bounds(node)[1] >= 36 * density]
+        if candidates:
+            field = min(candidates, key=lambda node: bounds(node)[1])
+            if bounds(field)[1] - label_bottom <= 24 * density:
+                tap(field)
+                try:
+                    wait(r"SET|OK|android:id/button1", seconds=5)
+                    return
+                except AssertionError:
+                    pass
+        # The HTML input may be absent from the accessibility tree because it is transparent.
+        # The approved DateField layout has an 8dp gap and a field at least 48dp high.
+        if scroll_views and label_bottom + 32 * density < viewport[3]:
+            shell("input", "tap", str((x1 + x2) // 2), str(int(label_bottom + 32 * density)))
+            try:
+                wait(r"SET|OK|android:id/button1", seconds=5)
+                return
+            except AssertionError:
+                pass
+        direction = "down"
+    raise AssertionError(f"Native date popup did not open for {label}")
 
 
 MONTH = r"(" + "|".join(calendar.month_name[1:]) + r")\s+(\d{4})"
@@ -203,6 +227,7 @@ def day_node(target, *, enabled=True):
 
 
 def choose_date(label, iso, *, cancel=False, direction="down", evidence=None):
+    print(f"{'Cancel' if cancel else 'Set'} {label}: {iso}", flush=True)
     target = dt.date.fromisoformat(iso)
     date_field(label, direction=direction)
     navigate_month(target)
@@ -218,6 +243,7 @@ def choose_date(label, iso, *, cancel=False, direction="down", evidence=None):
 
 
 def expect_date(label, iso, *, direction="down"):
+    print(f"Verify {label}: {iso}", flush=True)
     # Reopen to check the actual native value, not only the rendered display text.
     target = dt.date.fromisoformat(iso)
     date_field(label, direction=direction)
@@ -297,7 +323,7 @@ def biography_case():
     click("Continua")
     wait("Biografia")
     screenshot("biography-incompatible")
-    wait(r".*(?:abitazione|18 anni|diciottesimo|intervallo).*", enabled=False)
+    wait(r".*(?:Serve esattamente|Controlla l.età iniziale|fuori dall.intervallo|I periodi partono dai 18 anni|non coprono).*", enabled=False)
     choose_date("Lavoro · Inizio", "2018-04-10", direction="up")
     scroll_click("Riallinea")
     expect_date("Abitazione · Inizio", "2018-04-10", direction="up")
@@ -337,6 +363,7 @@ def run_case(name, case):
         RESULTS.append({"case": name, "result": "FAIL", "detail": str(error)})
         try:
             screenshot(name + "-failure")
+            print("Visible UI on failure:", [labels(node) for node in nodes() if any(labels(node))], flush=True)
         except Exception:
             pass
     print(json.dumps(RESULTS[-1], ensure_ascii=False), flush=True)
